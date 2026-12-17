@@ -256,32 +256,70 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
             </button>
           </form>
         </ActionModal>
+      {fullMedia && (
+    <div
+      onClick={() => setFullMedia(null)}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        backgroundColor: 'rgba(0, 0, 0, 0.92)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 9999,
+        padding: '16px',
+      }}
+    >
+      <button
+        type="button"
+        aria-label="Close full view"
+        onClick={() => setFullMedia(null)}
+        style={{
+          position: 'fixed',
+          top: '16px',
+          right: '16px',
+          width: '36px',
+          height: '36px',
+          borderRadius: '9999px',
+          border: 'none',
+          backgroundColor: 'rgba(255, 255, 255, 0.16)',
+          color: '#fff',
+          fontSize: '20px',
+          lineHeight: 1,
+          cursor: 'pointer',
+          zIndex: 10000,
+        }}
+      >
+        ×
+      </button>
+
+      {fullMedia.type === 'video' ? (
+        <video
+          src={fullMedia.url || undefined}
+          controls
+          autoPlay
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            maxWidth: '100%',
+            maxHeight: '90vh',
+            borderRadius: '6px',
+          }}
+        />
+      ) : (
+        <img
+          src={fullMedia.url || undefined}
+          alt="Full view"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            maxWidth: '100%',
+            maxHeight: '90vh',
+            objectFit: 'contain',
+            borderRadius: '6px',
+          }}
+        />
       )}
-      {fullMedia?.type === 'video' ? (
-  <video
-  src={fullMedia?.url || undefined}
-    controls
-    autoPlay
-    onClick={(e) => e.stopPropagation()}
-    style={{
-      maxWidth: '100%',
-      maxHeight: '90vh',
-      borderRadius: '6px',
-    }}
-  />
-) : (
-  <img
-src={fullMedia?.url || undefined}
-    alt="Full view"
-    onClick={(e) => e.stopPropagation()}
-    style={{
-      maxWidth: '100%',
-      maxHeight: '90vh',
-      objectFit: 'contain',
-      borderRadius: '6px',
-    }}
-  />
-)}
+    </div>
+  )}
 
     </article>
   )
