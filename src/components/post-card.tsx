@@ -132,6 +132,11 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
         className="post-image"
         src={post.post_media[0].url}
         controls
+        style={{ cursor: 'pointer' }}
+    onClick={() =>
+      setFullMedia({ url: post.post_media[0].url, type: 'video' })
+    }
+
       />
       <button
         type="button"
