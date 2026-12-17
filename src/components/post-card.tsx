@@ -97,7 +97,7 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
         </button>
         <div className="post-author">
           <strong>{author?.full_name || 'Member'}</strong>
-          <span>{author?.city ? `${author.city}${author.country ? `, ${author.country}` : ''} · ` : ''}{timeAgo(post.created_at)}{post.audience === 'local' ? ' · Local' : ''}</span>
+          <span>{timeAgo(post.created_at)} · {post.audience === 'local' ? 'Local' : 'Worldwide'}</span>
         </div>
         {menuOpen && (
           <>
