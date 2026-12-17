@@ -110,6 +110,20 @@ export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, on
           <button role="tab" aria-selected={feed === 'worldwide'} className={feed === 'worldwide' ? 'active' : ''} onClick={() => setFeed('worldwide')}><Icon name="globe" size={18} />Worldwide</button>
           <button role="tab" aria-selected={feed === 'local'} className={feed === 'local' ? 'active' : ''} onClick={() => setFeed('local')}><Icon name="pin" size={18} />Local</button>
         </div>
+        {feed === 'local' && (
+      <div className="radius-control">
+        <label htmlFor="radius-slider">Radius: {radiusKm} km</label>
+        <input
+          id="radius-slider"
+          type="range"
+          min={5}
+          max={100}
+          step={1}
+          value={radiusKm}
+          onChange={(e) => setRadiusKm(Number(e.target.value))}
+        />
+      </div>
+    )}
         <section className="story-row" aria-label="Stories">
           <button className="story add-story" onClick={() => setAddStoryOpen(true)}>
             <span className={myStory ? 'has-story' : ''}>{myStory ? <Avatar src={myStory.profiles?.avatar_url} name={myProfile?.full_name} size={50} /> : <Icon name="plus" size={20} />}</span>
