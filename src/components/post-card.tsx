@@ -256,8 +256,6 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
             </button>
           </form>
         </ActionModal>
-      ))}
-
       {fullMedia && (
     <div
       onClick={() => setFullMedia(null)}
