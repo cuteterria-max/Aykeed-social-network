@@ -65,7 +65,7 @@
   overflow-x: clip;
   background: var(--bg);
   box-shadow: none;
-}0, 0, .5);
+
 }
 
 .status-bar { display: none; }
