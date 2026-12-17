@@ -255,8 +255,10 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
               {reporting ? 'Sending…' : 'Send report'}
             </button>
           </form>
-        </ActionModal>
-      {fullMedia && (
+      </ActionModal>
+  )}
+  {fullMedia && (
+
     <div
       onClick={() => setFullMedia(null)}
       style={{
