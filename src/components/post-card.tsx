@@ -125,7 +125,7 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
       </div>
       {post.share_location && post.city && <div className="location-chip"><Icon name="pin" size={13} />{post.city}{post.country ? `, ${post.country}` : ''}</div>}
       {post.caption && <p className="post-copy">{post.caption}</p>}
-      {post.post_media?.length > 0 && (
+     {Boolean(post.post_media?.[0]?.url) && (
   post.post_media[0].media_type === 'video' ? (
     <div>
       <video
@@ -254,7 +254,7 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
       )}
       {fullMedia?.type === 'video' ? (
   <video
-   src={fullMedia?.url ?? ''}
+  src={fullMedia?.url || undefined}
     controls
     autoPlay
     onClick={(e) => e.stopPropagation()}
@@ -266,7 +266,7 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
   />
 ) : (
   <img
-src={fullMedia?.url ?? ''}
+src={fullMedia?.url || undefined}
     alt="Full view"
     onClick={(e) => e.stopPropagation()}
     style={{
