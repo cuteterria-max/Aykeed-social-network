@@ -11,7 +11,7 @@ export function CreateScreen({ profile, myId, onBack, onPublished }: {
   onPublished: () => void
 }) {
   const [caption, setCaption] = useState('')
-  const [audience, setAudience] = useState<'local' | 'worldwide'>('local')
+  const [audience] = useState<'local' | 'worldwide'>('worldwide')
   const [files, setFiles] = useState<File[]>([])
   const [locationChoice, setLocationChoice] = useState<'auto' | 'custom'>('auto')
   const [shareLocation, setShareLocation] = useState(true)
