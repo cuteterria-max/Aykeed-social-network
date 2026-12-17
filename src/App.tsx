@@ -12,10 +12,10 @@ import { ProfileScreen } from './screens/profile'
 import { SettingsScreen } from './screens/settings'
 import { CreateScreen } from './screens/create'
 import { LoadingBlock } from './components/shared'
-
+import { PostDetailScreen } from './screens/post-detail'
 type Screen =
   | 'home' | 'explore' | 'communities' | 'messages' | 'create'
-  | 'notifications' | 'profile' | 'settings' | 'chat' | 'community-detail'
+  | 'notifications' | 'profile' | 'settings' | 'chat' | 'community-detail' | 'post-detail'
 
 function AppInner() {
   const { sessionLoaded, userId, profile, refreshProfile } = useAuth()
@@ -128,8 +128,22 @@ function AppInner() {
             navigate={(next) => navigate(next)}
             onOpenProfile={openProfile}
             onRefreshProfile={refreshProfile}
+         onOpenPost={(postId) => {
+                setActivePostId(postId)
+                setScreen('post-detail')
+              }}
+   
           />
         )}
+        {screen === 'post-detail' && activePostId && (
+    <PostDetailScreen
+      postId={activePostId}
+      myId={userId ?? ''}
+      onBack={() => setScreen('home')}
+      onOpenProfile={(targetUserId) => openProfile(targetUserId)}
+    />
+  )}
+
         {screen === 'explore' && (
           <ExploreScreen
             myId={userId}
