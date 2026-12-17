@@ -254,7 +254,7 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
       )}
       {fullMedia?.type === 'video' ? (
   <video
-    src={fullMedia.url}
+   src={fullMedia?.url ?? ''}
     controls
     autoPlay
     onClick={(e) => e.stopPropagation()}
@@ -266,7 +266,7 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
   />
 ) : (
   <img
-src={fullMedia.url}
+src={fullMedia?.url ?? ''}
     alt="Full view"
     onClick={(e) => e.stopPropagation()}
     style={{
