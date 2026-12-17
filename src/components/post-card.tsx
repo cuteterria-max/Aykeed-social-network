@@ -32,7 +32,24 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
   const author = post.profiles
   const [fullMedia, setFullMedia] = useState<{ url: string; type: 'image' | 'video' } | null>(null)
   const isMine = post.user_id === myId
+const videoRef = useRef<HTMLVideoElement | null>(null);
 
+useEffect(() => {
+  const video = videoRef.current;
+  if (!video) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) {
+        video.pause();
+      }
+    },
+    { threshold: 0.25 }
+  );
+
+  observer.observe(video);
+  return () => observer.disconnect();
+}, []);
   useEffect(() => {
     let cancelled = false
     supabase
@@ -129,6 +146,8 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
   post.post_media[0].media_type === 'video' ? (
     <div>
       <video
+      ref={videoRef}
+
         className="post-image"
         src={post.post_media[0].url}
         controls
