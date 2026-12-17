@@ -100,17 +100,7 @@ export function CreateScreen({ profile, myId, onBack, onPublished }: {
               <button type="button" className={shareLocation ? 'toggle on' : 'toggle'} onClick={() => setShareLocation(!shareLocation)} aria-pressed={shareLocation} aria-label="Toggle post location sharing"><span /></button>
             </div>
           </section>
-          <section className="form-section">
-            <div className="section-title"><div><p className="eyebrow">AUDIENCE</p><h2>Who can see this?</h2></div></div>
-            <div className="audience-options">
-              <button type="button" className={audience === 'local' ? 'selected' : ''} onClick={() => setAudience('local')}><span className="selection-icon"><Icon name="pin" /></span><span><strong>Local</strong><small>People {profile?.city ? `near ${profile.city}` : 'near you'}</small></span><i>{audience === 'local' && <Icon name="check" size={15} />}</i></button>
-              <button type="button" className={audience === 'worldwide' ? 'selected' : ''} onClick={() => setAudience('worldwide')}><span className="selection-icon"><Icon name="globe" /></span><span><strong>Worldwide</strong><small>People everywhere</small></span><i>{audience === 'worldwide' && <Icon name="check" size={15} />}</i></button>
-            </div>
-          </section>
-          <div className="audience-summary">
-            <Icon name={audience === 'local' ? 'pin' : 'globe'} />
-            <span>This post will be shared with <strong>{audience === 'local' ? (profile?.city ? `people near ${profile.city}` : 'people near you') : 'people worldwide'}</strong>.</span>
-          </div>
+          
           <button className="publish-button" type="submit" disabled={publishing || !caption.trim()}>
             {publishing ? 'Publishing…' : <>Publish post <Icon name="send" size={19} /></>}
           </button>
