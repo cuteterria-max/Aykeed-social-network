@@ -16,6 +16,7 @@ export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, on
   onRefreshProfile: () => Promise<void>
 }) {
   const [feed, setFeed] = useState<'worldwide' | 'local'>('worldwide')
+  const [radiusKm, setRadiusKm] = useState(25)
   const [posts, setPosts] = useState<Post[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
