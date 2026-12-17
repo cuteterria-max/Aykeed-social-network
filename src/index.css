@@ -59,12 +59,13 @@
 .phone-shell {
   position: relative;
   width: 100%;
-  max-width: 430px;
+  max-width: none;
   min-height: 100dvh;
-  margin: 0 auto;
-  overflow-x: hidden;
+  margin: 0;
+  overflow-x: clip;
   background: var(--bg);
-  box-shadow: 0 0 80px rgba(0, 0, 0, .5);
+  box-shadow: none;
+}0, 0, .5);
 }
 
 .status-bar { display: none; }
