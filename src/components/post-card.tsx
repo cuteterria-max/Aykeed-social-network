@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import type { IconName } from '../lib/icons'
 import { Icon } from '../lib/icons'
 import type { Post, Comment, Profile } from '../lib/supabase'
