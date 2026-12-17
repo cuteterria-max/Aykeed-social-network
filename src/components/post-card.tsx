@@ -30,6 +30,7 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
   const [saved, setSaved] = useState<boolean | null>(null)
   const { show, node } = useToast()
   const author = post.profiles
+  const [fullMedia, setFullMedia] = useState<{ url: string; type: 'image' | 'video' } | null>(null)
   const isMine = post.user_id === myId
 
   useEffect(() => {
@@ -125,12 +126,39 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
       {post.share_location && post.city && <div className="location-chip"><Icon name="pin" size={13} />{post.city}{post.country ? `, ${post.country}` : ''}</div>}
       {post.caption && <p className="post-copy">{post.caption}</p>}
       {post.post_media?.length > 0 && (
-        post.post_media[0].media_type === 'video' ? (
-          <video className="post-image" src={post.post_media[0].url} controls />
-        ) : (
-          <img className="post-image" src={post.post_media[0].url} alt={post.caption || 'Post image'} />
-        )
-      )}
+  post.post_media[0].media_type === 'video' ? (
+    <div>
+      <video
+        className="post-image"
+        src={post.post_media[0].url}
+        controls
+      />
+      <button
+        type="button"
+        onClick={() => setFullMedia({ url: post.post_media[0].url, type: 'video' })}
+        style={{
+          marginTop: '6px',
+          fontSize: '12px',
+          cursor: 'pointer',
+          background: 'transparent',
+          border: 'none',
+          color: 'inherit',
+          textDecoration: 'underline',
+        }}
+      >
+        Expand video
+      </button>
+    </div>
+  ) : (
+    <img
+      className="post-image"
+      src={post.post_media[0].url}
+      alt={post.caption || 'Post image'}
+      onClick={() => setFullMedia({ url: post.post_media[0].url, type: 'image' })}
+      style={{ cursor: 'zoom-in' }}
+    />
+  )
+)}
       <div className="post-actions">
         <button className={liked ? 'liked' : ''} onClick={onLike}><Icon name="heart" size={21} filled={liked} /><span>{likeCount}</span></button>
         <button onClick={() => setShowComments(!showComments)}><Icon name="comment" size={21} /><span>{post.comment_count}</span></button>
@@ -224,6 +252,32 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
           </form>
         </ActionModal>
       )}
+      {fullMedia.type === 'video' ? (
+  <video
+    src={fullMedia.url}
+    controls
+    autoPlay
+    onClick={(e) => e.stopPropagation()}
+    style={{
+      maxWidth: '100%',
+      maxHeight: '90vh',
+      borderRadius: '6px',
+    }}
+  />
+) : (
+  <img
+    src={fullMedia.url}
+    alt="Full view"
+    onClick={(e) => e.stopPropagation()}
+    style={{
+      maxWidth: '100%',
+      maxHeight: '90vh',
+      objectFit: 'contain',
+      borderRadius: '6px',
+    }}
+  />
+)}
+
     </article>
   )
 }
