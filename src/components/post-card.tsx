@@ -195,7 +195,7 @@ useEffect(() => {
   e.stopPropagation();
   setShowComments(true);
 }}>
-<Icon name="comment" size={21} />
+<Icon name="comment" size={21} /> {post.comment_count || 0}
 </button>
         <ShareButton post={post} />
       </div>
