@@ -399,7 +399,60 @@ function ShareButton({ post }: { post: Post }) {
     <button onClick={share}><Icon name="send" size={21} /><span>{shared ? 'Copied' : 'Share'}</span></button>
   )
 }
+function QuickCommentForm({
+  postId,
+  onClose,
+  onSuccess,
+}: {
+  postId: string
+  onClose: () => void
+  onSuccess: () => void
+}) {
+  const [draft, setDraft] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault()
+    if (!draft.trim() || submitting) return
+
+    setSubmitting(true)
+
+    const { data, error } = await supabaseInsertComment(
+      postId,
+      draft.trim(),
+      null
+    )
+
+    setSubmitting(false)
+
+    if (error || !data) return
+
+    setDraft('')
+    onSuccess()
+  }
+
+  return (
+    <form
+      className="comment-form"
+      onClick={(e) => e.stopPropagation()}
+      onSubmit={submit}
+    >
+      <input
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        placeholder="Add a comment..."
+      />
+
+      <button type="submit" disabled={submitting || !draft.trim()}>
+        <Icon name="send" size={17} />
+      </button>
+
+      <button type="button" onClick={onClose}>
+        Cancel
+      </button>
+    </form>
+  )
+}
 function CommentsPanel({ postId, myId, onCountChange }: { postId: string; myId: string; onCountChange: (count: number) => void }) {
   const [comments, setComments] = useState<Comment[] | null>(null)
   const [error, setError] = useState('')
