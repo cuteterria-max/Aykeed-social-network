@@ -27,7 +27,7 @@ setLoading(true);
 
 Promise.all([
  supabase
-  .from(‘posts’)
+.from('posts')
   .select(`
     *,
     profiles!posts_user_id_fkey (
