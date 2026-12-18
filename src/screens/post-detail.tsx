@@ -47,7 +47,7 @@ Promise.all([
       position
     )
   `)
-  .eq(‘id’, postId)
+ .eq('id', postId)
   .single(),
   fetchComments(postId),
 ]).then(([postRes, commentList]) => {
