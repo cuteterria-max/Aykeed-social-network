@@ -170,7 +170,7 @@ return (
     comments.map((c) => (
       <div key={c.id}>
         <strong>
-          {c.profiles?.full_name  c.profiles?.username  'User'}
+         {c.profiles?.full_name || c.profiles?.username || 'User'}
         </strong>
         <p>{c.body}</p>
       </div>
