@@ -47,7 +47,7 @@ export function PostDetailScreen({
             position
           )
         `)
-        .eq(‘id’, postId)
+       .eq('id', postId)
         .single(),
       fetchComments(postId),
     ])
