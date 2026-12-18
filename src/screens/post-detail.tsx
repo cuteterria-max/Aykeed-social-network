@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { fetchComments } from '../lib/posts';
-import type { Post, Comment } from ‘../lib/supabase’;
+import type { Post, Comment } from '../lib/supabase';
 
 export function PostDetailScreen({
   postId,
