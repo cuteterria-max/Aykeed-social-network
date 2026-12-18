@@ -209,7 +209,19 @@ useEffect(() => {
 </button>
         <ShareButton post={post} />
       </div>
-      {showComments && <CommentsPanel postId={post.id} myId={myId} onCountChange={(count) => onUpdate({ ...post, comment_count: count })} />}
+     {showCommentInput && (
+  <QuickCommentForm
+    postId={post.id}
+    onClose={() => setShowCommentInput(false)}
+    onSuccess={() => {
+      onUpdate({
+        ...post,
+        comment_count: (post.comment_count ?? 0) + 1
+      })
+      setShowCommentInput(false)
+    }}
+  />
+)}
       {editOpen && (
         <ActionModal title="Edit post" onClose={() => setEditOpen(false)}>
           <form
