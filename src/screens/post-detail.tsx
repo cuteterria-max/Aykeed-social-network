@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
-import { fetchComments } from '../lib/data';
+import { fetchComments, toggleLike, timeAgo, formatTime } from '../lib/data';
+import { Icon } from '../lib/icons';
+import { Avatar, LoadingBlock, useToast } from '../components/shared';
 import type { Post, Comment } from '../lib/supabase';
 
 export function PostDetailScreen({
@@ -17,213 +19,282 @@ export function PostDetailScreen({
   const [post, setPost] = useState<Post | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [newComment, setNewComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [commentError, setCommentError] = useState('');
+  const [liked, setLiked] = useState(post?.liked_by_me ?? false);
+  const [likeCount, setLikeCount] = useState(post?.like_count ?? 0);
+  const [likeBusy, setLikeBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const { show, node } = useToast();
+
+  const loadComments = useCallback(async (id: string) => {
+    const result = await fetchComments(id);
+    setComments(result.comments ?? []);
+    if (result.error) setCommentError(result.error);
+  }, []);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setLoadError('');
 
-    Promise.all([
-      supabase
-       .from('posts')
-        .select(`
-          *,
-          profiles!posts_user_id_fkey (
-            id,
-            username,
-            full_name,
-            avatar_url,
-            city,
-            country,
-            visibility
-          ),
-          post_media (
-            id,
-            post_id,
-            url,
-            media_type,
-            position
-          )
-        `)
-       .eq('id', postId)
-        .single(),
-      fetchComments(postId),
-    ])
-      .then(([postRes, commentList]) => {
+    ;(async () => {
+      try {
+        const { data, error } = await supabase
+          .from('posts')
+          .select(`
+            *,
+            profiles!posts_user_id_fkey (
+              id, username, full_name, avatar_url, city, country, visibility
+            ),
+            post_media ( id, post_id, url, media_type, position )
+          `)
+          .eq('id', postId)
+          .maybeSingle();
+
         if (!active) return;
-
-        if (!postRes.error && postRes.data) {
-          setPost(postRes.data as Post);
+        if (error || !data) {
+          setLoadError(error?.message || 'This post is no longer available.');
+          setLoading(false);
+          return;
         }
-
-        setComments(commentList.comments ?? []);
-        if (commentList.error) setCommentError(commentList.error);
-        setLoading(false);
-      })
-      .catch(() => {
+        const loaded = data as unknown as Post;
+        setPost(loaded);
+        setLiked(loaded.liked_by_me);
+        setLikeCount(loaded.like_count);
+        await loadComments(postId);
         if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [postId]);
-
-  const handleComment = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!newComment.trim() || submitting) return;
-
-    setSubmitting(true);
-   setCommentError('');
-
-    try {
-     const { error } = await supabase.from('comments').insert({
-        post_id: postId,
-        user_id: myId,
-        body: newComment.trim(),
-        parent_id: null,
-      });
-
-      if (error) {
-        setCommentError(error.message);
-        return;
+      } catch {
+        if (active) {
+          setLoadError('Could not load this post. Please try again.');
+          setLoading(false);
+        }
       }
+    })();
 
-      setNewComment('');
+    return () => { active = false; };
+  }, [postId, loadComments]);
 
-      const result = await fetchComments(postId);
-      setComments(result.comments ?? []);
+  const handleLike = async () => {
+    if (likeBusy) return;
+    setLikeBusy(true);
+    const nextLiked = !liked;
+    setLiked(nextLiked);
+    setLikeCount((c) => c + (nextLiked ? 1 : -1));
+    const { error } = await toggleLike(postId, liked);
+    if (error) {
+      setLiked(!nextLiked);
+      setLikeCount((c) => c + (nextLiked ? -1 : 1));
+      show('Could not save your like. Try again.');
+    } else {
+      setPost((p) => p ? { ...p, liked_by_me: nextLiked, like_count: likeCount + (nextLiked ? 1 : -1) } : p);
+    }
+    setLikeBusy(false);
+  };
+
+  const handleShare = async () => {
+    const url = `${window.location.origin}/?post=${postId}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      show('Link copied.', 'success');
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCommentError('Unable to post comment. Please try again.');
-    } finally {
-      setSubmitting(false);
+      show('Could not copy the link on this device.');
     }
   };
 
+  const handleComment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const body = newComment.trim();
+    if (!body || submitting) return;
+
+    setSubmitting(true);
+    setCommentError('');
+
+    const { error } = await supabase.from('comments').insert({
+      post_id: postId,
+      user_id: myId,
+      body,
+      parent_id: null,
+    });
+
+    if (error) {
+      setCommentError(error.message.includes('row-level security')
+        ? 'You cannot comment on this post right now.'
+        : 'Could not post your comment. Please try again.');
+      setSubmitting(false);
+      return;
+    }
+
+    setNewComment('');
+    await loadComments(postId);
+    setSubmitting(false);
+  };
+
   if (loading) {
-    return <div className="post-detail-loading">Loading post...</div>;
+    return <div className="app-canvas"><div className="phone-shell"><LoadingBlock label="Loading post…" /></div></div>;
   }
 
   if (!post) {
-    return <div className="post-detail-loading">Post not found.</div>;
+    return (
+      <div className="app-canvas"><div className="phone-shell">
+        <div className="post-detail-page">
+          <header className="post-detail-header">
+            <button type="button" onClick={onBack} className="post-back-button" aria-label="Back">
+              <Icon name="back" size={18} />
+            </button>
+            <h2>Post</h2>
+          </header>
+          <div className="post-detail-missing">{loadError || 'Post not found.'}</div>
+        </div>
+      </div></div>
+    );
   }
 
+  const author = post.profiles;
+
   return (
-    <div className="post-detail-page">
-      <header className="post-detail-header">
-        <button type="button" onClick={onBack} className="post-back-button">
-          ← Back
-        </button>
-        <h2>Post</h2>
-      </header>
+    <div className="app-canvas"><div className="phone-shell">
+      {node}
+      <div className="post-detail-page">
+        <header className="post-detail-header">
+          <button type="button" onClick={onBack} className="post-back-button" aria-label="Back">
+            <Icon name="back" size={18} />
+          </button>
+          <h2>Post</h2>
+        </header>
 
-      <article className="post-detail-card">
-        <div className="post-author">
-          <img
-            src={post.profiles?.avatar_url || '/default-avatar.png'}
-            alt="Profile"
-            className="post-avatar"
-          />
+        <article className="post-detail-card">
+          <div className="post-detail-author">
+            <button type="button" className="pd-author-trigger" onClick={() => onOpenProfile(post.user_id)} aria-label="Open profile">
+              <Avatar src={author?.avatar_url} name={author?.full_name || author?.username} size={44} />
+            </button>
+            <div className="pd-author-names">
+              <button type="button" className="pd-author-name" onClick={() => onOpenProfile(post.user_id)}>
+                {author?.full_name || author?.username || 'Member'}
+              </button>
+              <span className="pd-author-username">@{author?.username || 'user'}</span>
+            </div>
+          </div>
 
-          <div className="post-author-info">
+          {post.caption && <p className="pd-caption">{post.caption}</p>}
+
+          {post.share_location && post.city && (
+            <div className="location-chip">
+              <Icon name="pin" size={13} />
+              {post.city}{post.country ? `, ${post.country}` : ''}
+            </div>
+          )}
+
+          {post.post_media?.map((media) => (
+            <div key={media.id} className="pd-media">
+              {media.media_type === 'video' ? (
+                <video src={media.url} controls playsInline className="pd-media-item" />
+              ) : (
+                <img src={media.url} alt="Post media" className="pd-media-item" />
+              )}
+            </div>
+          ))}
+
+          <div className="pd-timestamp" title={post.created_at}>
+            <Icon name="clock" size={13} />
+            {formatTime(post.created_at)} · {timeAgo(post.created_at)}
+          </div>
+
+          <div className="pd-actions">
             <button
               type="button"
-              className="post-author-name"
-              onClick={() => onOpenProfile(post.user_id)}
+              className={`pd-action ${liked ? 'is-liked' : ''}`}
+              onClick={handleLike}
+              disabled={likeBusy}
+              aria-pressed={liked}
+              aria-label={liked ? 'Unlike' : 'Like'}
             >
-          {post.profiles?.full_name || post.profiles?.username || 'User'}
+              <Icon name="heart" size={18} filled={liked} />
+              <span>{likeCount}</span>
             </button>
 
-            <span>
-              @{post.profiles?.username || 'user'}
-            </span>
+            <a href="#comments" className="pd-action" aria-label="Comments">
+              <Icon name="comment" size={18} />
+              <span>{comments.length}</span>
+            </a>
+
+            <button type="button" className={`pd-action ${copied ? 'is-copied' : ''}`} onClick={handleShare} aria-label="Copy link">
+              <Icon name="send" size={18} />
+              <span>{copied ? 'Copied' : 'Share'}</span>
+            </button>
           </div>
-        </div>
+        </article>
 
-        {post.caption && (
-          <p className="post-copy">{post.caption}</p>
-        )}
+        <section className="pd-replies" id="comments">
+          <h3>Replies ({comments.length})</h3>
 
-        {post.post_media?.map((media) => (
-          <div key={media.id} className="post-detail-media">
-            {media.media_type === 'video' ? (
-              <video
-                src={media.url}
-                controls
-                playsInline
-                className="post-image"
+          <form onSubmit={handleComment} className="pd-composer">
+            <Avatar
+              src={author?.avatar_url && post.user_id === myId ? author.avatar_url : undefined}
+              name={post.user_id === myId ? author?.full_name : undefined}
+              size={36}
+            />
+            <div className="pd-composer-body">
+              <textarea
+                value={newComment}
+                onChange={(e) => setNewComment(e.target.value)}
+                placeholder="Post your reply..."
+                className="pd-composer-input"
+                rows={2}
+                maxLength={1000}
               />
+              {commentError && <p className="pd-composer-error">{commentError}</p>}
+              <div className="pd-composer-actions">
+                <button
+                  type="button"
+                  className="pd-cancel"
+                  onClick={() => { setNewComment(''); setCommentError(''); }}
+                  disabled={submitting || (!newComment.trim() && !commentError)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="pd-reply-btn"
+                  disabled={submitting || !newComment.trim()}
+                >
+                  <Icon name="send" size={14} />
+                  {submitting ? 'Replying…' : 'Reply'}
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div className="pd-reply-list">
+            {comments.length === 0 && !commentError ? (
+              <p className="pd-no-replies">No replies yet. Be the first to reply.</p>
             ) : (
-              <img
-                src={media.url}
-                alt="Post media"
-                className="post-image"
-              />
+              comments.map((c) => (
+                <div key={c.id} className="pd-reply">
+                  <button type="button" className="pd-reply-avatar" onClick={() => onOpenProfile(c.user_id)} aria-label="Open profile">
+                    <Avatar src={c.profiles?.avatar_url} name={c.profiles?.full_name || c.profiles?.username} size={36} />
+                  </button>
+                  <div className="pd-reply-body">
+                    <div className="pd-reply-head">
+                      <button type="button" className="pd-reply-name" onClick={() => onOpenProfile(c.user_id)}>
+                        {c.profiles?.full_name || c.profiles?.username || 'Member'}
+                      </button>
+                      <span className="pd-reply-username">@{c.profiles?.username || 'user'}</span>
+                      <span className="pd-reply-dot">·</span>
+                      <span className="pd-reply-time">{timeAgo(c.created_at)}</span>
+                    </div>
+                    <p className="pd-reply-text">{c.body}</p>
+                  </div>
+                </div>
+              ))
             )}
           </div>
-        ))}
-      </article>
-
-      <section className="post-detail-comments" id="comments">
-        <h3>Comments ({comments.length})</h3>
-
-        <form onSubmit={handleComment} className="comment-form">
-          <textarea
-            value={newComment}
-            onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Write a comment..."
-            className="comment-textarea"
-            rows={3}
-          />
-
-          {commentError && (
-            <p className="comment-error">{commentError}</p>
-          )}
-
-          <div className="comment-form-actions">
-            <button
-              type="button"
-              className="comment-cancel-button"
-              onClick={() => {
-                setNewComment('');
-                setCommentError('');
-              }}
-            >
-              Cancel
-            </button>
-
-            <button
-              type="submit"
-              className="comment-submit-button"
-              disabled={submitting || !newComment.trim()}
-            >
-              {submitting ? 'Posting...' : 'Post Comment'}
-            </button>
-          </div>
-        </form>
-
-        <div className="comments-list">
-          {comments.length === 0 ? (
-            <p className="no-comments">
-              No comments yet. Be the first to comment!
-            </p>
-          ) : (
-            comments.map((c) => (
-              <div key={c.id} className="comment-item">
-                <strong>
-                 {c.profiles?.full_name || c.profiles?.username || 'User'}
-
-                </strong>
-
-                <p>{c.body}</p>
-              </div>
-            ))
-          )}
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </div></div>
   );
 }
