@@ -217,9 +217,10 @@ export function CommunityDetailScreen({ community, myId, onBack, onOpenProfile }
   onOpenProfile: (userId: string) => void
 }) {
   const [joined, setJoined] = useState(community.joined_by_me)
-  const [myRole, setMyRole] = useState<'owner' | 'admin' | 'member' | null>(community.owner_id === myId ? 'owner' : null)
   const [posts, setPosts] = useState<CommunityPost[] | null>(null)
   const [members, setMembers] = useState<CommunityMember[] | null>(null)
+  const [myRole, setMyRole] = useState<'owner' | 'admin' | 'member' | null>(community.owner_id === myId ? 'owner' : null)
+  const [joinBusy, setJoinBusy] = useState(false)
   const [requests, setRequests] = useState<JoinRequest[]>([])
   const [tab, setTab] = useState<'feed' | 'members' | 'about'>('feed')
   const [draft, setDraft] = useState('')
@@ -277,7 +278,8 @@ export function CommunityDetailScreen({ community, myId, onBack, onOpenProfile }
     setRequests((requestsRes.data as unknown as JoinRequest[]) || [])
     if (!membersRes.error) {
       const mine = (membersRes.data as unknown as ({ role: 'owner' | 'admin' | 'member'; user_id: string })[])?.find((m) => m.user_id === myId)
-      setMyRole(mine?.role || null)
+      setMyRole(mine?.role || (community.owner_id === myId ? 'owner' : null))
+      if (mine) setJoined(true)
     }
     void myMembershipRes
   }
@@ -285,18 +287,34 @@ export function CommunityDetailScreen({ community, myId, onBack, onOpenProfile }
   useEffect(() => { loadAll() }, [community.id])
 
   const requestToJoin = async () => {
+    if (joinBusy) return
+    setJoinBusy(true)
     if (community.visibility === 'public') {
-      const { error } = await supabase.from('community_members').insert({ community_id: community.id, role: 'member' })
-      if (error) { show(error.message); return }
+      const { data, error } = await supabase.rpc('join_community', { p_community_id: community.id })
+      if (error) {
+        show(error.message.includes('approval') ? 'This community requires approval to join.' : 'Could not join right now. Please try again.')
+        setJoinBusy(false)
+        return
+      }
+      if (data === 'already_member') {
+        setJoined(true)
+        if (!myRole) setMyRole('member')
+        show('You are already a member of this community.')
+        setJoinBusy(false)
+        return
+      }
       setJoined(true)
+      setMyRole((current) => current || 'member')
       show(`Joined ${community.name}`, 'success')
+      setJoinBusy(false)
       return
     }
     const { error } = await supabase
       .from('community_join_requests')
       .insert({ community_id: community.id, user_id: myId, status: 'pending' })
+    setJoinBusy(false)
     if (error) {
-      show(error.message.includes('duplicate') ? 'You already requested to join.' : error.message)
+      show(error.message.includes('duplicate') ? 'You already requested to join.' : 'Could not send your request. Please try again.')
       return
     }
     show('Request sent. A community admin will review it.', 'success')
