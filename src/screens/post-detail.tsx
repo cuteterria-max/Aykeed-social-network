@@ -121,18 +121,60 @@ return (
 </article>
 
   <section id="comments">
-    <h3>Comments ({comments.length})</h3>
-    {comments.length === 0 ? (
-      <p>No comments yet.</p>
-    ) : (
-      comments.map((c) => (
-        <div key={c.id}>
-          <strong>@{c.user_id}</strong>
-          <p>{c.body ?? c.content ?? ''}</p>
-        </div>
-      ))
-    )}
-  </section>
+  <h3>Comments ({comments.length})</h3>
+
+  <form onSubmit={async (e) => {
+    e.preventDefault();
+
+    if (!newComment.trim() || submitting) return;
+
+    setSubmitting(true);
+    setCommentError('');
+
+    const { error } = await supabase.from('comments').insert({
+      post_id: postId,
+      user_id: myId,
+      body: newComment.trim(),
+      parent_id: null,
+    });
+
+    if (error) {
+      setCommentError(error.message);
+    } else {
+      setNewComment('');
+
+      const result = await fetchComments(postId);
+      setComments(result.comments);
+    }
+
+    setSubmitting(false);
+  }}>
+    <textarea
+      value={newComment}
+      onChange={(e) => setNewComment(e.target.value)}
+      placeholder="Write a comment..."
+    />
+
+    <button type="submit" disabled={submitting}>
+      {submitting ? 'Posting...' : 'Post Comment'}
+    </button>
+  </form>
+
+  {commentError && <p>{commentError}</p>}
+
+  {comments.length === 0 ? (
+    <p>No comments yet.</p>
+  ) : (
+    comments.map((c) => (
+      <div key={c.id}>
+        <strong>
+          {c.profiles?.full_name  c.profiles?.username  'User'}
+        </strong>
+        <p>{c.body}</p>
+      </div>
+    ))
+  )}
+</section>
 </div>
 );
 }
