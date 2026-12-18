@@ -152,18 +152,17 @@ useEffect(() => {
      {Boolean(post.post_media?.[0]?.url) && (
   post.post_media[0].media_type === 'video' ? (
     <div>
-      <video
-      ref={videoRef}
-
-        className="post-image"
-        src={post.post_media[0].url}
-        controls
-        style={{ cursor: 'pointer' }}
-    onClick={() =>
-     onClick={(e) => { e.stopPropagation(); setFullMedia({ url: post.post_media[0].url, type: 'video' }) }}
-    }
-
-      />
+   <video
+  ref={videoRef}
+  className="post-image"
+  src={post.post_media[0].url}
+  controls
+  style={{ cursor: 'pointer' }}
+  onClick={(e) => {
+    e.stopPropagation();
+    setFullMedia({ url: post.post_media[0].url, type: 'video' });
+  }}
+/>
       <button
         type="button"
        onClick={(e) => { e.stopPropagation(); setFullMedia({ url: post.post_media[0].url, type: 'video' }) }}
