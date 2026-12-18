@@ -7,7 +7,7 @@ import { PostCard } from '../components/post-card'
 
 const PAGE_SIZE = 10
 
-export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, onOpenProfile, onRefreshProfile }: {
+export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, onOpenProfile, onRefreshProfile, onOpenPost }: {
   profile: Profile | null
   myId: string
   unreadCount: number
