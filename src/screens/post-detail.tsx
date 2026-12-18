@@ -76,7 +76,7 @@ export function PostDetailScreen({
     if (!newComment.trim() || submitting) return;
 
     setSubmitting(true);
-    setCommentError(‘’);
+   setCommentError('');
 
     try {
       const { error } = await supabase.from(‘comments’).insert({
