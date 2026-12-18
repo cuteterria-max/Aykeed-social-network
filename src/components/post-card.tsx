@@ -6,11 +6,12 @@ import { supabase } from '../lib/supabase'
 import { toggleLike, timeAgo, fetchComments } from '../lib/data'
 import { Avatar, ErrorBlock, EmptyBlock, LoadingBlock, useToast, ActionModal } from './shared'
 
-export function PostCard({ post, myId, onOpenProfile, onUpdate }: {
+export function PostCard({ post, myId, onOpenProfile, onUpdate, onOpenPost }: {
   post: Post
   myId: string
   onOpenProfile: (userId: string) => void
   onUpdate: (post: Post) => void
+  onOpenPost?: (postId: string, focusComments?: boolean) => void
 }) {
   const [liked, setLiked] = useState(post.liked_by_me)
   const [likeCount, setLikeCount] = useState(post.like_count)
@@ -107,10 +108,10 @@ useEffect(() => {
   }
 
   return (
-    <article className="post-card">
+   <article className="post-card" style={{ cursor: 'pointer' }} onClick={() => onOpenPost?.(post.id, false)}>
       {node}
       <div className="post-meta">
-        <button onClick={() => onOpenProfile(post.user_id)} aria-label={`Open ${author?.username || 'profile'}`}>
+      <button onClick={(e) => { e.stopPropagation(); onOpenProfile(post.user_id) }} aria-label={Open ${author?.username || 'profile'}}>
           <Avatar src={author?.avatar_url} name={author?.full_name} size={44} />
         </button>
         <div className="post-author">
@@ -119,26 +120,26 @@ useEffect(() => {
         </div>
         {menuOpen && (
           <>
-            <div className="menu-backdrop" onClick={() => setMenuOpen(false)} />
+          <div className="menu-backdrop" onClick={(e) => { e.stopPropagation(); setMenuOpen(false) }} />
             <div className="post-menu">
               {isMine && (
                 <>
-                  <button onClick={() => { setMenuOpen(false); setEditOpen(true) }}><Icon name="edit" size={16} /> Edit post</button>
-                  <button className="danger" onClick={() => { setMenuOpen(false); setConfirmDelete(true) }}><Icon name="trash" size={16} /> Delete post</button>
+                 <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setEditOpen(true) }}><Icon name="edit" size={16} />Edit post</button>
+                 <button className="danger" onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setDeleteOpen(true) }}><Icon name="trash" size={16} /> Delete post</button>
                 </>
               )}
-              <button onClick={() => { setMenuOpen(false); toggleSave() }}><Icon name="check" size={16} /> {saved === true ? 'Unsave post' : 'Save post'}</button>
+              <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); toggleSave() }}><Icon name="bookmark" size={16} /> {saved ? 'Unsave post' : 'Save post'}</button>
               <button onClick={() => { setMenuOpen(false); copyLink() }}><Icon name="send" size={16} /> Copy post link</button>
               {!isMine && (
                 <>
-                  <button onClick={() => { setMenuOpen(false); setHidden(true) }}><Icon name="eye" size={16} /> Hide post</button>
-                  <button className="danger" onClick={() => { setMenuOpen(false); setReportOpen(true) }}><Icon name="flag" size={16} /> Report post</button>
+                 <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setHidden(true) }}><Icon name="eye-off" size={16} /> Hide post</button>
+                 <button className="danger" onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setReportOpen(true) }}><Icon name="flag" size={16} /> Report post</button>
                 </>
               )}
             </div>
           </>
         )}
-        <button className="more-button" aria-label="More options" onClick={() => setMenuOpen(!menuOpen)}><Icon name="more" /></button>
+       <button className="more-button" aria-label="More options" onClick={(e) => { e.stopPropagation(); setMenuOpen((o) => !o) }}><Icon name="more" size={18} /></button>
       </div>
       {post.share_location && post.city && <div className="location-chip"><Icon name="pin" size={13} />{post.city}{post.country ? `, ${post.country}` : ''}</div>}
       {post.caption && <p className="post-copy">{post.caption}</p>}
@@ -153,13 +154,13 @@ useEffect(() => {
         controls
         style={{ cursor: 'pointer' }}
     onClick={() =>
-      setFullMedia({ url: post.post_media[0].url, type: 'video' })
+     onClick={(e) => { e.stopPropagation(); setFullMedia({ url: post.post_media[0].url, type: 'video' }) }}
     }
 
       />
       <button
         type="button"
-        onClick={() => setFullMedia({ url: post.post_media[0].url, type: 'video' })}
+       onClick={(e) => { e.stopPropagation(); setFullMedia({ url: post.post_media[0].url, type: 'video' }) }}
         style={{
           marginTop: '6px',
           fontSize: '12px',
@@ -178,14 +179,14 @@ useEffect(() => {
       className="post-image"
       src={post.post_media[0].url}
       alt={post.caption || 'Post image'}
-      onClick={() => setFullMedia({ url: post.post_media[0].url, type: 'image' })}
+      onClick={(e) => { e.stopPropagation(); setFullMedia({ url: post.post_media[0].url, type: 'image' }) }}
       style={{ cursor: 'zoom-in' }}
     />
   )
 )}
       <div className="post-actions">
-        <button className={liked ? 'liked' : ''} onClick={onLike}><Icon name="heart" size={21} filled={liked} /><span>{likeCount}</span></button>
-        <button onClick={() => setShowComments(!showComments)}><Icon name="comment" size={21} /><span>{post.comment_count}</span></button>
+       <button className={liked ? 'liked' : ''} onClick={(e) => { e.stopPropagation(); onLike() }}><Icon name="heart" size={21} />{likeCount}</button>
+        <button onClick={(e) => { e.stopPropagation(); onOpenPost?.(post.id, true) }}><Icon name="comment" size={21} />{commentCount}</button>
         <ShareButton post={post} />
       </div>
       {showComments && <CommentsPanel postId={post.id} myId={myId} onCountChange={(count) => onUpdate({ ...post, comment_count: count })} />}
@@ -279,7 +280,7 @@ useEffect(() => {
   {fullMedia && (
 
     <div
-      onClick={() => setFullMedia(null)}
+      onClick={(e) => { e.stopPropagation(); setFullMedia(null) }}
       style={{
         position: 'fixed',
         inset: 0,
@@ -294,7 +295,7 @@ useEffect(() => {
       <button
         type="button"
         aria-label="Close full view"
-        onClick={() => setFullMedia(null)}
+        onClick={(e) => { e.stopPropagation(); setFullMedia(null) }}
         style={{
           position: 'fixed',
           top: '16px',
