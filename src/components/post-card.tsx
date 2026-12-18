@@ -108,7 +108,11 @@ useEffect(() => {
   }
 
   return (
-   <article className="post-card" style={{ cursor: 'pointer' }} onClick={() => onOpenPost?.(post.id, false)}>
+   <article
+  className="post-card"
+  style={{ cursor: 'pointer' }}
+  onClick={() => onOpenPost?.(post.id)}
+>
       {node}
       <div className="post-meta">
 <button
