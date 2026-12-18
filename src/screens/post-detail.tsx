@@ -23,7 +23,29 @@ let active = true;
 setLoading(true);
 
 Promise.all([
-  supabase.from('posts').select('*').eq('id', postId).single(),
+ supabase
+  .from(‘posts’)
+  .select(`
+    *,
+    profiles!posts_user_id_fkey (
+      id,
+      username,
+      full_name,
+      avatar_url,
+      city,
+      country,
+      visibility
+    ),
+    post_media (
+      id,
+      post_id,
+      url,
+      media_type,
+      position
+    )
+  `)
+  .eq(‘id’, postId)
+  .single(),
   fetchComments(postId),
 ]).then(([postRes, commentList]) => {
   if (!active) return;
