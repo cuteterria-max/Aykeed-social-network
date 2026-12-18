@@ -24,6 +24,7 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate, onOpenPost }: {
   const [editText, setEditText] = useState(post.caption)
   const [savingEdit, setSavingEdit] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [reportOpen, setReportOpen] = useState(false)
   const [reportReason, setReportReason] = useState('')
@@ -142,7 +143,7 @@ useEffect(() => {
               <button onClick={() => { setMenuOpen(false); copyLink() }}><Icon name="send" size={16} /> Copy post link</button>
               {!isMine && (
                 <>
-                 <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setHidden(true) }}><Icon name="eye-off" size={16} /> Hide post</button>
+                 <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setHidden(true) }}><Icon name="eye" size={16} /> Hide post</button>
                  <button className="danger" onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setReportOpen(true) }}><Icon name="flag" size={16} /> Report post</button>
                 </>
               )}

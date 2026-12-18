@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
-import { fetchComments } from '../lib/posts';
+import { fetchComments } from '../lib/data';
 import type { Post, Comment } from '../lib/supabase';
 
 export function PostDetailScreen({
@@ -59,6 +59,7 @@ export function PostDetailScreen({
         }
 
         setComments(commentList.comments ?? []);
+        if (commentList.error) setCommentError(commentList.error);
         setLoading(false);
       })
       .catch(() => {

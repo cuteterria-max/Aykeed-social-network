@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 export type IconName =
   | 'home' | 'search' | 'users' | 'message' | 'plus' | 'bell' | 'heart' | 'comment' | 'send'
   | 'pin' | 'more' | 'back' | 'settings' | 'camera' | 'globe' | 'chevron' | 'lock' | 'shield'
-  | 'image' | 'check' | 'eye' | 'trash' | 'edit' | 'logout' | 'person' | 'flag' | 'block'
+  | 'image' | 'check' | 'eye' | 'eye-off' | 'bookmark' | 'trash' | 'edit' | 'logout' | 'person' | 'flag' | 'block'
 
 export function Icon({ name, size = 22, filled = false }: { name: IconName; size?: number; filled?: boolean }) {
   const paths: Record<IconName, ReactNode> = {
@@ -29,6 +29,8 @@ export function Icon({ name, size = 22, filled = false }: { name: IconName; size
     image: <><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></>,
     check: <><path d="m5 12 4 4L19 6" /></>,
     eye: <><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.7" /></>,
+    'eye-off': <><path d="M17 5.6A12.7 12.7 0 0 0 12 4.7c-6 0-9.5 6-9.5 6a17.6 17.6 0 0 0 3.1 3.9M9.9 9.9a2.7 2.7 0 0 0 3.8 3.8M2.2 2.2l19.6 19.6" /></>,
+    bookmark: <><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" /></>,
     trash: <><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" /></>,
     edit: <><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></>,
     logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5M21 12H9" /></>,

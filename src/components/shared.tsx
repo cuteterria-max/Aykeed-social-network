@@ -128,3 +128,4 @@ export type Screen =
   | 'settings'
   | 'chat'
   | 'community-detail'
+  | 'post-detail'

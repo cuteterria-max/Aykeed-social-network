@@ -13,7 +13,7 @@ busy: boolean
 }
 
 const REVERSE_GEOCODE_URL = (lat: number, lon: number) =>
-https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1
+	`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1`
 
 export function useLocationService() {
 const [state, setState] = useState<LocationState>({
@@ -38,7 +38,7 @@ try {
 const response = await fetch(REVERSE_GEOCODE_URL(latitude, longitude), {
 headers: { Accept: 'application/json' },
 })
-if (!response.ok) throw new Error(geocode failed (${response.status}))
+if (!response.ok) throw new Error(`geocode failed (${response.status})`)
 const data = await response.json()
 const address = data?.address || {}
 const city =
@@ -49,7 +49,7 @@ address.municipality ||
 address.county ||
 ''
 const country = address.country || ''
-const locationName = city && country ? ${city}, ${country} : city || country
+const locationName = city && country ? `${city}, ${country}` : city || country
 return { city, country, locationName }
 } catch {
 return { city: '', country: '', locationName: '' }
@@ -110,11 +110,11 @@ error: denied ? 'Location permission was denied' : 'Could not get your location'
 }, [])
 
 const setManualLocation = useCallback(async (userId: string, city: string, country: string) => {
-const locationName = city && country ? ${city}, ${country} : city || country
+const locationName = city && country ? `${city}, ${country}` : city || country
 await supabase
-.from('profiles')
-.update({ city, country, location_sharing: city || country ? 'city' : 'off' })
-.eq('id', userId)
+	.from('profiles')
+	.update({ city, country, location_sharing: city || country ? 'city' : 'off' })
+	.eq('id', userId)
 setState((s) => ({ ...s, city, country, locationName, busy: false }))
 }, [])
 
