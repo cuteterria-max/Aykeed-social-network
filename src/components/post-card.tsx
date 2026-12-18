@@ -147,7 +147,13 @@ useEffect(() => {
         )}
        <button className="more-button" aria-label="More options" onClick={(e) => { e.stopPropagation(); setMenuOpen((o) => !o) }}><Icon name="more" size={18} /></button>
       </div>
-     {post.share_location && post.city && <div className="location-chip"><Icon name="pin" size={13} />{post.city}{post.country ? , ${post.country} : ''}</div>}
+     {post.share_location && post.city && <div className="location-chip"><Icon name="pin" size={13} />{post.city}{post.country ? , ${post.countr{post.share_location && post.city && (
+  <div className="location-chip">
+    <Icon name="pin" size={13} />
+    {post.city}
+    {post.country ? , ${post.country} : ''}
+  </div>
+)}y} : ''}</div>}
       {post.caption && <p className="post-copy">{post.caption}</p>}
      {Boolean(post.post_media?.[0]?.url) && (
   post.post_media[0].media_type === 'video' ? (
