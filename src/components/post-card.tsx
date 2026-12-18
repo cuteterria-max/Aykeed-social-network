@@ -195,6 +195,7 @@ useEffect(() => {
   e.stopPropagation();
   setShowComments(true);
 }}>
+     </button>
         <ShareButton post={post} />
       </div>
       {showComments && <CommentsPanel postId={post.id} myId={myId} onCountChange={(count) => onUpdate({ ...post, comment_count: count })} />}
