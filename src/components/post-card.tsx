@@ -191,11 +191,12 @@ useEffect(() => {
 )}
       <div className="post-actions">
        <button className={liked ? 'liked' : ''} onClick={(e) => { e.stopPropagation(); onLike() }}><Icon name="heart" size={21} />{likeCount}</button>
-   <button onClick={(e) => {
+<button onClick={(e) => {
   e.stopPropagation();
   setShowComments(true);
 }}>
-     </button>
+  <MessageCircle size={21} />
+</button>
         <ShareButton post={post} />
       </div>
       {showComments && <CommentsPanel postId={post.id} myId={myId} onCountChange={(count) => onUpdate({ ...post, comment_count: count })} />}
