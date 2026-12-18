@@ -116,7 +116,7 @@ onClick={(e) => {
 e.stopPropagation();
 onOpenProfile(post.user_id);
 }}
-aria-label={Open ${author?.username || "profile"}}
+aria-label={"Open " + (author?.username || "profile")}
           <Avatar src={author?.avatar_url} name={author?.full_name} size={44} />
         </button>
         <div className="post-author">
