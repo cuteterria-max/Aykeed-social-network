@@ -133,7 +133,7 @@ export function PostDetailScreen({
               className="post-author-name"
               onClick={() => onOpenProfile(post.user_id)}
             >
-             {post.profiles?.full_name  post.profiles?.username  'User'}
+          {post.profiles?.full_name  post.profiles?.username  ‘User’}
             </button>
 
             <span>
