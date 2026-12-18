@@ -203,11 +203,10 @@ useEffect(() => {
     setShowCommentInput(prev => !prev)
   }}
 >
-  <Icon name="comment" size={21} />
+ <Icon name="comment" size={21} />
   {post.comment_count ?? 0}
 </button>
-</button>
-        <ShareButton post={post} />
+<ShareButton post={post} />
       </div>
      {showCommentInput && (
   <QuickCommentForm
