@@ -71,17 +71,51 @@ return (
 <span>Post</span>
 </div>
 
-  <article>
-    <p onClick={() => onOpenProfile(post.user_id)}>@{post.user_id}</p>
-    {post.caption && <p className="post-copy">{post.caption}</p>}
-    {post.post_media?.[0]?.url && (
-      post.post_media[0].media_type === 'video' ? (
-        <video src={post.post_media[0].url} controls playsInline className="post-image" />
+<article>
+  <div className="post-author">
+    <img
+      src={post.profiles?.avatar_url || '/default-avatar.png'}
+      alt="Profile"
+      className="post-avatar"
+    />
+
+    <div>
+      <p
+        onClick={() => onOpenProfile(post.user_id)}
+        style={{ cursor: 'pointer' }}
+      >
+        {post.profiles?.full_name  post.profiles?.username  'User'}
+      </p>
+
+      <span>
+        @{post.profiles?.username || 'user'}
+      </span>
+    </div>
+  </div>
+
+  {post.caption && (
+    <p className="post-copy">{post.caption}</p>
+  )}
+
+  {post.post_media?.map((media) => (
+    <div key={media.id}>
+      {media.media_type === 'video' ? (
+        <video
+          src={media.url}
+          controls
+          playsInline
+          className="post-image"
+        />
       ) : (
-        <img src={post.post_media[0].url} alt="" className="post-image" />
-      )
-    )}
-  </article>
+        <img
+          src={media.url}
+          alt="Post media"
+          className="post-image"
+        />
+      )}
+    </div>
+  ))}
+</article>
 
   <section id="comments">
     <h3>Comments ({comments.length})</h3>
