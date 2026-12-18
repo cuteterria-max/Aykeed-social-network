@@ -30,7 +30,7 @@ Promise.all([
   if (!postRes.error && postRes.data) {
     setPost(postRes.data as Post);
   }
-  setComments(commentList ?? []);
+  setComments(commentList.comments ?? []);
   setLoading(false);
 });
 
