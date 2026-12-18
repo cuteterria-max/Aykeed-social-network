@@ -147,16 +147,17 @@ export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, on
             />
           )}
       {!loading && posts.map((post) => (
-  <PostCard
-    post={post}
-    key={post.id}
-    myId={myId}
-    onOpenProfile={onOpenProfile}
-    onUpdate={updatePost}
-    onOpenPost={onOpenPost}
-  />
-))}
-        {loadingMore && <LoadingBlock label="Loading more…" />}
+        <PostCard
+          post={post}
+          key={post.id}
+          myId={myId}
+          onOpenProfile={onOpenProfile}
+          onUpdate={updatePost}
+          onOpenPost={onOpenPost}
+        />
+      ))}
+      {loadingMore && <LoadingBlock label="Loading more…" />}
+        </section>
       </main>
       {addStoryOpen && <AddStoryModal myId={myId} onClose={() => setAddStoryOpen(false)} onDone={() => { setAddStoryOpen(false); loadStories() }} showError={show} />}
       {viewingStory && <StoryViewer stories={viewingStory} onClose={() => setViewingStory(null)} onDelete={(id) => { setStories((list) => list.filter((s) => s.id !== id)); setViewingStory(null) }} isMine={myId} />}
