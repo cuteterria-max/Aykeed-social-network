@@ -25,6 +25,7 @@ function AppInner() {
   const [activeChat, setActiveChat] = useState<Conversation | null>(null)
   const [activeCommunity, setActiveCommunity] = useState<Community | null>(null)
   const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
+  const [activePostId, setActivePostId] = useState<string | null>(null)
   const { show, node } = useToast()
   const { unreadCount, refreshUnread } = useUnreadNotifications(Boolean(userId))
 
