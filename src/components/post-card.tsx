@@ -16,7 +16,7 @@ export function PostCard({ post, myId, onOpenProfile, onUpdate, onOpenPost }: {
   const [liked, setLiked] = useState(post.liked_by_me)
   const [likeCount, setLikeCount] = useState(post.like_count)
   const [busy, setBusy] = useState(false)
-  const [showComments, setShowComments] = useState(false)
+  const [showCommentInput, setShowCommentInput] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [deleted, setDeleted] = useState(false)
@@ -197,11 +197,15 @@ useEffect(() => {
 )}
       <div className="post-actions">
        <button className={liked ? 'liked' : ''} onClick={(e) => { e.stopPropagation(); onLike() }}><Icon name="heart" size={21} />{likeCount}</button>
-<button onClick={(e) => {
-  e.stopPropagation();
- setShowComments(prev => !prev);
-}}>
-<Icon name="comment" size={21} /> {post.comment_count || 0}
+<button
+  onClick={(e) => {
+    e.stopPropagation()
+    setShowCommentInput(prev => !prev)
+  }}
+>
+  <Icon name="comment" size={21} />
+  {post.comment_count ?? 0}
+</button>
 </button>
         <ShareButton post={post} />
       </div>
