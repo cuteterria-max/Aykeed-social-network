@@ -19,7 +19,7 @@ export function PostDetailScreen({
   const [loading, setLoading] = useState(true);
   const [newComment, setNewComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [commentError, setCommentError] = useState(‘’);
+  const [commentError, setCommentError] = useState('');
 
   useEffect(() => {
     let active = true;
