@@ -145,9 +145,16 @@ export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, on
               hint={feed === 'local' ? 'Add your city in your profile or switch to Worldwide.' : 'Be the first to share something.'}
             />
           )}
-          {!loading && posts.map((post) => <PostCard post={post} key={post.id} myId={myId} onOpenProfile={onOpenProfile} onUpdate={updatePost} />)}
-        </section>
-        <div ref={sentinel} />
+         {!loading && posts.map((post) => (
+  <PostCard
+    post={post}
+    key={post.id}
+    myId={myId}
+    onOpenProfile={onOpenProfile}
+    onUpdate={updatePost}
+    onOpenPost={onOpenPost}
+  />
+))}
         {loadingMore && <LoadingBlock label="Loading more…" />}
       </main>
       {addStoryOpen && <AddStoryModal myId={myId} onClose={() => setAddStoryOpen(false)} onDone={() => { setAddStoryOpen(false); loadStories() }} showError={show} />}
