@@ -193,7 +193,7 @@ useEffect(() => {
        <button className={liked ? 'liked' : ''} onClick={(e) => { e.stopPropagation(); onLike() }}><Icon name="heart" size={21} />{likeCount}</button>
 <button onClick={(e) => {
   e.stopPropagation();
-  setShowComments(true);
+ setShowComments(prev => !prev);
 }}>
 <Icon name="comment" size={21} /> {post.comment_count || 0}
 </button>
