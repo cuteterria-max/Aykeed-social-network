@@ -195,7 +195,7 @@ useEffect(() => {
   e.stopPropagation();
   setShowComments(true);
 }}>
-  <MessageCircle size={21} />
+ <Icon name="message-circle" />
 </button>
         <ShareButton post={post} />
       </div>
