@@ -87,7 +87,7 @@ return (
         onClick={() => onOpenProfile(post.user_id)}
         style={{ cursor: 'pointer' }}
       >
-        {post.profiles?.full_name  post.profiles?.username  'User'}
+       {post.profiles?.full_name  post.profiles?.username  'User'}
       </p>
 
       <span>
