@@ -79,7 +79,7 @@ export function PostDetailScreen({
    setCommentError('');
 
     try {
-      const { error } = await supabase.from(‘comments’).insert({
+     const { error } = await supabase.from('comments').insert({
         post_id: postId,
         user_id: myId,
         body: newComment.trim(),
@@ -91,150 +91,137 @@ export function PostDetailScreen({
         return;
       }
 
-      setNewComment(‘’);
+      setNewComment('');
 
       const result = await fetchComments(postId);
       setComments(result.comments ?? []);
     } catch {
-      setCommentError(‘Unable to post comment. Please try again.’);
+      setCommentError('Unable to post comment. Please try again.');
     } finally {
       setSubmitting(false);
     }
   };
 
   if (loading) {
-    return <div className=“post-detail-loading”>Loading post...</div>;
+    return <div className="post-detail-loading">Loading post...</div>;
   }
 
   if (!post) {
-    return <div className=“post-detail-loading”>Post not found.</div>;
+    return <div className="post-detail-loading">Post not found.</div>;
   }
 
   return (
-    <div className=“post-detail-page”>
-
-      <header className=“post-detail-header”>
-        <button type=“button” onClick={onBack} className=“post-back-button”>
+    <div className="post-detail-page">
+      <header className="post-detail-header">
+        <button type="button" onClick={onBack} className="post-back-button">
           ← Back
         </button>
         <h2>Post</h2>
       </header>
 
-      <article className=“post-detail-card”>
-
-        <div className=“post-author”>
+      <article className="post-detail-card">
+        <div className="post-author">
           <img
-            src={post.profiles?.avatar_url || ‘/default-avatar.png’}
-            alt=“Profile”
-            className=“post-avatar”
+            src={post.profiles?.avatar_url || '/default-avatar.png'}
+            alt="Profile"
+            className="post-avatar"
           />
 
-          <div className=“post-author-info”>
+          <div className="post-author-info">
             <button
-              type=“button”
-              className=“post-author-name”
+              type="button"
+              className="post-author-name"
               onClick={() => onOpenProfile(post.user_id)}
             >
-              {post.profiles?.full_name ||
-                post.profiles?.username ||
-                ‘User’}
+              {post.profiles?.full_name  post.profiles?.username  'User'}
             </button>
 
             <span>
-              @{post.profiles?.username || ‘user’}
+              @{post.profiles?.username || 'user'}
             </span>
           </div>
         </div>
 
         {post.caption && (
-          <p className=“post-copy”>{post.caption}</p>
+          <p className="post-copy">{post.caption}</p>
         )}
 
         {post.post_media?.map((media) => (
-          <div key={media.id} className=“post-detail-media”>
-            {media.media_type === ‘video’ ? (
+          <div key={media.id} className="post-detail-media">
+            {media.media_type === 'video' ? (
               <video
                 src={media.url}
                 controls
                 playsInline
-                className=“post-image”
+                className="post-image"
               />
             ) : (
               <img
                 src={media.url}
-                alt=“Post media”
-                className=“post-image”
+                alt="Post media"
+                className="post-image"
               />
             )}
           </div>
         ))}
-
       </article>
 
-      <section className=“post-detail-comments” id=“comments”>
-
+      <section className="post-detail-comments" id="comments">
         <h3>Comments ({comments.length})</h3>
 
-        <form onSubmit={handleComment} className=“comment-form”>
-
+        <form onSubmit={handleComment} className="comment-form">
           <textarea
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
-            placeholder=“Write a comment...”
-            className=“comment-textarea”
+            placeholder="Write a comment..."
+            className="comment-textarea"
             rows={3}
           />
 
           {commentError && (
-            <p className=“comment-error”>{commentError}</p>
+            <p className="comment-error">{commentError}</p>
           )}
 
-          <div className=“comment-form-actions”>
-
+          <div className="comment-form-actions">
             <button
-              type=“button”
-              className=“comment-cancel-button”
+              type="button"
+              className="comment-cancel-button"
               onClick={() => {
-                setNewComment(‘’);
-                setCommentError(‘’);
+                setNewComment('');
+                setCommentError('');
               }}
             >
               Cancel
             </button>
 
             <button
-              type=“submit”
-              className=“comment-submit-button”
+              type="submit"
+              className="comment-submit-button"
               disabled={submitting || !newComment.trim()}
             >
-              {submitting ? ‘Posting...’ : ‘Post Comment’}
+              {submitting ? 'Posting...' : 'Post Comment'}
             </button>
-
           </div>
         </form>
 
-        <div className=“comments-list”>
+        <div className="comments-list">
           {comments.length === 0 ? (
-            <p className=“no-comments”>No comments yet. Be the first to comment!</p>
+            <p className="no-comments">
+              No comments yet. Be the first to comment!
+            </p>
           ) : (
             comments.map((c) => (
-              <div key={c.id} className=“comment-item”>
-
+              <div key={c.id} className="comment-item">
                 <strong>
-                  {c.profiles?.full_name ||
-                    c.profiles?.username ||
-                    ‘User’}
+                  {c.profiles?.full_name  c.profiles?.username  'User'}
                 </strong>
 
                 <p>{c.body}</p>
-
               </div>
             ))
           )}
         </div>
-
       </section>
-
     </div>
   );
 }
