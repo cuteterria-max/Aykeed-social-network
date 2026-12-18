@@ -213,7 +213,8 @@ export function PostDetailScreen({
             comments.map((c) => (
               <div key={c.id} className="comment-item">
                 <strong>
-                  {c.profiles?.full_name  c.profiles?.username  'User'}
+                 {c.profiles?.full_name || c.profiles?.username || 'User'}
+
                 </strong>
 
                 <p>{c.body}</p>
