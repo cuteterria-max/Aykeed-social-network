@@ -146,7 +146,7 @@ export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, on
               hint={feed === 'local' ? 'Add your city in your profile or switch to Worldwide.' : 'Be the first to share something.'}
             />
           )}
-         {!loading && posts.map((post) => (
+        {!loading && posts.map((post) => (
   <PostCard
     post={post}
     key={post.id}
