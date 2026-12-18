@@ -13,6 +13,7 @@ export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, on
   unreadCount: number
   navigate: (screen: 'create' | 'notifications') => void
   onOpenProfile: (userId: string) => void
+  onOpenPost: (postId: string) => void
   onRefreshProfile: () => Promise<void>
 }) {
   const [feed, setFeed] = useState<'worldwide' | 'local'>('worldwide')
