@@ -151,7 +151,7 @@ useEffect(() => {
   <div className="location-chip">
     <Icon name="pin" size={13} />
     {post.city}
-    {post.country ? , ${post.country} : ""}
+   {post.country ? , ${post.country} : ""}
   </div>
 )}
       {post.caption && <p className="post-copy">{post.caption}</p>}
