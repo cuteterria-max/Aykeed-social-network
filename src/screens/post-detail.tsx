@@ -1,4 +1,4 @@
-import { useEffect, useState } from ‘react’;
+import { useEffect, useState } from 'react';
 import { supabase } from ‘../lib/supabase’;
 import { fetchComments } from ‘../lib/data’;
 import type { Post, Comment } from ‘../lib/supabase’;
