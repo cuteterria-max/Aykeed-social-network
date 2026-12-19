@@ -11,6 +11,7 @@ import { NotificationsScreen, useUnreadNotifications } from './screens/notificat
 import { ProfileScreen } from './screens/profile'
 import { SettingsScreen } from './screens/settings'
 import { CreateScreen } from './screens/create'
+import { DatingScreen } from './screens/dating'
 import { LoadingBlock } from './components/shared'
 import { PostDetailScreen } from './screens/post-detail'
 type Screen =
@@ -24,6 +25,7 @@ function AppInner() {
   const [verificationEmail, setVerificationEmail] = useState('')
   const [activeChat, setActiveChat] = useState<Conversation | null>(null)
   const [activeCommunity, setActiveCommunity] = useState<Community | null>(null)
+  const [datingOpen, setDatingOpen] = useState(false)
   const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
   const [activePostId, setActivePostId] = useState<string | null>(null)
   const { show, node } = useToast()
@@ -145,13 +147,17 @@ function AppInner() {
     />
   )}
 
-        {screen === 'explore' && (
+        {screen === 'explore' && !datingOpen && (
           <ExploreScreen
             myId={userId}
             myProfile={profile}
             onOpenProfile={openProfile}
             onOpenCommunity={openCommunity}
+            onOpenDating={() => { setDatingOpen(true); window.scrollTo({ top: 0 }) }}
           />
+        )}
+        {screen === 'explore' && datingOpen && (
+          <DatingScreen myId={userId} onBack={() => { setDatingOpen(false); window.scrollTo({ top: 0 }) }} />
         )}
         {screen === 'communities' && (
           <CommunitiesScreen myId={userId} onOpenCommunity={openCommunity} />
