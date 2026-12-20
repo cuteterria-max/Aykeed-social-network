@@ -617,3 +617,83 @@
   .pd-action { padding: 9px 18px; font-size: 13px; }
   .pd-reply-text { font-size: 14px; }
 }
+
+/* ---------- Dating ---------- */
+.dating-shell { min-height: 100%; display: flex; flex-direction: column; }
+.dating-entry { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 15px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(120deg, rgba(53,120,255,.14), rgba(53,120,255,.05)); color: #fff; cursor: pointer; text-align: left; transition: background .15s; }
+.dating-entry:hover { background: linear-gradient(120deg, rgba(53,120,255,.22), rgba(53,120,255,.08)); }
+.dating-entry-icon { width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 12px; background: var(--blue); color: #fff; }
+.dating-entry-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dating-entry-text strong { font-size: 14px; }
+.dating-entry-text small { color: #9aa5b5; font-size: 11px; }
+.dating-entry svg:last-child { color: #687486; }
+.dating-header-actions { display: flex; gap: 6px; }
+.dating-inactive { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 46px 22px; }
+.dating-inactive-icon { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: rgba(53,120,255,.14); color: var(--blue-light); }
+.dating-inactive h2 { font-size: 18px; color: #fff; }
+.dating-inactive p { color: #9aa5b5; font-size: 13px; line-height: 1.55; max-width: 340px; }
+.dating-primary { padding: 12px 22px; border: none; border-radius: 22px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; transition: filter .15s; }
+.dating-primary:hover:not(:disabled) { filter: brightness(1.12); }
+.dating-primary:disabled { opacity: .55; cursor: default; }
+.dating-ghost { padding: 12px 22px; border: 1px solid var(--line); border-radius: 22px; background: transparent; color: #d7dbe3; font-size: 13px; font-weight: 600; cursor: pointer; }
+.dating-prefs-toggle { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); color: #9aa5b5; font-size: 11px; font-weight: 600; cursor: pointer; }
+.dating-prefs { display: flex; flex-direction: column; gap: 12px; padding: 14px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); }
+.dating-pref-row { display: flex; align-items: center; gap: 12px; color: #d7dbe3; font-size: 12px; }
+.dating-pref-row input[type="range"] { flex: 1; accent-color: var(--blue); }
+.dating-deck { position: relative; height: 520px; max-width: 400px; margin: 0 auto; }
+.dating-card { position: absolute; inset: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); overflow: hidden; box-shadow: 0 12px 34px rgba(0,0,0,.45); touch-action: pan-y; user-select: none; transition: transform .32s ease, opacity .32s ease; will-change: transform; }
+.dating-card.exit-right { transform: translateX(140%) rotate(18deg) !important; opacity: 0; }
+.dating-card.exit-left { transform: translateX(-140%) rotate(-18deg) !important; opacity: 0; }
+.dating-card-behind { transform: scale(.94) translateY(12px); opacity: .55; z-index: -1; }
+.dating-card-photo { position: relative; flex: 1; min-height: 0; background: var(--surface-3); }
+.dating-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+.dating-photo-fallback { width: 100%; height: 100%; display: grid; place-items: center; font-size: 64px; font-weight: 700; color: #fff; background: linear-gradient(140deg, #1b2740, #10151e); }
+.dating-badge { position: absolute; top: 18px; padding: 5px 13px; border-radius: 9px; font-size: 15px; font-weight: 800; letter-spacing: .06em; border: 2.5px solid; pointer-events: none; }
+.dating-badge.like { left: 16px; color: #2fbf67; border-color: #2fbf67; transform: rotate(-14deg); }
+.dating-badge.pass { right: 16px; color: #ff4d6a; border-color: #ff4d6a; transform: rotate(14deg); }
+.dating-photo-dots { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; }
+.dating-photo-dots span { width: 16px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.35); }
+.dating-photo-dots span.active { background: #fff; }
+.dating-photo-nav { position: absolute; top: 0; bottom: 0; width: 34%; border: none; background: transparent; color: transparent; cursor: pointer; }
+.dating-photo-nav.left { left: 0; }
+.dating-photo-nav.right { right: 0; }
+.dating-card-info { padding: 13px 16px 6px; color: #fff; }
+.dating-card-info h3 { font-size: 19px; font-weight: 800; }
+.dating-card-city { display: flex; align-items: center; gap: 5px; margin-top: 3px; color: #9aa5b5; font-size: 12px; }
+.dating-card-bio { margin-top: 7px; color: #d7dbe3; font-size: 12.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dating-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.dating-chips span { padding: 4px 10px; border-radius: 11px; background: var(--surface-3); color: #b9c2d0; font-size: 10.5px; }
+.dating-card-intent { display: flex; align-items: center; gap: 6px; margin-top: 9px; color: var(--blue-light); font-size: 11.5px; font-weight: 600; }
+.dating-card-actions { display: flex; justify-content: center; gap: 18px; padding: 10px 0 16px; }
+.dating-swipe { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; transition: transform .15s, background .15s; }
+.dating-swipe:active { transform: scale(.92); }
+.dating-swipe.pass { color: #ff4d6a; }
+.dating-swipe.pass:hover { background: rgba(255,77,106,.14); }
+.dating-swipe.like { color: #2fbf67; }
+.dating-swipe.like:hover { background: rgba(47,191,103,.14); }
+.dating-match-list { display: flex; flex-direction: column; gap: 8px; }
+.dating-match-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: #fff; cursor: pointer; text-align: left; transition: background .15s; }
+.dating-match-row:hover { background: var(--surface-2); }
+.dating-match-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dating-match-info strong { font-size: 14px; }
+.dating-match-info span { color: #687486; font-size: 11.5px; }
+.dating-match-row > svg:last-child { color: #687486; }
+.dating-chat { display: flex; flex-direction: column; min-height: 0; }
+.dating-chat-list { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 6px 0 12px; overflow-y: auto; }
+.dating-bubble { max-width: 76%; padding: 9px 13px; border-radius: 17px; background: var(--surface-3); color: #e7ebf2; font-size: 13px; line-height: 1.45; align-self: flex-start; overflow-wrap: anywhere; }
+.dating-bubble.mine { align-self: flex-end; background: var(--blue); color: #fff; }
+.dating-chat-composer { display: flex; gap: 8px; padding: 10px 0 18px; position: sticky; bottom: 0; background: var(--bg); }
+.dating-chat-composer input { flex: 1; min-width: 0; padding: 11px 15px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface-2); color: #fff; font-size: 13px; outline: none; }
+.dating-chat-composer button { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: none; border-radius: 50%; background: var(--blue); color: #fff; cursor: pointer; }
+.dating-chat-composer button:disabled { opacity: .5; }
+.dating-form { display: flex; flex-direction: column; gap: 13px; padding-bottom: 30px; }
+.dating-photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dating-photo-cell { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.dating-photo-cell img { width: 100%; height: 100%; object-fit: cover; }
+.dating-photo-remove { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; display: grid; place-items: center; border: none; border-radius: 50%; background: rgba(0,0,0,.65); color: #ff6b81; cursor: pointer; }
+.dating-photo-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; aspect-ratio: 1; border: 1.5px dashed var(--line); border-radius: 12px; color: #687486; font-size: 10.5px; cursor: pointer; }
+.dating-photo-add:hover { color: var(--blue-light); border-color: var(--blue); }
+.dating-match-celebration { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 8px 4px 4px; }
+.dating-match-avatars { display: flex; align-items: center; gap: 14px; }
+.dating-match-heart { color: #ff4d6a; }
+.dating-match-text { color: #d7dbe3; font-size: 14px; }

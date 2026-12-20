@@ -7,11 +7,12 @@ import { PostCard } from '../components/post-card'
 
 type SearchTab = 'people' | 'posts' | 'communities'
 
-export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity }: {
+export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity, onOpenDating }: {
   myId: string
   myProfile: Profile | null
   onOpenProfile: (userId: string) => void
   onOpenCommunity: (community: Community) => void
+  onOpenDating: () => void
 }) {
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<SearchTab>('people')
@@ -136,6 +137,12 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity 
           <Icon name="search" size={20} />
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="People, places or communities" />
         </label>
+
+        <button className="dating-entry" onClick={onOpenDating}>
+          <span className="dating-entry-icon"><Icon name="heart" size={22} filled /></span>
+          <span className="dating-entry-text"><strong>Dating</strong><small>Meet people near you · 18+</small></span>
+          <Icon name="chevron" size={16} />
+        </button>
 
         {query.trim() ? (
           <>

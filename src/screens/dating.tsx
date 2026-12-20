@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef, useCallback } from 'react'
+import { supabase } from '../lib/supabase'
 import { Icon } from '../lib/icons'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
 import { uploadToMediaBucket } from '../lib/data'
