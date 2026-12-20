@@ -78,21 +78,47 @@ export function PostDetailScreen({
   }, [postId, loadComments]);
 
   const handleLike = async () => {
-    if (likeBusy) return;
-    setLikeBusy(true);
-    const nextLiked = !liked;
-    setLiked(nextLiked);
-    setLikeCount((c) => c + (nextLiked ? 1 : -1));
-    const { error } = await toggleLike(postId, liked);
+  if (likeBusy) return;
+
+  const previousLiked = liked;
+  const previousCount = likeCount;
+  const nextLiked = !previousLiked;
+  const nextCount = Math.max(
+    0,
+    previousCount + (nextLiked ? 1 : -1)
+  );
+
+  setLikeBusy(true);
+  setLiked(nextLiked);
+  setLikeCount(nextCount);
+
+  try {
+    const { error } = await toggleLike(postId, previousLiked);
+
     if (error) {
-      setLiked(!nextLiked);
-      setLikeCount((c) => c + (nextLiked ? -1 : 1));
+      setLiked(previousLiked);
+      setLikeCount(previousCount);
       show('Could not save your like. Try again.');
-    } else {
-      setPost((p) => p ? { ...p, liked_by_me: nextLiked, like_count: likeCount + (nextLiked ? 1 : -1) } : p);
+      return;
     }
+
+    setPost((p) =>
+      p
+        ? {
+            ...p,
+            liked_by_me: nextLiked,
+            like_count: nextCount,
+          }
+        : p
+    );
+  } catch {
+    setLiked(previousLiked);
+    setLikeCount(previousCount);
+    show('Could not save your like. Try again.');
+  } finally {
     setLikeBusy(false);
-  };
+  }
+};
 
   const handleShare = async () => {
     const url = `${window.location.origin}/?post=${postId}`;
