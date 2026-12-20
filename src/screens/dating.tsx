@@ -533,7 +533,7 @@ try {
   const { data, error: updateErr } = await supabase
    .from('dating_profiles')
     .update(payload)
-    .eq(‘user_id’, myId)
+   .eq('user_id', myId)
     .select()
     .maybeSingle()
 
