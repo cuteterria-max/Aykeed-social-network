@@ -78,28 +78,40 @@ export async function fetchPosts(options: {
 }
 
 export async function hydratePosts(posts: Post[], myId: string): Promise<Post[]> {
-  if (posts.length === 0) return posts
-  const ids = posts.map((p) => p.id)
+  if (posts.length === 0) return posts;
+
+  const ids = posts.map((p) => p.id);
+
   const [likesRes, commentsRes, myLikesRes] = await Promise.all([
     supabase.from('likes').select('post_id').in('post_id', ids),
     supabase.from('comments').select('post_id').in('post_id', ids),
     supabase.from('likes').select('post_id').in('post_id', ids).eq('user_id', myId),
-  ])
-  const likeCounts = new Map<string, number>()
-  for (const row of likesRes.data || []) {
-    likeCounts.set(row.post_id, (likeCounts.get(row.post_id) || 0) + 1)
+  ]);
+
+  if (likesRes.error) throw likesRes.error;
+  if (commentsRes.error) throw commentsRes.error;
+  if (myLikesRes.error) throw myLikesRes.error;
+
+  const likeCounts = new Map<string, number>();
+
+  for (const row of likesRes.data ?? []) {
+    likeCounts.set(row.post_id, (likeCounts.get(row.post_id) ?? 0) + 1);
   }
-  const commentCounts = new Map<string, number>()
-  for (const row of commentsRes.data || []) {
-    commentCounts.set(row.post_id, (commentCounts.get(row.post_id) || 0) + 1)
+
+  const commentCounts = new Map<string, number>();
+
+  for (const row of commentsRes.data ?? []) {
+    commentCounts.set(row.post_id, (commentCounts.get(row.post_id) ?? 0) + 1);
   }
-  const likedSet = new Set((myLikesRes.data || []).map((r) => r.post_id))
+
+  const likedSet = new Set((myLikesRes.data ?? []).map((r) => r.post_id));
+
   return posts.map((p) => ({
     ...p,
-    like_count: likeCounts.get(p.id) || 0,
-    comment_count: commentCounts.get(p.id) || 0,
+    like_count: likeCounts.get(p.id) ?? 0,
+    comment_count: commentCounts.get(p.id) ?? 0,
     liked_by_me: likedSet.has(p.id),
-  }))
+  }));
 }
 
 export async function fetchComments(postId: string): Promise<{ comments: Comment[]; error: string | null }> {
