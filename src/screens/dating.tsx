@@ -575,9 +575,31 @@ try {
 } catch (error) {
   console.error('Dating profile save error:', error)
 
-  const message =
-    error instanceof Error ? error.message : String(error)
+ const errorData = error as {
+  message?: string
+  details?: string
+  hint?: string
+  code?: string
+} | null
 
+const message =
+  error instanceof Error
+    ? error.message
+    : errorData && typeof errorData === 'object'
+      ? [
+          errorData.message,
+          errorData.details,
+          errorData.hint,
+          errorData.code,
+        ].filter((value): value is string => Boolean(value)).join(' — ')
+          || JSON.stringify(errorData)
+      : String(errorData ?? 'Unable to save dating profile.')
+
+setError(
+  message.includes('18')
+    ? 'Dating is strictly 18+. Please check your date of birth.'
+    : message
+)
   setError(
     message.includes('18')
       ? 'Dating is strictly 18+. Please check your date of birth.'
