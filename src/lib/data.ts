@@ -175,17 +175,26 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {  const [dat
 }
 
 export async function toggleLike(postId: string, liked: boolean): Promise<{ error: string | null }> {
-  const userId = await getCurrentUserId()
-  if (!userId) return { error: 'Not signed in' }
-  if (liked) {
-    const { error } = await supabase.from('likes').delete().eq('post_id', postId).eq('user_id', userId)
-    return { error: error?.message || null }
-  }
-  const { error } = await supabase.from('likes').insert({ post_id: postId })
-  return { error: error?.message || null }
-}
+  const userId = await getCurrentUserId();
 
-export async function getCurrentUserId(): Promise<string | null> {
-  const { data } = await supabase.auth.getUser()
-  return data.user?.id || null
+  if (!userId) return { error: 'Not signed in' };
+
+  if (liked) {
+    const { error } = await supabase
+      .from('likes')
+      .delete()
+      .eq('post_id', postId)
+      .eq('user_id', userId);
+
+    return { error: error?.message ?? null };
+  }
+
+  const { error } = await supabase
+    .from('likes')
+    .insert({
+      post_id: postId,
+      user_id: userId,
+    });
+
+  return { error: error?.message ?? null };
 }
