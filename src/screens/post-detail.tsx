@@ -60,10 +60,14 @@ export function PostDetailScreen({
           setLoading(false);
           return;
         }
-        const loaded = data as unknown as Post;
-        setPost(loaded);
-        setLiked(loaded.liked_by_me);
-        setLikeCount(loaded.like_count);
+       const loaded = data as unknown as Post;
+const [hydratedPost] = await hydratePosts([loaded], myId);
+
+if (!active) return;
+
+setPost(hydratedPost);
+setLiked(hydratedPost.liked_by_me);
+setLikeCount(hydratedPost.like_count);
         await loadComments(postId);
         if (active) setLoading(false);
       } catch {
