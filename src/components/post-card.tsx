@@ -201,7 +201,7 @@ useEffect(() => {
   )
 )}
       <div className="post-actions">
-       <button className={liked ? 'liked' : ''} onClick={(e) => { e.stopPropagation(); onLike() }}><Icon name="heart" size={21} />{likeCount}</button>
+      <button className={liked ? 'liked' : ''} onClick={(e) => { e.stopPropagation(); onLike() }}><Icon name="heart" size={21} filled={liked} />{likeCount}</button>
 <button
   onClick={(e) => {
     e.stopPropagation()
