@@ -509,7 +509,7 @@ function ProfileEditor({ myId, profile, onBack, onSaved, show }: {
     if (new Date(birthDate) > new Date(maxBirthStr)) { setError('Dating is strictly 18+. Please check your date of birth.'); return }
 
    setSaving(true)
-setError(‘’)
+setError("")
 
 const payload = {
   first_name: name,
