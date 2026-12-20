@@ -186,27 +186,58 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {  const [dat
   return { data, loading, error, reload: () => setReloadKey((k) => k + 1) }
 }
 
-export async function toggleLike(postId: string, liked: boolean): Promise<{ error: string | null }> {
-  const userId = await getCurrentUserId();
+export async function toggleLike(
+  postId: string,
+  liked: boolean
+): Promise<{ error: string | null }> {
+  try {
+    // Get the currently authenticated Supabase user
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
 
-  if (!userId) return { error: 'Not signed in' };
+    if (authError) {
+      return { error: authError.message };
+    }
 
-  if (liked) {
+    if (!user) {
+      return { error: 'Not signed in' };
+    }
+
+    // If already liked, remove the like
+    if (liked) {
+      const { error } = await supabase
+        .from('likes')
+        .delete()
+        .eq('post_id', postId)
+        .eq('user_id', user.id);
+
+      if (error) {
+        return { error: error.message };
+      }
+
+      return { error: null };
+    }
+
+    // Otherwise, add a like
     const { error } = await supabase
       .from('likes')
-      .delete()
-      .eq('post_id', postId)
-      .eq('user_id', userId);
+      .insert({
+        post_id: postId,
+        user_id: user.id,
+      });
 
-    return { error: error?.message ?? null };
+    // Ignore duplicate likes
+    if (error && error.code !== '23505') {
+      return { error: error.message };
+    }
+
+    return { error: null };
+
+  } catch (err) {
+    return {
+      error: err instanceof Error ? err.message : 'Something went wrong',
+    };
   }
-
-  const { error } = await supabase
-    .from('likes')
-    .insert({
-      post_id: postId,
-      user_id: userId,
-    });
-
-  return { error: error?.message ?? null };
 }
