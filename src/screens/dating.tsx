@@ -519,7 +519,7 @@ const payload = {
   city: city.trim(),
   bio: bio.trim(),
   interests: interests
-   setError("")
+   .split(',')
     .map((i) => i.trim().toLowerCase())
     .filter(Boolean)
     .slice(0, 10),
