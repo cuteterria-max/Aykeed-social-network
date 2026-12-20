@@ -115,7 +115,7 @@ setLikeCount(hydratedPost.like_count);
           }
         : p
     );
-  } catch {
+ } catch (error) {
     setLiked(previousLiked);
     setLikeCount(previousCount);
     show(error?.message ?? 'Unknown like error');
