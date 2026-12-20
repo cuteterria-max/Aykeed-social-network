@@ -531,7 +531,7 @@ const payload = {
 
 try {
   const { data, error: updateErr } = await supabase
-    .from(‘dating_profiles’)
+   .from('dating_profiles')
     .update(payload)
     .eq(‘user_id’, myId)
     .select()
