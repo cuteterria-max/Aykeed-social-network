@@ -545,7 +545,7 @@ try {
 
   if (!savedProfile) {
     const { data: inserted, error: insertErr } = await supabase
-      .from(‘dating_profiles’)
+     .from('dating_profiles')
       .insert({
         ...payload,
         user_id: myId,
@@ -565,22 +565,22 @@ try {
 
   show(
     profile
-      ? ‘Dating profile updated.’
-      : ‘Dating profile created. You are now visible.’,
-    ‘success’
+      ? 'Dating profile updated.'
+      : 'Dating profile created. You are now visible.',
+    'success'
   )
 
   onBack()
 
 } catch (error) {
-  console.error(‘Dating profile save error:’, error)
+  console.error('Dating profile save error:', error)
 
   const message =
     error instanceof Error ? error.message : String(error)
 
   setError(
-    message.includes(‘18’)
-      ? ‘Dating is strictly 18+. Please check your date of birth.’
+    message.includes('18')
+      ? 'Dating is strictly 18+. Please check your date of birth.'
       : message
   )
 
@@ -664,7 +664,7 @@ function DatingSettings({ profile, onBack, onSaved, onDeleted, show }: {
   onDeleted: () => void
   show: (message: string, tone?: 'success' | 'error') => void
 }) {
-  const [paused, setPaused] = useState(profile?.is_paused || false)
+  const [paused, setPaused] = useState(profile?.is_paused ?? false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [busy, setBusy] = useState(false)
 
@@ -679,7 +679,10 @@ function DatingSettings({ profile, onBack, onSaved, onDeleted, show }: {
       .select()
       .maybeSingle()
     setBusy(false)
-    if (error || !data) { show('Could not update the pause setting. Try again.'); return }
+    if (error || !data) {
+      show('Could not update the pause setting. Try again.')
+      return
+    }
     setPaused(next)
     onSaved(data as unknown as DatingProfile)
     show(next ? 'Dating profile paused. You are hidden.' : 'Dating profile reactivated.', 'success')
@@ -710,10 +713,16 @@ function DatingSettings({ profile, onBack, onSaved, onDeleted, show }: {
               onClick={async () => {
                 if (!profile) return
                 setBusy(true)
-                await supabase.from('dating_matches').delete().or(`user_a.eq.${profile.user_id},user_b.eq.${profile.user_id}`)
+                await supabase
+                  .from('dating_matches')
+                  .delete()
+                  .or(`user_a.eq.${profile.user_id},user_b.eq.${profile.user_id}`)
                 const { error } = await supabase.from('dating_profiles').delete().eq('user_id', profile.user_id)
                 setBusy(false)
-                if (error) { show('Could not delete your dating profile. Try again.'); return }
+                if (error) {
+                  show('Could not delete your dating profile. Try again.')
+                  return
+                }
                 setConfirmDelete(false)
                 onDeleted()
                 show('Dating profile deleted.', 'success')
