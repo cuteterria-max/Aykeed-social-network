@@ -102,7 +102,7 @@ setLikeCount(hydratedPost.like_count);
     if (error) {
       setLiked(previousLiked);
       setLikeCount(previousCount);
-      show('Could not save your like. Try again.');
+     show(error?.message ?? 'Unknown like error');
       return;
     }
 
@@ -118,7 +118,7 @@ setLikeCount(hydratedPost.like_count);
   } catch {
     setLiked(previousLiked);
     setLikeCount(previousCount);
-    show('Could not save your like. Try again.');
+    show(error?.message ?? 'Unknown like error');
   } finally {
     setLikeBusy(false);
   }
