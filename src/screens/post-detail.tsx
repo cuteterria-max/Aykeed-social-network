@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
-import { fetchComments, toggleLike, timeAgo, formatTime } from '../lib/data';
+import { fetchComments, toggleLike, timeAgo, formatTime, hydratePosts } from '../lib/data';
 import { Icon } from '../lib/icons';
 import { Avatar, LoadingBlock, useToast } from '../components/shared';
 import type { Post, Comment } from '../lib/supabase';
