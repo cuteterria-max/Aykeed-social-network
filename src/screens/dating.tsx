@@ -508,56 +508,85 @@ function ProfileEditor({ myId, profile, onBack, onSaved, show }: {
     if (!birthDate) { setError('Please add your date of birth.'); return }
     if (new Date(birthDate) > new Date(maxBirthStr)) { setError('Dating is strictly 18+. Please check your date of birth.'); return }
 
-    setSaving(true)
-    setError('')
-    const payload = {
-      first_name: name,
-      birth_date: birthDate,
-      gender,
-      preferred_gender: preferredGender,
-      city: city.trim(),
-      bio: bio.trim(),
-      interests: interests.split(',').map((i) => i.trim().toLowerCase()).filter(Boolean).slice(0, 10),
-      intentions,
-      photos,
-      is_active: true,
-      is_paused: false,
-    }
+   setSaving(true)
+setError(‘’)
 
-    const { data, error: err } = await supabase
-      .from('dating_profiles')
-      .update(payload)
-      .eq('user_id', myId)
+const payload = {
+  first_name: name,
+  birth_date: birthDate,
+  gender,
+  preferred_gender: preferredGender,
+  city: city.trim(),
+  bio: bio.trim(),
+  interests: interests
+    .split(‘,’)
+    .map((i) => i.trim().toLowerCase())
+    .filter(Boolean)
+    .slice(0, 10),
+  intentions,
+  photos,
+  is_active: true,
+  is_paused: false,
+}
+
+try {
+  const { data, error: updateErr } = await supabase
+    .from(‘dating_profiles’)
+    .update(payload)
+    .eq(‘user_id’, myId)
+    .select()
+    .maybeSingle()
+
+  if (updateErr) {
+    throw updateErr
+  }
+
+  let savedProfile = data
+
+  if (!savedProfile) {
+    const { data: inserted, error: insertErr } = await supabase
+      .from(‘dating_profiles’)
+      .insert({
+        ...payload,
+        user_id: myId,
+      })
       .select()
-      .maybeSingle()
+      .single()
 
-    if (err) {
-      setSaving(false)
-      setError(err.message.includes('row-level security') || err.message.includes('18')
-        ? 'Dating is strictly 18+. Please check your date of birth.'
-        : 'Could not save your profile. Please try again.')
-      return
+    if (insertErr) {
+      throw insertErr
     }
 
-    if (!data) {
-      const { data: inserted, error: insertErr } = await supabase
-        .from('dating_profiles')
-        .insert({ ...payload, user_id: myId })
-        .select()
-        .maybeSingle()
-      setSaving(false)
-      if (insertErr || !inserted) {
-        setError(insertErr?.message.includes('18') ? 'Dating is strictly 18+. Please check your date of birth.' : 'Could not save your profile. Please try again.')
-        return
-      }
-      onSaved(inserted as unknown as DatingProfile)
-    } else {
-      setSaving(false)
-      onSaved(data as unknown as DatingProfile)
-    }
+    savedProfile = inserted
+  }
 
-    show(profile ? 'Dating profile updated.' : 'Dating profile created. You are now visible.', 'success')
-    onBack()
+  setSaving(false)
+  onSaved(savedProfile as unknown as DatingProfile)
+
+  show(
+    profile
+      ? ‘Dating profile updated.’
+      : ‘Dating profile created. You are now visible.’,
+    ‘success’
+  )
+
+  onBack()
+
+} catch (error) {
+  console.error(‘Dating profile save error:’, error)
+
+  const message =
+    error instanceof Error ? error.message : String(error)
+
+  setError(
+    message.includes(‘18’)
+      ? ‘Dating is strictly 18+. Please check your date of birth.’
+      : message
+  )
+
+  setSaving(false)
+  return
+}
   }
 
   return (
