@@ -27,13 +27,15 @@ const TYPE_COLOR: Record<Notification['type'], string> = {
 
 export function notificationText(notification: Notification): string {
   switch (notification.type) {
-    case 'like': return 'liked your post.'
-    case 'comment': return 'commented on your post.'
-    case 'reply': return 'replied to your comment.'
-    case 'follow': return 'started following you.'
-    case 'message': return 'sent you a message.'
-    case 'community': return 'added a community update.'
-  }
+  case 'like': return 'liked your post.'
+  case 'comment': return 'commented on your post.'
+  case 'reply': return 'replied to your comment.'
+  case 'follow': return 'started following you.'
+  case 'message': return 'sent you a message.'
+  case 'community': return 'added a community update.'
+  case 'dating_like': return 'liked your dating profile.'
+  case 'dating_message': return 'sent you a dating message.'
+  case 'dating_match': return 'matched with you!'
 }
 
 export function useUnreadNotifications(enabled: boolean) {
