@@ -129,7 +129,7 @@ export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, r
    setNotifications((list) => (list ?? []).filter((n) => n.id !== notification.id))
   }
 
-  const visible = (notifications || []).filter((n) => (filter === 'mentions' ? ['comment', 'reply'].includes(n.type) : true))
+ const visible = (notifications ?? []).filter((n) => (filter === 'mentions' ? ['comment', 'reply'].includes(n.type) : true))
 
   return (
     <>
@@ -166,7 +166,7 @@ export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, r
                 <span className={TYPE_COLOR[notification.type]}><Icon name={TYPE_ICON[notification.type]} size={13} filled={notification.type === 'like'} /></span>
               </div>
               <p>
-                <strong>{notification.profiles?.full_name || 'Someone'}</strong> {notificationText(notification)}
+                <strong>{notification.profiles?.full_name ?? 'Someone'}</strong> {notificationText(notification)}
                 <small>{timeAgo(notification.created_at)}</small>
               </p>
               {!notification.is_read && <i />}
