@@ -126,7 +126,7 @@ export type Message = {
 export type Notification = {
   id: string
   user_id: string
-  type: 'like' | 'comment' | 'reply' | 'follow' | 'message' | 'community'
+  type: 'like' | 'comment' | 'reply' | 'follow' | 'message' | 'community' | 'dating_like' | 'dating_message' | 'dating_match'
   actor_id: string | null
   post_id: string | null
   comment_id: string | null
