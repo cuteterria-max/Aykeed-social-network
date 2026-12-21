@@ -27,15 +27,17 @@ const TYPE_COLOR: Record<Notification['type'], string> = {
 
 export function notificationText(notification: Notification): string {
   switch (notification.type) {
-  case 'like': return 'liked your post.'
-  case 'comment': return 'commented on your post.'
-  case 'reply': return 'replied to your comment.'
-  case 'follow': return 'started following you.'
-  case 'message': return 'sent you a message.'
-  case 'community': return 'added a community update.'
-  case 'dating_like': return 'liked your dating profile.'
-  case 'dating_message': return 'sent you a dating message.'
-  case 'dating_match': return 'matched with you!'
+    case 'like': return 'liked your post.'
+    case 'comment': return 'commented on your post.'
+    case 'reply': return 'replied to your comment.'
+    case 'follow': return 'started following you.'
+    case 'message': return 'sent you a message.'
+    case 'community': return 'added a community update.'
+    case 'dating_like': return 'liked your dating profile.'
+    case 'dating_message': return 'sent you a dating message.'
+    case 'dating_match': return 'matched with you!'
+    default: return ''
+  }
 }
 
 export function useUnreadNotifications(enabled: boolean) {
@@ -46,9 +48,10 @@ export function useUnreadNotifications(enabled: boolean) {
     const { count } = await supabase
       .from('notifications')
       .select('id', { count: 'exact', head: true })
-      .eq('user_id', (await supabase.auth.getUser()).data.user?.id || '')
+      .eq('user_id', (await supabase.auth.getUser()).data.user?.id ?? '')
       .eq('is_read', false)
-    setCount(count || 0)
+
+    setCount(count ?? 0)
   }
 
   useEffect(() => {
