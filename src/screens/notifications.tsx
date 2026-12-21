@@ -11,6 +11,9 @@ const TYPE_ICON: Record<Notification['type'], IconName> = {
   follow: 'person',
   message: 'message',
   community: 'users',
+  dating_like: 'heart',
+  dating_message: 'message',
+  dating_match: 'heart',
 }
 
 const TYPE_COLOR: Record<Notification['type'], string> = {
