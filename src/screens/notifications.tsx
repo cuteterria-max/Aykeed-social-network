@@ -88,7 +88,7 @@ export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, r
       setNotifications([])
       return
     }
-    setNotifications((data as unknown as Notification[]) || [])
+   setNotifications((data as unknown as Notification[]) ?? [])
   }
 
   useEffect(() => { load() }, [myId])
@@ -103,7 +103,7 @@ export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, r
       setError(error.message)
       return
     }
-    setNotifications((list) => (list || []).map((n) => ({ ...n, is_read: true })))
+   setNotifications((list) => (list ?? []).map((n) => ({ ...n, is_read: true })))
     await refreshUnread()
   }
 
@@ -117,13 +117,13 @@ export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, r
       setError(error.message)
       return
     }
-    setNotifications((list) => (list || []).map((n) => (n.id === notification.id ? { ...n, is_read: true } : n)))
+  setNotifications((list) => (list ?? []).map((n) => (n.id === notification.id ? { ...n, is_read: true } : n)))
     await refreshUnread()
   }
 
   const remove = async (notification: Notification) => {
     await supabase.from('notifications').delete().eq('id', notification.id)
-    setNotifications((list) => (list || []).filter((n) => n.id !== notification.id))
+   setNotifications((list) => (list ?? []).filter((n) => n.id !== notification.id))
   }
 
   const visible = (notifications || []).filter((n) => (filter === 'mentions' ? ['comment', 'reply'].includes(n.type) : true))
@@ -173,9 +173,9 @@ export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, r
                 onClick={(event) => { event.stopPropagation(); remove(notification) }}
               ><Icon name="trash" size={14} /></button>
             </article>
-          ))}
+        ))}
         </section>
       </main>
     </>
   )
-  `}`
+}
