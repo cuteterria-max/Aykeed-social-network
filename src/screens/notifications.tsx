@@ -178,4 +178,4 @@ export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, r
       </main>
     </>
   )
-}
+  `}`
