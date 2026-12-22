@@ -174,7 +174,12 @@ function LocationSettings({ profile, myId, onSaved, showError }: { profile: Prof
   const { error } = await supabase.from('profiles').update({ city: city.trim(), country: country.trim() }).eq('id', myId)
   if (error) { showError(error.message); return }
 
-  await saveDatingCityCoordinates(myId, city.trim(), country.trim())
+  const coordinates = await saveDatingCityCoordinates(myId, city.trim(), country.trim())
+
+if (!coordinates) {
+showError('Could not find or save coordinates for this city. Please check the city and country.')
+return
+}
    
   await onSaved()
   show('Location saved.', 'success')
