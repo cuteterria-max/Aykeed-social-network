@@ -2,6 +2,7 @@ import { supabase } from './supabase'
 
 export type DatingProfile = {
   user_id: string
+  distance_km?: number | null
   first_name: string
   birth_date: string
   gender: 'woman' | 'man' | 'other'
@@ -67,7 +68,7 @@ export async function swipe(
   targetId: string,
   liked: boolean,
 ): Promise<{ result: string; error: string | null }> {
-  const { data, error } = await supabase.rpc('dating_swipe', {
+  const { data, error } = await supabase.rpc('dating_discovery_with_distance', {
     p_target_id: targetId,
     p_liked: liked,
   })
