@@ -3,6 +3,7 @@ import { Icon, type IconName } from '../lib/icons'
 import { supabase, type Profile } from '../lib/supabase'
 import { uploadToMediaBucket } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, useToast } from '../components/shared'
+await saveDatingCityCoordinates(myId, nextCity, nextCountry)
 
 type Section = 'profile' | 'location' | 'communities' | 'privacy' | 'notifications' | 'security'
 
@@ -145,6 +146,7 @@ function LocationSettings({ profile, myId, onSaved, showError }: { profile: Prof
       const address = data?.address || {}
       const nextCity = address.city || address.town || address.village || address.municipality || address.county || city
       const nextCountry = address.country || country
+      await saveDatingCityCoordinates(myId, nextCity, nextCountry)
       setCity(nextCity)
       setCountry(nextCountry)
       const { error } = await supabase.from('profiles').update({ city: nextCity, country: nextCountry }).eq('id', myId)
