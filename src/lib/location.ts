@@ -273,10 +273,10 @@ export function useLocationService() {
       setState((s) => ({ ...s, busy: true }))
 
       try {
-        const locationName =
-          city && country
-            ? ${city}, ${country}
-            : city || country
+       const locationName =
+city && country
+? `${city}, ${country}`
+: city || country
 
         const { error } = await supabase
           .from('profiles')
