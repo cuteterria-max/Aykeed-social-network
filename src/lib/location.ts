@@ -88,10 +88,10 @@ const reverseGeocode = async (
   longitude: number
 ) => {
   try {
-    const response = await fetch(
-      REVERSE_GEOCODE_URL(latitude, longitude),
-      { headers: { Accept: 'application/json' } }
-    )
+   const response = await fetch(
+`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${query}&limit=1`,
+{ headers: { Accept: 'application/json' } }
+)
 
     if (!response.ok) {
       throw new Error(`Geocode failed (${response.status})`)
