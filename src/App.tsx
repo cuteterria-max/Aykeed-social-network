@@ -73,7 +73,7 @@ function AppInner() {
     if (datingOpen) params.set('dating', '1')
 
     const nextUrl = params.toString()
-      ? ${window.location.pathname}?${params.toString()}
+     ? window.location.pathname + '?' + params.toString()
       : window.location.pathname
 
     if (window.location.pathname + window.location.search !== nextUrl) {
