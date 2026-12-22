@@ -111,7 +111,6 @@ export const saveDatingCityCoordinates = async (
   return null
 }
 }
-}
 
 const detectLocation = useCallback(async (userId: string) => {
 if (!('geolocation' in navigator)) {
