@@ -337,6 +337,11 @@ function DatingCard({ profile, exiting, onSwipe }: {
       <div className="dating-card-info">
         <h3>{profile.first_name}, {age}</h3>
         {profile.city && <p className="dating-card-city"><Icon name="pin" size={12} /> {profile.city}</p>}
+        {profile.distance_km != null && (
+  <p className="dating-card-distance">
+    <Icon name="map-pin" size={12} /> {Math.round(profile.distance_km)} km away
+  </p>
+)}
         {profile.bio && <p className="dating-card-bio">{profile.bio}</p>}
         {profile.interests?.length > 0 && (
           <div className="dating-chips">
