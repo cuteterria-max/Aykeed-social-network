@@ -17,6 +17,7 @@ import { PostDetailScreen } from './screens/post-detail'
 type Screen =
   | 'home' | 'explore' | 'communities' | 'messages' | 'create'
   | 'notifications' | 'profile' | 'settings' | 'chat' | 'community-detail' | 'post-detail'
+let isHandlingPopState = false
 
 function AppInner() {
   const { sessionLoaded, userId, profile, refreshProfile } = useAuth()
