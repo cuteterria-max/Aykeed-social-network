@@ -55,7 +55,7 @@ return { city, country, locationName }
 return { city: '', country: '', locationName: '' }
 }
 }
- const saveDatingCityCoordinates = async (userId: string, city: string, country: string) => {
+ export const saveDatingCityCoordinates = async (
   if (!city || !country) return null
 
   try {
