@@ -3,7 +3,6 @@ import { Icon, type IconName } from '../lib/icons'
 import { supabase, type Profile } from '../lib/supabase'
 import { uploadToMediaBucket } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, useToast } from '../components/shared'
-await saveDatingCityCoordinates(myId, nextCity, nextCountry)
 
 type Section = 'profile' | 'location' | 'communities' | 'privacy' | 'notifications' | 'security'
 
