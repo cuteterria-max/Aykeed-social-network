@@ -94,9 +94,10 @@ export const saveDatingCityCoordinates = async (
     if (error) throw error
 
     return { latitude, longitude }
- } catch (error) {
+} catch (error) {
   console.error('Could not save Dating city coordinates:', error)
-  throw error
+  return null
+}
 }
 }
 
