@@ -46,7 +46,7 @@ function AppInner() {
     if (urlDating === '1') setDatingOpen(true)
 
     const onPopState = () => {
-      isPopStateRef.current = true
+     isHandlingPopState = true
       const p = new URLSearchParams(window.location.search)
       setScreen((p.get('screen') as Screen) || 'home')
       setViewingProfileId(p.get('profile'))
@@ -60,8 +60,8 @@ function AppInner() {
 
   useEffect(() => {
     if (!sessionLoaded) return
-    if (isPopStateRef.current) {
-      isPopStateRef.current = false
+   if (isHandlingPopState) {
+    isHandlingPopState = false
       return
     }
 
