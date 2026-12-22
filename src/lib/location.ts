@@ -55,6 +55,41 @@ return { city, country, locationName }
 return { city: '', country: '', locationName: '' }
 }
 }
+ const saveDatingCityCoordinates = async (userId: string, city: string, country: string) => {
+  if (!city || !country) return null
+
+  try {
+    const query = encodeURIComponent(`${city}, ${country}`)
+    const response = await fetch(
+      https://nominatim.openstreetmap.org/search?format=jsonv2&q=${query}&limit=1,
+      { headers: { Accept: 'application/json' } }
+    )
+
+    if (!response.ok) throw new Error('City lookup failed')
+
+    const results = await response.json()
+    if (!results.length) return null
+
+    const latitude = Number(results[0].lat)
+    const longitude = Number(results[0].lon)
+
+    const { error } = await supabase
+      .from('dating_location_coordinates')
+      .upsert({
+        user_id: userId,
+        latitude,
+        longitude,
+        updated_at: new Date().toISOString()
+      })
+
+    if (error) throw error
+
+    return { latitude, longitude }
+  } catch (error) {
+    console.error('Could not save Dating city coordinates:', error)
+    return null
+  }
+} 
 
 const detectLocation = useCallback(async (userId: string) => {
 if (!('geolocation' in navigator)) {
