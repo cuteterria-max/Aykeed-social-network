@@ -68,7 +68,7 @@ export async function swipe(
   targetId: string,
   liked: boolean,
 ): Promise<{ result: string; error: string | null }> {
-  const { data, error } = await supabase.rpc('dating_discovery_with_distance', {
+  const { data, error } = awaitsupabase.rpc('dating_swipe', {
     p_target_id: targetId,
     p_liked: liked,
   })
