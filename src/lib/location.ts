@@ -55,6 +55,19 @@ return { city, country, locationName }
 return { city: '', country: '', locationName: '' }
 }
 }
+
+
+  setState((s) => ({
+    ...s,
+    city,
+    country,
+    locationName,
+    latitude: latitude ?? s.latitude,
+    longitude: longitude ?? s.longitude,
+    busy: false
+  }))
+}, [])
+  }.
 export const saveDatingCityCoordinates = async (
   userId: string,
   city: string,
@@ -197,14 +210,3 @@ const setManualLocation = useCallback(async (userId: string, city: string, count
       console.error('Dating location coordinates could not be saved:', error)
     }
   }
-
-  setState((s) => ({
-    ...s,
-    city,
-    country,
-    locationName,
-    latitude: latitude ?? s.latitude,
-    longitude: longitude ?? s.longitude,
-    busy: false
-  }))
-}, [])
