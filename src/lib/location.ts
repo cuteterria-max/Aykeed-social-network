@@ -110,18 +110,55 @@ error: denied ? 'Location permission was denied' : 'Could not get your location'
 }, [])
 
 const setManualLocation = useCallback(async (userId: string, city: string, country: string) => {
-const locationName = city && country ? `${city}, ${country}` : city || country
-await supabase
-	.from('profiles')
-	.update({ city, country, location_sharing: city || country ? 'city' : 'off' })
-	.eq('id', userId)
-setState((s) => ({ ...s, city, country, locationName, busy: false }))
-}, [])
+  const locationName = city && country ? ${city}, ${country} : city || country
 
-const setLocationSharing = useCallback(async (userId: string, sharing: 'off' | 'city') => {
-await supabase.from('profiles').update({ location_sharing: sharing }).eq('id', userId)
-setState((s) => ({ ...s }))
-}, [])
+  await supabase
+    .from('profiles')
+    .update({ city, country, location_sharing: city || country ? 'city' : 'off' })
+    .eq('id', userId)
 
-return { ...state, detectLocation, setManualLocation, setLocationSharing }
-}
+  let latitude: number | null = null
+  let longitude: number | null = null
+
+  if (city && country) {
+    try {
+      const query = encodeURIComponent(`${city}, ${country}`)
+      const response = await fetch(
+        https://nominatim.openstreetmap.org/search?format=jsonv2&q=${query}&limit=1,
+        { headers: { Accept: 'application/json' } }
+      )
+
+      if (!response.ok) throw new Error('Could not find selected city')
+
+      const results = await response.json()
+
+      if (results.length > 0) {
+        latitude = Number(results[0].lat)
+        longitude = Number(results[0].lon)
+
+        const { error } = await supabase
+          .from('dating_location_coordinates')
+          .upsert({
+            user_id: userId,
+            latitude,
+            longitude,
+            updated_at: new Date().toISOString()
+          })
+
+        if (error) throw error
+      }
+    } catch (error) {
+      console.error('Dating location coordinates could not be saved:', error)
+    }
+  }
+
+  setState((s) => ({
+    ...s,
+    city,
+    country,
+    locationName,
+    latitude: latitude ?? s.latitude,
+    longitude: longitude ?? s.longitude,
+    busy: false
+  }))
+}, [])
