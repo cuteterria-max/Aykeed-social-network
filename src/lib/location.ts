@@ -156,7 +156,7 @@ error: denied ? 'Location permission was denied' : 'Could not get your location'
 }, [])
 
 const setManualLocation = useCallback(async (userId: string, city: string, country: string) => {
-  const locationName = city && country ? ${city}, ${country} : city || country
+ const locationName = city && country ? `${city}, ${country}` : city || country
 
   await supabase
     .from('profiles')
