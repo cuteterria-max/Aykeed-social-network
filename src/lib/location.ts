@@ -111,10 +111,11 @@ const reverseGeocode = async (
 
     const country = address.country ?? ''
 
-    const locationName =
-      city && country
-        ? ${city}, ${country}
-        : city || country
+   const locationName =
+city && country
+? `${city}, ${country}`
+: city || country
+
 
     return { city, country, locationName }
   } catch (error) {
