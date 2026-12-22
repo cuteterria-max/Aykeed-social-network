@@ -169,11 +169,10 @@ const setManualLocation = useCallback(async (userId: string, city: string, count
   if (city && country) {
     try {
       const query = encodeURIComponent(`${city}, ${country}`)
-      const response = await fetch(
+    const response = await fetch(
 `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${query}&limit=1`,
+{ headers: { Accept: 'application/json' } }
 )
-        { headers: { Accept: 'application/json' } }
-      )
 
       if (!response.ok) throw new Error('Could not find selected city')
 
