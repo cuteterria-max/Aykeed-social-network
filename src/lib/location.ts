@@ -67,7 +67,6 @@ return { city: '', country: '', locationName: '' }
     busy: false
   }))
 }
-}
 export const saveDatingCityCoordinates = async (
   userId: string,
   city: string,
