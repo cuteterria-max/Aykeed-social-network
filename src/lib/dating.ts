@@ -60,7 +60,6 @@ export async function fetchDiscovery(
     p_min_age: minAge,
     p_max_age: maxAge,
   })
-  console.log('DISCOVERY RAW:', data, error)
   if (error) return { profiles: [], error: error.message }
   return { profiles: (data as unknown as DatingProfile[]) || [], error: null }
 }
