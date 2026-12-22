@@ -170,12 +170,15 @@ function LocationSettings({ profile, myId, onSaved, showError }: { profile: Prof
     await onSaved()
   }
 
-  const saveManual = async () => {
-    const { error } = await supabase.from('profiles').update({ city: city.trim(), country: country.trim() }).eq('id', myId)
-    if (error) { showError(error.message); return }
-    await onSaved()
-    show('Location saved.', 'success')
-  }
+ const saveManual = async () => {
+  const { error } = await supabase.from('profiles').update({ city: city.trim(), country: country.trim() }).eq('id', myId)
+  if (error) { showError(error.message); return }
+
+  await saveDatingCityCoordinates(myId, city.trim(), country.trim())
+   
+  await onSaved()
+  show('Location saved.', 'success')
+}
 
   return (
     <div className="settings-form">
