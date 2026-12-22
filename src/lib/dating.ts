@@ -56,7 +56,7 @@ export async function fetchDiscovery(
   minAge: number,
   maxAge: number,
 ): Promise<{ profiles: DatingProfile[]; error: string | null }> {
-  const { data, error } = await supabase.rpc('dating_discovery', {
+  const { data, error } = await supabase.rpc('dating_discovery_with_distance', {
     p_min_age: minAge,
     p_max_age: maxAge,
   })
