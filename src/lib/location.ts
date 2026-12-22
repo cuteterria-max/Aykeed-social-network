@@ -76,7 +76,7 @@ export const saveDatingCityCoordinates = async (
   if (!city || !country) return null
 
   try {
-    const query = encodeURIComponent(`${city}, ${country}`)
+   const query = encodeURIComponent(${city}, ${country})
 
     const response = await fetch(
      `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${query}&limit=1`,
