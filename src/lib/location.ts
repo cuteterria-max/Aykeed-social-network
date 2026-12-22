@@ -13,7 +13,7 @@ busy: boolean
 }
 
 const REVERSE_GEOCODE_URL = (lat: number, lon: number) =>
-	`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1`
+`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1`
 
 export function useLocationService() {
 const [state, setState] = useState<LocationState>({
