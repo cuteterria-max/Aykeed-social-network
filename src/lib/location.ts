@@ -44,10 +44,10 @@ export const saveDatingCityCoordinates = async (
   try {
     const query = encodeURIComponent(`${city}, ${country}`)
 
-    const response = await fetch(
-      https://nominatim.openstreetmap.org/search?format=jsonv2&q=${query}&limit=1,
-      { headers: { Accept: 'application/json' } }
-    )
+   const response = await fetch(
+`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${query}&limit=1`,
+{ headers: { Accept: 'application/json' } }
+)
 
     if (!response.ok) throw new Error('City lookup failed')
 
