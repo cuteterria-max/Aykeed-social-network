@@ -55,11 +55,16 @@ return { city, country, locationName }
 return { city: '', country: '', locationName: '' }
 }
 }
- export const saveDatingCityCoordinates = async (
+export const saveDatingCityCoordinates = async (
+  userId: string,
+  city: string,
+  country: string
+) => {
   if (!city || !country) return null
 
   try {
     const query = encodeURIComponent(`${city}, ${country}`)
+
     const response = await fetch(
       https://nominatim.openstreetmap.org/search?format=jsonv2&q=${query}&limit=1,
       { headers: { Accept: 'application/json' } }
@@ -68,7 +73,11 @@ return { city: '', country: '', locationName: '' }
     if (!response.ok) throw new Error('City lookup failed')
 
     const results = await response.json()
-    if (!results.length) return null
+
+    if (!results.length) {
+      console.error('No coordinates found for:', city, country)
+      return null
+    }
 
     const latitude = Number(results[0].lat)
     const longitude = Number(results[0].lon)
@@ -89,7 +98,7 @@ return { city: '', country: '', locationName: '' }
     console.error('Could not save Dating city coordinates:', error)
     return null
   }
-} 
+}
 
 const detectLocation = useCallback(async (userId: string) => {
 if (!('geolocation' in navigator)) {
