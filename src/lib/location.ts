@@ -115,6 +115,7 @@ maximumAge: 60000,
 const { latitude, longitude } = position.coords
 await savePrivateCoordinates(userId, latitude, longitude)
 const { city, country, locationName } = await reverseGeocode(latitude, longitude)
+await saveDatingCityCoordinates(userId, city, country)
 await supabase
 .from('profiles')
 .update({ city, country, location_sharing: city || country ? 'city' : 'off' })
