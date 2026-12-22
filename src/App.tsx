@@ -30,6 +30,55 @@ function AppInner() {
   const [activePostId, setActivePostId] = useState<string | null>(null)
   const { show, node } = useToast()
   const { unreadCount, refreshUnread } = useUnreadNotifications(Boolean(userId))
+  // Sync navigation state with URL so refresh & Back button work
+  const isPopStateRef = useRef(false)
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const urlScreen = params.get('screen') as Screen | null
+    const urlProfile = params.get('profile')
+    const urlPost = params.get('post')
+    const urlDating = params.get('dating')
+
+    if (urlScreen) setScreen(urlScreen)
+    if (urlProfile) setViewingProfileId(urlProfile)
+    if (urlPost) setActivePostId(urlPost)
+    if (urlDating === '1') setDatingOpen(true)
+
+    const onPopState = () => {
+      isPopStateRef.current = true
+      const p = new URLSearchParams(window.location.search)
+      setScreen((p.get('screen') as Screen) || 'home')
+      setViewingProfileId(p.get('profile'))
+      setActivePostId(p.get('post'))
+      setDatingOpen(p.get('dating') === '1')
+    }
+
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
+    if (!sessionLoaded) return
+    if (isPopStateRef.current) {
+      isPopStateRef.current = false
+      return
+    }
+
+    const params = new URLSearchParams()
+    if (screen !== 'home') params.set('screen', screen)
+    if (viewingProfileId) params.set('profile', viewingProfileId)
+    if (activePostId) params.set('post', activePostId)
+    if (datingOpen) params.set('dating', '1')
+
+    const nextUrl = params.toString()
+      ? ${window.location.pathname}?${params.toString()}
+      : window.location.pathname
+
+    if (window.location.pathname + window.location.search !== nextUrl) {
+      window.history.pushState(null, '', nextUrl)
+    }
+  }, [sessionLoaded, screen, viewingProfileId, activePostId, datingOpen])
 
   useEffect(() => {
     const openChat = (event: Event) => {
