@@ -32,7 +32,6 @@ function AppInner() {
   const { show, node } = useToast()
   const { unreadCount, refreshUnread } = useUnreadNotifications(Boolean(userId))
   // Sync navigation state with URL so refresh & Back button work
-  const isPopStateRef = useRef(false)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
