@@ -207,4 +207,5 @@ const setManualLocation = useCallback(async (userId: string, city: string, count
     } catch (error) {
       console.error('Dating location coordinates could not be saved:', error)
     }
-  }
+  }}, [])
+}
