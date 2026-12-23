@@ -63,9 +63,8 @@ export function DatingScreen({ myId, onBack }: { myId: string; onBack: () => voi
       {view === 'matches' && (
         <MatchesView
           myId={myId}
-          onBack={() => setView('discover')}
-        onOpenProfile={(p) => { setActiveMatch({ other: p, user_a: myId, user_b: p.user_id, id: p.match_id ?? p.id }); setView('profile-view'); }}
-  onOpenProfile={(p) => { setActiveMatch({ other: p, user_a: myId, user_b: p.user_id }); setView('profile-view') }}
+         onOpenChat={(m) => { setActiveMatch(m); setView('chat'); }}
+onOpenProfile={(m) => { setActiveMatch(m); setView('profile-view'); }}
         />
       )}
       {view === 'chat' && activeMatch && (
@@ -107,7 +106,7 @@ type="button"
 className="btn-primary"
 style={{ flexShrink: 0 }}
 onClick={() => {
-console.log('activeMatch:', activeMatch);
+onClick={() => setView('chat')}
 setView('chat');
 }}
 >
@@ -453,8 +452,8 @@ function MatchesView({ myId, onBack, onOpenChat, onOpenProfile }: {
         )}
         <div className="dating-match-list">
           {matches?.map((m) => (
-           <button key={m.id} className="dating-match-row" onClick={() => { setActiveMatch(m); setView('chat'); }}>
-<span onClick={(e) => { e.stopPropagation(); if (m.other) { setActiveMatch(m); setView('profile-view'); } }} style={{ display: 'inline-flex', cursor: 'pointer' }}>
+          <button key={m.id} className="dating-match-row" onClick={() => onOpenChat?.(m)}>
+<span onClick={(e) => { e.stopPropagation(); if (m.other) onOpenProfile?.(m); }} style={{ display: 'inline-flex', cursor: 'pointer' }}>
   <Avatar src={m.other?.photos?.[0]} name={m.other?.first_name} size={52} />
 </span>
               <div className="dating-match-info">
