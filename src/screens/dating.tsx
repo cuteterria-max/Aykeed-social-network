@@ -76,41 +76,96 @@ export function DatingScreen({ myId, onBack }: { myId: string; onBack: () => voi
         />
       )}
      {view === 'profile-view' && activeMatch?.other && (
-<div className="dating-screen" style={{ padding: 16 }}>
-<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-<button type="button" className="btn-secondary" onClick={() => setView('matches')}>
+<div
+className="dating-screen"
+style={{
+position: 'relative',
+minHeight: '100%',
+display: 'flex',
+flexDirection: 'column',
+background: '#0f172a',
+}}
+>
+{/* Top bar */}
+<div
+style={{
+position: 'absolute',
+top: 12,
+left: 12,
+right: 12,
+zIndex: 10,
+display: 'flex',
+justifyContent: 'space-between',
+alignItems: 'center',
+gap: 8,
+}}
+>
+<button
+type="button"
+className="btn-secondary"
+onClick={() => setView('matches')}
+style={{ backdropFilter: 'blur(8px)' }}
+>
 ← Back
 </button>
-<button type="button" className="btn-primary" onClick={() => setView('chat')}>
+<button
+type="button"
+className="btn-primary"
+onClick={() => setView('chat')}
+>
 Message
 </button>
 </div>
 
-<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
+{/* Card matching Discover layout without Like/Pass */}
+<div
+className="dating-card"
+style={{
+flex: 1,
+display: 'flex',
+flexDirection: 'column',
+borderRadius: 18,
+overflow: 'hidden',
+background: '#334155',
+}}
+>
+<div style={{ flex: '1 1 62%', minHeight: 300, position: 'relative', background: '#1e293b' }}>
 {activeMatch.other.photos?.[0] ? (
 <img
 src={activeMatch.other.photos[0]}
 alt={activeMatch.other.first_name || 'Match'}
-style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
+style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
 />
 ) : (
-<div style={{ padding: 32, textAlign: 'center' }}>
+<div style={{ height: '100%', display: 'grid', placeItems: 'center' }}>
 <Avatar src={undefined} name={activeMatch.other.first_name} size={120} />
 </div>
 )}
+</div>
 
-<div style={{ padding: 16 }}>
-<h2 style={{ margin: 0 }}>{activeMatch.other.first_name || 'Match'}</h2>
-<p style={{ margin: '6px 0 0', opacity: 0.8 }}>
+<div
+style={{
+flex: '0 0 auto',
+padding: '18px 20px 24px',
+background: 'linear-gradient(180deg, #3b4968 0%, #2d3752 100%)',
+color: '#fff',
+}}
+>
+<div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
+{activeMatch.other.first_name || 'Match'}
+</div>
+<div style={{ fontSize: 15, opacity: 0.9, marginTop: 4 }}>
 {activeMatch.other.city || 'Somewhere nearby'}
-</p>
+</div>
 {activeMatch.other.bio && (
-<p style={{ marginTop: 12, lineHeight: 1.5 }}>{activeMatch.other.bio}</p>
+<p style={{ marginTop: 12, marginBottom: 0, fontSize: 14, lineHeight: 1.5, opacity: 0.92 }}>
+{activeMatch.other.bio}
+</p>
 )}
 </div>
 </div>
 </div>
-)} 
+)}
       {view === 'profile' && (
         <ProfileEditor
           myId={myId}
