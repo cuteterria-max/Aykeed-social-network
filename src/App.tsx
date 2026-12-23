@@ -256,7 +256,7 @@ function AppInner() {
             profileId={viewingProfileId}
             myProfile={profile}
             myId={userId}
-            onBack={() => navigate('home')}
+           onBack={() => window.history.back()}
             onOpenSettings={() => navigate('settings')}
             onOpenProfile={openProfile}
             navigate={(next) => navigate(next)}
