@@ -75,7 +75,6 @@ export function DatingScreen({ myId, onBack }: { myId: string; onBack: () => voi
           onBack={() => { setActiveMatch(null); setView('matches') }}
         />
       )}
-
 {view === 'profile-view' && activeMatch?.other && (
 <div
 className="dating-screen"
