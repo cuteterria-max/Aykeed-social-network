@@ -191,7 +191,7 @@ function AppInner() {
     <PostDetailScreen
       postId={activePostId}
       myId={userId ?? ''}
-      onBack={() => setScreen('home')}
+     onBack={() => window.history.back()}
       onOpenProfile={(targetUserId) => openProfile(targetUserId)}
     />
   )}
