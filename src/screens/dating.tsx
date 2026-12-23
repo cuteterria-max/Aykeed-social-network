@@ -781,80 +781,163 @@ setError(
 
 /* ---------------- settings ---------------- */
 
-function DatingSettings({ profile, onBack, onSaved, onDeleted, show }: {
-  profile: DatingProfile | null
-  onBack: () => void
-  onSaved: (p: DatingProfile | null) => void
-  onDeleted: () => void
-  show: (message: string, tone?: 'success' | 'error') => void
-}) {
-  const [paused, setPaused] = useState(profile?.is_paused ?? false)
-  const [confirmDelete, setConfirmDelete] = useState(false)
-  const [busy, setBusy] = useState(false)
-
-  const togglePause = async () => {
-    if (!profile || busy) return
-    setBusy(true)
-    const next = !paused
-    const { data, error } = await supabase
-      .from('dating_profiles')
-      .update({ is_paused: next })
-      .eq('user_id', profile.user_id)
-      .select()
-      .maybeSingle()
-    setBusy(false)
-    if (error || !data) {
-      show('Could not update the pause setting. Try again.')
-      return
-    }
-    setPaused(next)
-    onSaved(data as unknown as DatingProfile)
-    show(next ? 'Dating profile paused. You are hidden.' : 'Dating profile reactivated.', 'success')
-  }
-
-  return (
-    <>
-      <PageHeader title="Dating settings" subtitle="Control your visibility" onBack={onBack} />
-      <main className="screen-content">
-        <section className="form-section">
-          <div className="setting-row">
-            <div><strong>Pause my profile</strong><small>Hide from discovery without deleting. Your matches stay.</small></div>
-            <button className="settings-save small" onClick={togglePause} disabled={busy || !profile}>{paused ? 'Reactivate' : 'Pause'}</button>
-          </div>
-          <div className="setting-row">
-            <div><strong>Delete dating profile</strong><small>Removes your dating profile permanently. Your social account is untouched.</small></div>
-            <button className="settings-save small danger" onClick={() => setConfirmDelete(true)} disabled={!profile}>Delete</button>
-          </div>
-        </section>
-      </main>
-      {confirmDelete && (
-        <ActionModal title="Delete dating profile?" onClose={() => setConfirmDelete(false)}>
-          <p className="modal-note">This permanently removes your dating profile, and you will disappear from discovery. Your matches and chats will be removed. Your social account is not affected.</p>
-          <div className="modal-actions">
-            <button className="settings-save ghost" onClick={() => setConfirmDelete(false)}>Cancel</button>
-            <button
-              className="settings-save danger"
-              onClick={async () => {
-                if (!profile) return
-                setBusy(true)
-                await supabase
-                  .from('dating_matches')
-                  .delete()
-                  .or(`user_a.eq.${profile.user_id},user_b.eq.${profile.user_id}`)
-                const { error } = await supabase.from('dating_profiles').delete().eq('user_id', profile.user_id)
-                setBusy(false)
-                if (error) {
-                  show('Could not delete your dating profile. Try again.')
-                  return
-                }
-                setConfirmDelete(false)
-                onDeleted()
-                show('Dating profile deleted.', 'success')
-              }}
-            >Delete</button>
-          </div>
-        </ActionModal>
-      )}
-    </>
-  )
+const settingsSectionLabel: React.CSSProperties = {
+fontSize: 11,
+fontWeight: 600,
+letterSpacing: '0.08em',
+textTransform: 'uppercase',
+color: 'rgba(255, 255, 255, 0.45)',
+margin: '16px 0 8px 4px',
 }
+
+const settingsCard: React.CSSProperties = {
+background: 'rgba(255, 255, 255, 0.04)',
+border: '1px solid rgba(255, 255, 255, 0.08)',
+borderRadius: 14,
+overflow: 'hidden',
+}
+
+const settingsRow: React.CSSProperties = {
+display: 'flex',
+alignItems: 'center',
+justifyContent: 'space-between',
+gap: 12,
+padding: '14px 16px',
+borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+fontSize: 14,
+color: 'rgba(255, 255, 255, 0.9)',
+}
+
+function DatingSettings({ profile, onBack, onSaved, onDeleted, show }: {
+profile: DatingProfile | null
+onBack: () => void
+onSaved: (p: DatingProfile | null) => void
+onDeleted: () => void
+show: (message: string, tone?: 'success' | 'error') => void
+}) {
+const [paused, setPaused] = useState(profile?.is_paused ?? false)
+const [preferredGender, setPreferredGender] = useState<DatingProfile['preferred_gender']>(
+profile?.preferred_gender ?? 'everyone'
+)
+const [minAge, setMinAge] = useState(18)
+const [maxAge, setMaxAge] = useState(40)
+const [maxDistanceKm, setMaxDistanceKm] = useState(50)
+const [showDistance, setShowDistance] = useState(true)
+const [matchAlerts, setMatchAlerts] = useState(true)
+const [messageAlerts, setMessageAlerts] = useState(true)
+const [confirmDelete, setConfirmDelete] = useState(false)
+const [busy, setBusy] = useState(false)
+
+const updateProfileField = async (patch: Partial<DatingProfile>, successMsg: string) => {
+if (!profile || busy) return
+setBusy(true)
+const { data, error } = await supabase
+.from('dating_profiles')
+.update(patch)
+.eq('user_id', profile.user_id)
+.select()
+.maybeSingle()
+setBusy(false)
+if (error || !data) {
+show('Could not save that setting. Try again.', 'error')
+return
+}
+const updated = data as unknown as DatingProfile
+setPaused(Boolean(updated.is_paused))
+setPreferredGender(updated.preferred_gender)
+onSaved(updated)
+show(successMsg, 'success')
+}
+
+return (
+<>
+<PageHeader title="Dating settings" subtitle="Preferences, privacy & account" onBack={onBack} />
+<main className="screen-content" style={{ paddingBottom: 32 }}>
+<p style={{ ...settingsSectionLabel, marginTop: 4 }}>Discovery preferences</p>
+<div style={settingsCard}>
+<div style={settingsRow}>
+<div>
+<strong>Interested in</strong>
+<div style={{ fontSize: 12, color: 'rgba(255, 255, 255, 0.5)' }}>Saved to your dating profile</div>
+</div>
+<select
+value={preferredGender}
+disabled={busy || !profile}
+onChange={(e) => {
+const next = e.target.value as DatingProfile['preferred_gender']
+setPreferredGender(next)
+void updateProfileField({ preferred_gender: next }, 'Discovery preference updated.')
+}}
+style={{
+background: 'rgba(255, 255, 255, 0.08)',
+color: '#fff',
+border: '1px solid rgba(255, 255, 255, 0.14)',
+borderRadius: 8,
+padding: '6px 10px',
+fontSize: 13,
+}}
+>
+<option value="everyone">Everyone</option>
+<option value="woman">Women</option>
+<option value="man">Men</option>
+<option value="other">Other</option>
+</select>
+</div>
+
+<div style={settingsRow}>
+<div>
+<strong>Age range</strong>
+<div style={{ fontSize: 12, color: 'rgba(255, 255, 255, 0.5)' }}>
+{minAge} – {maxAge} years
+</div>
+</div>
+<div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+<input
+type="number"
+min={18}
+max={maxAge}
+value={minAge}
+onChange={(e) => setMinAge(Math.max(18, Number(e.target.value) || 18))}
+style={{ width: 56, padding: '4px 6px', borderRadius: 6, background: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid rgba(255,255,255,0.14)' }}
+/>
+<span style={{ opacity: 0.5 }}>to</span>
+<input
+type="number"
+min={minAge}
+max={99}
+value={maxAge}
+onChange={(e) => setMaxAge(Math.min(99, Math.max(minAge, Number(e.target.value) || 40)))}
+style={{ width: 56, padding: '4px 6px', borderRadius: 6, background: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid rgba(255,255,255,0.14)' }}
+/>
+</div>
+</div>
+
+<div style={{ ...settingsRow, borderBottom: 'none', flexDirection: 'column', alignItems: 'stretch' }}>
+<div style={{ display: 'flex', justifyContent: 'space-between' }}>
+<strong>Maximum distance</strong>
+<span style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.65)' }}>{maxDistanceKm} km</span>
+</div>
+<input
+type="range"
+min={5}
+max={200}
+step={5}
+value={maxDistanceKm}
+onChange={(e) => setMaxDistanceKm(Number(e.target.value))}
+/>
+</div>
+</div>
+
+<p style={settingsSectionLabel}>Privacy & notifications</p>
+<div style={settingsCard}>
+<label style={settingsRow}>
+<span>Show my distance on profile</span>
+<input type="checkbox" checked={showDistance} onChange={(e) => setShowDistance(e.target.checked)} />
+</label>
+<label style={settingsRow}>
+<span>New match alerts</span>
+<input type="checkbox" checked={matchAlerts} onChange={(e) => setMatchAlerts(e.target.checked)} />
+</label>
+<label style={{ ...settingsRow, borderBottom: 'none' }}>
+<span>New message alerts</span>
+<input type="
