@@ -137,16 +137,30 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 const bio =
 activeMatch.other.bio ??
 activeMatch.other.about ??
-activeMatch.other.tagline
-return bio?.trim() ? <p style={{ marginTop: 12, lineHeight: 1.5 }}>{bio}</p> : null
-})()}
+activeMatch.other.tagline;
+
+const rawDist = activeMatch.distance_km ?? activeMatch.distance;
+
 const dist =
 typeof rawDist === 'number'
 ? rawDist
 : typeof rawDist === 'string' && rawDist.trim() !== ''
 ? Number(rawDist)
-: NaN
-return Number.isFinite(dist) ? ` · ${Math.round(dist)} km away` : ''
+: NaN;
+
+return (
+<>
+{bio?.trim() ? (
+<p style={{ marginTop: 12, lineHeight: 1.5 }}>
+{bio}
+</p>
+) : null}
+
+{Number.isFinite(dist)
+? ` · ${Math.round(dist)} km away`
+: ''}
+</>
+);
 })()}
 </p>
 
