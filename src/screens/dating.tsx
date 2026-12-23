@@ -106,7 +106,10 @@ setView('matches');
 type="button"
 className="btn-primary"
 style={{ flexShrink: 0 }}
-onClick={() => setView('chat')}
+onClick={() => {
+console.log('activeMatch:', activeMatch);
+setView('chat');
+}}
 >
 Message
 </button>
