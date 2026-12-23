@@ -167,6 +167,9 @@ border: '1px solid rgba(255, 255, 255, 0.14)',
 );
 </div>
 )}
+   </div>
+)
+}   
 /* ---------------- discover + swipe deck ---------------- */
 
 function DiscoverView({
