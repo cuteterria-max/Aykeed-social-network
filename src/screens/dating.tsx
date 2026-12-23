@@ -782,43 +782,25 @@ setError(
 /* ---------------- settings ---------------- */
 
 const settingsSectionLabel: React.CSSProperties = {
-fontSize: 11,
-fontWeight: 600,
-letterSpacing: '0.08em',
-textTransform: 'uppercase',
-color: 'rgba(255, 255, 255, 0.45)',
-margin: '16px 0 8px 4px',
+fontSize: 11, fontWeight: 600, letterSpacing: '0.08em',
+textTransform: 'uppercase', color: 'rgba(255, 255, 255, 0.45)', margin: '16px 0 8px 4px',
 }
-
 const settingsCard: React.CSSProperties = {
-background: 'rgba(255, 255, 255, 0.04)',
-border: '1px solid rgba(255, 255, 255, 0.08)',
-borderRadius: 14,
-overflow: 'hidden',
+background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.08)',
+borderRadius: 14, overflow: 'hidden',
 }
-
 const settingsRow: React.CSSProperties = {
-display: 'flex',
-alignItems: 'center',
-justifyContent: 'space-between',
-gap: 12,
-padding: '14px 16px',
-borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-fontSize: 14,
-color: 'rgba(255, 255, 255, 0.9)',
+display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
+padding: '14px 16px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+fontSize: 14, color: 'rgba(255, 255, 255, 0.9)',
 }
 
 function DatingSettings({ profile, onBack, onSaved, onDeleted, show }: {
-profile: DatingProfile | null
-onBack: () => void
-onSaved: (p: DatingProfile | null) => void
-onDeleted: () => void
-show: (message: string, tone?: 'success' | 'error') => void
+profile: DatingProfile | null; onBack: () => void; onSaved: (p: DatingProfile | null) => void
+onDeleted: () => void; show: (message: string, tone?: 'success' | 'error') => void
 }) {
 const [paused, setPaused] = useState(profile?.is_paused ?? false)
-const [preferredGender, setPreferredGender] = useState<DatingProfile['preferred_gender']>(
-profile?.preferred_gender ?? 'everyone'
-)
+const [preferredGender, setPreferredGender] = useState<DatingProfile['preferred_gender']>(profile?.preferred_gender ?? 'everyone')
 const [minAge, setMinAge] = useState(18)
 const [maxAge, setMaxAge] = useState(40)
 const [maxDistanceKm, setMaxDistanceKm] = useState(50)
@@ -831,22 +813,12 @@ const [busy, setBusy] = useState(false)
 const updateProfileField = async (patch: Partial<DatingProfile>, successMsg: string) => {
 if (!profile || busy) return
 setBusy(true)
-const { data, error } = await supabase
-.from('dating_profiles')
-.update(patch)
-.eq('user_id', profile.user_id)
-.select()
-.maybeSingle()
+const { data, error } = await supabase.from('dating_profiles').update(patch).eq('user_id', profile.user_id).select().maybeSingle()
 setBusy(false)
-if (error || !data) {
-show('Could not save that setting. Try again.', 'error')
-return
-}
+if (error || !data) { show('Could not save that setting. Try again.', 'error'); return }
 const updated = data as unknown as DatingProfile
-setPaused(Boolean(updated.is_paused))
-setPreferredGender(updated.preferred_gender)
-onSaved(updated)
-show(successMsg, 'success')
+setPaused(Boolean(updated.is_paused)); setPreferredGender(updated.preferred_gender)
+onSaved(updated); show(successMsg, 'success')
 }
 
 return (
@@ -856,88 +828,21 @@ return (
 <p style={{ ...settingsSectionLabel, marginTop: 4 }}>Discovery preferences</p>
 <div style={settingsCard}>
 <div style={settingsRow}>
-<div>
-<strong>Interested in</strong>
-<div style={{ fontSize: 12, color: 'rgba(255, 255, 255, 0.5)' }}>Saved to your dating profile</div>
-</div>
-<select
-value={preferredGender}
-disabled={busy || !profile}
-onChange={(e) => {
-const next = e.target.value as DatingProfile['preferred_gender']
-setPreferredGender(next)
-void updateProfileField({ preferred_gender: next }, 'Discovery preference updated.')
-}}
-style={{
-background: 'rgba(255, 255, 255, 0.08)',
-color: '#fff',
-border: '1px solid rgba(255, 255, 255, 0.14)',
-borderRadius: 8,
-padding: '6px 10px',
-fontSize: 13,
-}}
->
-<option value="everyone">Everyone</option>
-<option value="woman">Women</option>
-<option value="man">Men</option>
-<option value="other">Other</option>
+<div><strong>Interested in</strong><div style={{ fontSize: 12, color: 'rgba(255, 255, 255, 0.5)' }}>Saved to your dating profile</div></div>
+<select value={preferredGender} disabled={busy || !profile} onChange={(e) => { const next = e.target.value as DatingProfile['preferred_gender']; setPreferredGender(next); void updateProfileField({ preferred_gender: next }, 'Discovery preference updated.') }} style={{ background: 'rgba(255, 255, 255, 0.08)', color: '#fff', border: '1px solid rgba(255, 255, 255, 0.14)', borderRadius: 8, padding: '6px 10px', fontSize: 13 }}>
+<option value="everyone">Everyone</option><option value="woman">Women</option><option value="man">Men</option><option value="other">Other</option>
 </select>
 </div>
-
 <div style={settingsRow}>
-<div>
-<strong>Age range</strong>
-<div style={{ fontSize: 12, color: 'rgba(255, 255, 255, 0.5)' }}>
-{minAge} – {maxAge} years
-</div>
-</div>
+<div><strong>Age range</strong><div style={{ fontSize: 12, color: 'rgba(255, 255, 255, 0.5)' }}>{minAge} – {maxAge} years</div></div>
 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-<input
-type="number"
-min={18}
-max={maxAge}
-value={minAge}
-onChange={(e) => setMinAge(Math.max(18, Number(e.target.value) || 18))}
-style={{ width: 56, padding: '4px 6px', borderRadius: 6, background: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid rgba(255,255,255,0.14)' }}
-/>
+<input type="number" min={18} max={maxAge} value={minAge} onChange={(e) => setMinAge(Math.max(18, Number(e.target.value) || 18))} style={{ width: 56, padding: '4px 6px', borderRadius: 6, background: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid rgba(255,255,255,0.14)' }} />
 <span style={{ opacity: 0.5 }}>to</span>
-<input
-type="number"
-min={minAge}
-max={99}
-value={maxAge}
-onChange={(e) => setMaxAge(Math.min(99, Math.max(minAge, Number(e.target.value) || 40)))}
-style={{ width: 56, padding: '4px 6px', borderRadius: 6, background: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid rgba(255,255,255,0.14)' }}
-/>
+<input type="number" min={minAge} max={99} value={maxAge} onChange={(e) => setMaxAge(Math.min(99, Math.max(minAge, Number(e.target.value) || 40)))} style={{ width: 56, padding: '4px 6px', borderRadius: 6, background: 'rgba(255,255,255,0.08)', color: '#fff', border: '1px solid rgba(255,255,255,0.14)' }} />
 </div>
 </div>
-
 <div style={{ ...settingsRow, borderBottom: 'none', flexDirection: 'column', alignItems: 'stretch' }}>
-<div style={{ display: 'flex', justifyContent: 'space-between' }}>
-<strong>Maximum distance</strong>
-<span style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.65)' }}>{maxDistanceKm} km</span>
-</div>
-<input
-type="range"
-min={5}
-max={200}
-step={5}
-value={maxDistanceKm}
-onChange={(e) => setMaxDistanceKm(Number(e.target.value))}
-/>
+<div style={{ display: 'flex', justifyContent: 'space-between' }}><strong>Maximum distance</strong><span style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.65)' }}>{maxDistanceKm} km</span></div>
+<input type="range" min={5} max={200} step={5} value={maxDistanceKm} onChange={(e) => setMaxDistanceKm(Number(e.target.value))} />
 </div>
 </div>
-
-<p style={settingsSectionLabel}>Privacy & notifications</p>
-<div style={settingsCard}>
-<label style={settingsRow}>
-<span>Show my distance on profile</span>
-<input type="checkbox" checked={showDistance} onChange={(e) => setShowDistance(e.target.checked)} />
-</label>
-<label style={settingsRow}>
-<span>New match alerts</span>
-<input type="checkbox" checked={matchAlerts} onChange={(e) => setMatchAlerts(e.target.checked)} />
-</label>
-<label style={{ ...settingsRow, borderBottom: 'none' }}>
-<span>New message alerts</span>
-<input type="
