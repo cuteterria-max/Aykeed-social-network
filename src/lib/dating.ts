@@ -104,7 +104,6 @@ map.set(p.user_id, p)
     other: map.get(m.user_a === myId ? m.user_b : m.user_a) || null,
   }))
   return { matches, error: null }
-}
 
 export async function fetchDatingMessages(matchId: string): Promise<{ messages: DatingMessage[]; error: string | null }> {
   const { data, error } = await supabase
