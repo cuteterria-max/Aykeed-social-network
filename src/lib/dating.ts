@@ -19,11 +19,11 @@ export type DatingProfile = {
 }
 
 export type DatingMatch = {
-  id: string
-  user_a: string
-  user_b: string
-  created_at: string
-  other: Pick<DatingProfile, 'user_id' | 'first_name' | 'birth_date' | 'photos' | 'city'> | null
+id: string
+user_a: string
+user_b: string
+created_at: string
+other: DatingProfile | null
 }
 
 export type DatingMessage = {
@@ -82,19 +82,34 @@ const { data, error } = await supabase
 .select('id, user_a, user_b, created_at')
 .or(`user_a.eq.${myId},user_b.eq.${myId}`)
 .order('created_at', { ascending: false })
+
 if (error) return { matches: [], error: 'Could not load your matches.' }
 
 const rows = (data as unknown as { id: string; user_a: string; user_b: string; created_at: string }[]) || []
 const otherIds = rows.map((m) => (m.user_a === myId ? m.user_b : m.user_a))
 
-const { data: profilesData } = await supabase
+const [{ data: profilesData }, { data: distData }] = await Promise.all([
+supabase
 .from('dating_profiles')
 .select('*')
-.in('user_id', otherIds.length > 0 ? otherIds : ['00000000-0000-0000-0000-000000000000'])
+.in('user_id', otherIds.length > 0 ? otherIds : ['00000000-0000-0000-0000-000000000000']),
+supabase.rpc('dating_discovery_with_distance', {
+p_min_age: 18,
+p_max_age: 100,
+}),
+])
+
+const distanceMap = new Map<string, number | null>()
+for (const d of (distData as unknown as DatingProfile[]) || []) {
+distanceMap.set(d.user_id, d.distance_km ?? null)
+}
 
 const map = new Map<string, DatingProfile>()
 for (const p of (profilesData as unknown as DatingProfile[]) || []) {
-map.set(p.user_id, p)
+map.set(p.user_id, {
+...p,
+distance_km: distanceMap.get(p.user_id) ?? p.distance_km ?? null,
+})
 }
 
 const matches = rows.map((m) => ({
