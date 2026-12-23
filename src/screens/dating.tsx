@@ -76,6 +76,18 @@ onOpenProfile={(m) => { setActiveMatch(m); setView('profile-view'); }}
       )}
 {view === 'profile-view' && activeMatch?.other && (
 <div className="dating-screen" style={{ padding: 16 }}>
+  </div>
+)}
+
+{view === 'settings' && (
+<DatingSettings
+profile={myDating}
+onBack={() => setView('discover')}
+onSaved={saveProfile}
+onDeleted={() => { saveProfile(null); setView('discover') }}
+show={show}
+/>
+)}
   
 <div
 style={{
