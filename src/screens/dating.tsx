@@ -453,8 +453,8 @@ function MatchesView({ myId, onBack, onOpenChat, onOpenProfile }: {
         )}
         <div className="dating-match-list">
           {matches?.map((m) => (
-            <button key={m.id} className="dating-match-row" onClick={() => onOpenChat(m)}>
-             <span onClick={(e) => { e.stopPropagation(); if (m.other) onOpenProfile(m.other) }} style={{ display: 'inline-flex', cursor: 'pointer' }}>
+           <button key={m.id} className="dating-match-row" onClick={() => { setActiveMatch(m); setView('chat'); }}>
+<span onClick={(e) => { e.stopPropagation(); if (m.other) { setActiveMatch(m); setView('profile-view'); } }} style={{ display: 'inline-flex', cursor: 'pointer' }}>
   <Avatar src={m.other?.photos?.[0]} name={m.other?.first_name} size={52} />
 </span>
               <div className="dating-match-info">
