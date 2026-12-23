@@ -75,6 +75,42 @@ export function DatingScreen({ myId, onBack }: { myId: string; onBack: () => voi
           onBack={() => { setActiveMatch(null); setView('matches') }}
         />
       )}
+     {view === 'profile-view' && activeMatch?.other && (
+<div className="dating-screen" style={{ padding: 16 }}>
+<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+<button type="button" className="btn-secondary" onClick={() => setView('matches')}>
+← Back
+</button>
+<button type="button" className="btn-primary" onClick={() => setView('chat')}>
+Message
+</button>
+</div>
+
+<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
+{activeMatch.other.photos?.[0] ? (
+<img
+src={activeMatch.other.photos[0]}
+alt={activeMatch.other.first_name || 'Match'}
+style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
+/>
+) : (
+<div style={{ padding: 32, textAlign: 'center' }}>
+<Avatar src={undefined} name={activeMatch.other.first_name} size={120} />
+</div>
+)}
+
+<div style={{ padding: 16 }}>
+<h2 style={{ margin: 0 }}>{activeMatch.other.first_name || 'Match'}</h2>
+<p style={{ margin: '6px 0 0', opacity: 0.8 }}>
+{activeMatch.other.city || 'Somewhere nearby'}
+</p>
+{activeMatch.other.bio && (
+<p style={{ marginTop: 12, lineHeight: 1.5 }}>{activeMatch.other.bio}</p>
+)}
+</div>
+</div>
+</div>
+)} 
       {view === 'profile' && (
         <ProfileEditor
           myId={myId}
