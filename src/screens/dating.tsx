@@ -161,9 +161,6 @@ background: '#1e293b',
 )}
 </div>
 )}
-
-
-On Wed, Dec 23, 2026 at 3:11 PM Dolby03k <dolby03k@gmail.com> wrote:
 {view === 'profile-view' && (
 <div
 className="dating-screen"
