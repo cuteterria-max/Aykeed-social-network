@@ -133,12 +133,13 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 {activeMatch.other.birth_date ? `, ${ageFromBirthDate(activeMatch.other.birth_date)}` : ''}
 </h2>
 <p style={{ margin: '6px 0 0', opacity: 0.8 }}>
-{activeMatch.other.city || 'Somewhere nearby'}
 {(() => {
-const rawDist =
-activeMatch.other.distance_km ??
-activeMatch.other.km ??
-activeMatch.distance_km
+const bio =
+activeMatch.other.bio ??
+activeMatch.other.about ??
+activeMatch.other.tagline
+return bio?.trim() ? <p style={{ marginTop: 12, lineHeight: 1.5 }}>{bio}</p> : null
+})()}
 const dist =
 typeof rawDist === 'number'
 ? rawDist
@@ -158,6 +159,9 @@ return Number.isFinite(dist) ? ` · ${Math.round(dist)} km away` : ''
 {activeMatch.other.interests.map((tag: string, i: number) => (
 <span
 key={`${tag}-${i}`}
+  <pre style={{ fontSize: 11, opacity: 0.7, whiteSpace: 'pre-wrap' }}>
+{JSON.stringify(activeMatch.other, null, 2)}
+</pre>
 style={{
 padding: '4px 10px',
 borderRadius: 999,
