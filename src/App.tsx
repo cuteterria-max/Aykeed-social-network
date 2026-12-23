@@ -266,7 +266,7 @@ function AppInner() {
           <SettingsScreen
             profile={profile}
             myId={userId}
-            onBack={() => navigate('home')}
+          onBack={() => window.history.back()}
             onLogout={logout}
             onProfileSaved={refreshProfile}
             showError={show}
