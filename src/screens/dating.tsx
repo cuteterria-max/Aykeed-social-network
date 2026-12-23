@@ -75,7 +75,185 @@ export function DatingScreen({ myId, onBack }: { myId: string; onBack: () => voi
           onBack={() => { setActiveMatch(null); setView('matches') }}
         />
       )}
-     {view === 'profile-view' && activeMatch?.other && (
+     {view === 'profile-view' && (
+<div
+className="dating-screen"
+style={{
+padding: 16,
+minHeight: '75vh',
+display: 'flex',
+flexDirection: 'column',
+background: '#0f172a',
+color: '#fff',
+}}
+>
+<div
+style={{
+display: 'flex',
+justifyContent: 'space-between',
+alignItems: 'center',
+marginBottom: 12,
+}}
+>
+<button
+type="button"
+className="btn-secondary"
+onClick={() => setView('matches')}
+>
+← Back
+</button>
+<button
+type="button"
+className="btn-primary"
+onClick={() => setView('chat')}
+>
+Message
+</button>
+</div>
+
+{!activeMatch?.other ? (
+<div style={{ padding: 24, textAlign: 'center' }}>
+No profile data on activeMatch.
+</div>
+) : (
+<div
+style={{
+maxWidth: 420,
+width: '100%',
+margin: '0 auto',
+borderRadius: 18,
+overflow: 'hidden',
+background: 'linear-gradient(180deg, #3b4968 0%, #2d3752 100%)',
+}}
+>
+{activeMatch.other.photos?.[0] || activeMatch.other.avatar_url ? (
+<img
+src={activeMatch.other.photos?.[0] || activeMatch.other.avatar_url}
+alt={activeMatch.other.first_name || 'Match'}
+style={{
+width: '100%',
+height: 360,
+objectFit: 'cover',
+display: 'block',
+background: '#1e293b',
+}}
+/>
+) : (
+<div style={{ padding: 48, textAlign: 'center', background: '#1e293b' }}>
+<Avatar src={undefined} name={activeMatch.other.first_name} size={120} />
+</div>
+)}
+
+<div style={{ padding: '18px 20px 24px' }}>
+<div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
+{activeMatch.other.first_name || 'Match'}
+</div>
+<div style={{ fontSize: 15, opacity: 0.9, marginTop: 4 }}>
+{activeMatch.other.city || 'Somewhere nearby'}
+</div>
+{activeMatch.other.bio && (
+<p style={{ marginTop: 12, marginBottom: 0, fontSize: 14, lineHeight: 1.5, opacity: 0.92 }}>
+{activeMatch.other.bio}
+</p>
+)}
+</div>
+</div>
+)}
+</div>
+)}
+
+
+On Wed, Dec 23, 2026 at 3:11 PM Dolby03k <dolby03k@gmail.com> wrote:
+{view === 'profile-view' && (
+<div
+className="dating-screen"
+style={{
+padding: 16,
+minHeight: '75vh',
+display: 'flex',
+flexDirection: 'column',
+background: '#0f172a',
+color: '#fff',
+}}
+>
+<div
+style={{
+display: 'flex',
+justifyContent: 'space-between',
+alignItems: 'center',
+marginBottom: 12,
+}}
+>
+<button
+type="button"
+className="btn-secondary"
+onClick={() => setView('matches')}
+>
+← Back
+</button>
+<button
+type="button"
+className="btn-primary"
+onClick={() => setView('chat')}
+>
+Message
+</button>
+</div>
+
+{!activeMatch?.other ? (
+<div style={{ padding: 24, textAlign: 'center' }}>
+No profile data on activeMatch.
+</div>
+) : (
+<div
+style={{
+maxWidth: 420,
+width: '100%',
+margin: '0 auto',
+borderRadius: 18,
+overflow: 'hidden',
+background: 'linear-gradient(180deg, #3b4968 0%, #2d3752 100%)',
+}}
+>
+{activeMatch.other.photos?.[0] || activeMatch.other.avatar_url ? (
+<img
+src={activeMatch.other.photos?.[0] || activeMatch.other.avatar_url}
+alt={activeMatch.other.first_name || 'Match'}
+style={{
+width: '100%',
+height: 360,
+objectFit: 'cover',
+display: 'block',
+background: '#1e293b',
+}}
+/>
+) : (
+<div style={{ padding: 48, textAlign: 'center', background: '#1e293b' }}>
+<Avatar src={undefined} name={activeMatch.other.first_name} size={120} />
+</div>
+)}
+
+<div style={{ padding: '18px 20px 24px' }}>
+<div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
+{activeMatch.other.first_name || 'Match'}
+</div>
+<div style={{ fontSize: 15, opacity: 0.9, marginTop: 4 }}>
+{activeMatch.other.city || 'Somewhere nearby'}
+</div>
+{activeMatch.other.bio && (
+<p style={{ marginTop: 12, marginBottom: 0, fontSize: 14, lineHeight: 1.5, opacity: 0.92 }}>
+{activeMatch.other.bio}
+</p>
+)}
+</div>
+</div>
+)}
+</div>
+)}
+
+
+On Wed, Dec 23, 2026 at 3:06 PM Dolby03k <dolby03k@gmail.com> wrote:
+{view === 'profile-view' && activeMatch?.other && (
 <div
 className="dating-screen"
 style={{
@@ -161,6 +339,45 @@ color: '#fff',
 <p style={{ marginTop: 12, marginBottom: 0, fontSize: 14, lineHeight: 1.5, opacity: 0.92 }}>
 {activeMatch.other.bio}
 </p>
+)}
+</div>
+</div>
+</div>
+)}
+
+
+On Wed, Dec 23, 2026 at 3:02 PM Dolby03k <dolby03k@gmail.com> wrote:
+{view === 'profile-view' && activeMatch?.other && (
+<div className="dating-screen" style={{ padding: 16 }}>
+<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+<button type="button" className="btn-secondary" onClick={() => setView('matches')}>
+← Back
+</button>
+<button type="button" className="btn-primary" onClick={() => setView('chat')}>
+Message
+</button>
+</div>
+
+<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
+{activeMatch.other.photos?.[0] ? (
+<img
+src={activeMatch.other.photos[0]}
+alt={activeMatch.other.first_name || 'Match'}
+style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
+/>
+) : (
+<div style={{ padding: 32, textAlign: 'center' }}>
+<Avatar src={undefined} name={activeMatch.other.first_name} size={120} />
+</div>
+)}
+
+<div style={{ padding: 16 }}>
+<h2 style={{ margin: 0 }}>{activeMatch.other.first_name || 'Match'}</h2>
+<p style={{ margin: '6px 0 0', opacity: 0.8 }}>
+{activeMatch.other.city || 'Somewhere nearby'}
+</p>
+{activeMatch.other.bio && (
+<p style={{ marginTop: 12, lineHeight: 1.5 }}>{activeMatch.other.bio}</p>
 )}
 </div>
 </div>
