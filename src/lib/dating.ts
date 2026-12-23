@@ -89,11 +89,13 @@ export async function fetchMatches(myId: string): Promise<{ matches: DatingMatch
 
   const { data: profilesData } = await supabase
     .from('dating_profiles')
-    .select('user_id, first_name, birth_date, photos, city')
+  .select('*')
     .in('user_id', otherIds.length > 0 ? otherIds : ['00000000-0000-0000-0000-000000000000'])
 
-  const map = new Map<string, Pick<DatingProfile, 'user_id' | 'first_name' | 'birth_date' | 'photos' | 'city'>>()
-  for (const p of (profilesData as unknown as Pick<DatingProfile, 'user_id' | 'first_name' | 'birth_date' | 'photos' | 'city'>[]) || []) {
+  const map = new Map<string, DatingProfile>()
+for (const p of (profilesData as unknown as DatingProfile[]) || []) {
+map.set(p.user_id, p)
+}
     map.set(p.user_id, p)
   }
 
