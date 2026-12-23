@@ -360,7 +360,7 @@ function DatingCard({ profile, exiting, onSwipe }: {
 
 /* ---------------- matches ---------------- */
 
-function MatchesView({ myId, onBack, onOpenChat }: {
+function MatchesView({ myId, onBack, onOpenChat, onOpenProfile }: {
   myId: string
   onBack: () => void
   onOpenChat: (m: DatingMatch) => void
