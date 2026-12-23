@@ -77,37 +77,36 @@ export async function swipe(
 }
 
 export async function fetchMatches(myId: string): Promise<{ matches: DatingMatch[]; error: string | null }> {
-  const { data, error } = await supabase
-    .from('dating_matches')
-    .select('id, user_a, user_b, created_at')
-    .or(`user_a.eq.${myId},user_b.eq.${myId}`)
-    .order('created_at', { ascending: false })
-  if (error) return { matches: [], error: 'Could not load your matches.' }
+const { data, error } = await supabase
+.from('dating_matches')
+.select('id, user_a, user_b, created_at')
+.or(`user_a.eq.${myId},user_b.eq.${myId}`)
+.order('created_at', { ascending: false })
+if (error) return { matches: [], error: 'Could not load your matches.' }
 
-  const rows = (data as unknown as { id: string; user_a: string; user_b: string; created_at: string }[]) || []
-  const otherIds = rows.map((m) => (m.user_a === myId ? m.user_b : m.user_a))
+const rows = (data as unknown as { id: string; user_a: string; user_b: string; created_at: string }[]) || []
+const otherIds = rows.map((m) => (m.user_a === myId ? m.user_b : m.user_a))
 
-  const { data: profilesData } = await supabase
-    .from('dating_profiles')
-  .select('*')
-    .in('user_id', otherIds.length > 0 ? otherIds : ['00000000-0000-0000-0000-000000000000'])
+const { data: profilesData } = await supabase
+.from('dating_profiles')
+.select('*')
+.in('user_id', otherIds.length > 0 ? otherIds : ['00000000-0000-0000-0000-000000000000'])
 
-  const map = new Map<string, DatingProfile>()
+const map = new Map<string, DatingProfile>()
 for (const p of (profilesData as unknown as DatingProfile[]) || []) {
 map.set(p.user_id, p)
 }
-    map.set(p.user_id, p)
-  }
 
-  const matches = rows.map((m) => ({
-    ...m,
-    other: map.get(m.user_a === myId ? m.user_b : m.user_a) || null,
-  }))
-  return { matches, error: null }
+const matches = rows.map((m) => ({
+...m,
+other: map.get(m.user_a === myId ? m.user_b : m.user_a) || null,
+}))
+return { matches, error: null }
+}
 
 export async function fetchDatingMessages(matchId: string): Promise<{ messages: DatingMessage[]; error: string | null }> {
-  const { data, error } = await supabase
-    .from('dating_messages')
+const { data, error } = await supabase
+.from('dating_messages')
     .select('*')
     .eq('match_id', matchId)
     .order('created_at', { ascending: true })
