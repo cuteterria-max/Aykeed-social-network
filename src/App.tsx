@@ -245,7 +245,7 @@ function AppInner() {
         {screen === 'notifications' && (
           <NotificationsScreen
             myId={userId}
-            onBack={() => navigate('home')}
+          onBack={() => window.history.back()}
             onOpenProfile={openProfile}
             onOpenPost={() => navigate('home')}
             refreshUnread={refreshUnread}
