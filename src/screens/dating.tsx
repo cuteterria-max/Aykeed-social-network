@@ -132,15 +132,24 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 {activeMatch.other.first_name || 'Match'}
 {activeMatch.other.birth_date ? `, ${ageFromBirthDate(activeMatch.other.birth_date)}` : ''}
 </h2>
-
 <p style={{ margin: '6px 0 0', opacity: 0.8 }}>
 {activeMatch.other.city || 'Somewhere nearby'}
-{typeof (activeMatch.other.distance_km ?? activeMatch.other.km ?? activeMatch.distance_km) === 'number'
-? ` · ${Math.round(activeMatch.other.distance_km ?? activeMatch.other.km ?? activeMatch.distance_km)} km away`
-: ''}
+{(() => {
+const rawDist =
+activeMatch.other.distance_km ??
+activeMatch.other.km ??
+activeMatch.distance_km
+const dist =
+typeof rawDist === 'number'
+? rawDist
+: typeof rawDist === 'string' && rawDist.trim() !== ''
+? Number(rawDist)
+: NaN
+return Number.isFinite(dist) ? ` · ${Math.round(dist)} km away` : ''
+})()}
 </p>
 
-{activeMatch.other.bio && (
+{activeMatch.other.bio?.trim() && (
 <p style={{ marginTop: 12, lineHeight: 1.5 }}>{activeMatch.other.bio}</p>
 )}
 
@@ -162,13 +171,29 @@ border: '1px solid rgba(255, 255, 255, 0.14)',
 ))}
 </div>
 )}
+
+{activeMatch.other.intentions && (
+<div
+style={{
+marginTop: 12,
+opacity: 0.85,
+display: 'flex',
+alignItems: 'center',
+gap: 6,
+fontSize: 14,
+}}
+>
+<span>♡</span>
+<span>{INTENTIONS[activeMatch.other.intentions] || activeMatch.other.intentions}</span>
+</div>
+)}
 </div>
 </div>
 </div>
 )}
-   </div>
+</div>
 )
-}   
+}
 /* ---------------- discover + swipe deck ---------------- */
 
 function DiscoverView({
