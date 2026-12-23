@@ -64,7 +64,8 @@ export function DatingScreen({ myId, onBack }: { myId: string; onBack: () => voi
         <MatchesView
           myId={myId}
           onBack={() => setView('discover')}
-          onOpenChat={(m) => { setActiveMatch(m); setView('chat') }}
+        onOpenChat={(m) => { setActiveMatch(m); setView('chat') }}
+  onOpenProfile={(p) => { setActiveMatch({ other: p, user_a: myId, user_b: p.user_id }); setView('profile-view') }}
         />
       )}
       {view === 'chat' && activeMatch && (
