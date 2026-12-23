@@ -364,6 +364,7 @@ function MatchesView({ myId, onBack, onOpenChat, onOpenProfile }: {
   myId: string
   onBack: () => void
   onOpenChat: (m: DatingMatch) => void
+  onOpenProfile: (profile: any) => void
 }) {
   const [matches, setMatches] = useState<DatingMatch[] | null>(null)
   const [error, setError] = useState('')
@@ -388,6 +389,7 @@ function MatchesView({ myId, onBack, onOpenChat, onOpenProfile }: {
           {matches?.map((m) => (
             <button key={m.id} className="dating-match-row" onClick={() => onOpenChat(m)}>
              <span onClick={(e) => { e.stopPropagation(); if (m.other) onOpenProfile(m.other) }} style={{ display: 'inline-flex', cursor: 'pointer' }}>
+ <span onClick={(e) => { e.stopPropagation(); if (m.other) onOpenProfile(m.other) }} style={{ display: 'inline-flex', cursor: 'pointer' }}>
   <Avatar src={m.other?.photos?.[0]} name={m.other?.first_name} size={52} />
 </span>
               <div className="dating-match-info">
