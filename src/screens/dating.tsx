@@ -107,6 +107,7 @@ className="btn-primary"
 style={{ flexShrink: 0 }}
 onClick={() => {
 onClick={() => setView('chat')}
+
 setView('chat');
 }}
 >
