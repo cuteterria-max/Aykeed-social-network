@@ -846,3 +846,40 @@ return (
 <input type="range" min={5} max={200} step={5} value={maxDistanceKm} onChange={(e) => setMaxDistanceKm(Number(e.target.value))} />
 </div>
 </div>
+  <p style={settingsSectionLabel}>Privacy & notifications</p>
+<div style={settingsCard}>
+<label style={settingsRow}><span>Show my distance on profile</span><input type="checkbox" checked={showDistance} onChange={(e) => setShowDistance(e.target.checked)} /></label>
+<label style={settingsRow}><span>New match alerts</span><input type="checkbox" checked={matchAlerts} onChange={(e) => setMatchAlerts(e.target.checked)} /></label>
+<label style={{ ...settingsRow, borderBottom: 'none' }}><span>New message alerts</span><input type="checkbox" checked={messageAlerts} onChange={(e) => setMessageAlerts(e.target.checked)} /></label>
+</div>
+<p style={settingsSectionLabel}>Account</p>
+<div style={settingsCard}>
+<button type="button" disabled={busy || !profile} onClick={() => void updateProfileField({ is_paused: !paused }, !paused ? 'Dating profile paused. You are hidden.' : 'Dating profile reactivated.')} style={{ ...settingsRow, width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', cursor: 'pointer', textAlign: 'left' }}>
+<div><strong>{paused ? 'Reactivate profile' : 'Pause my profile'}</strong><div style={{ fontSize: 12, color: 'rgba(255, 255, 255, 0.5)' }}>Hide from discovery without deleting. Your matches stay.</div></div>
+<span style={{ color: 'rgba(255, 255, 255, 0.45)' }}>›</span>
+</button>
+<button type="button" disabled={!profile} onClick={() => setConfirmDelete(true)} style={{ ...settingsRow, width: '100%', background: 'transparent', border: 'none', borderBottom: 'none', cursor: 'pointer', textAlign: 'left', color: '#f87171' }}>
+<div><strong>Delete dating profile</strong><div style={{ fontSize: 12, color: 'rgba(248, 113, 113, 0.7)' }}>Permanently removes your dating profile, matches, and chats.</div></div>
+<span style={{ opacity: 0.6 }}>›</span>
+</button>
+</div>
+</main>
+{confirmDelete && (
+<ActionModal title="Delete dating profile?" onClose={() => setConfirmDelete(false)}>
+<p className="modal-note">This permanently removes your dating profile, and you will disappear from discovery. Your matches and chats will be removed. Your social account is not affected.</p>
+<div className="modal-actions">
+<button className="settings-save ghost" onClick={() => setConfirmDelete(false)}>Cancel</button>
+<button className="settings-save danger" onClick={async () => {
+if (!profile) return; setBusy(true)
+await supabase.from('dating_matches').delete().or(`user_a.eq.${profile.user_id},user_b.eq.${profile.user_id}`)
+const { error } = await supabase.from('dating_profiles').delete().eq('user_id', profile.user_id)
+setBusy(false)
+if (error) { show('Could not delete your dating profile. Try again.', 'error'); return }
+setConfirmDelete(false); onDeleted(); show('Dating profile deleted.', 'success')
+}}>Delete</button>
+</div>
+</ActionModal>
+)}
+</>
+)
+}
