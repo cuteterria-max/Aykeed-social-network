@@ -173,6 +173,9 @@ return (
 {activeMatch.other.interests.map((tag: string, i: number) => (
 <span
 key={`${tag}-${i}`}
+   <pre style={{ fontSize: 11, opacity: 0.7, whiteSpace: 'pre-wrap' }}>
+{JSON.stringify(activeMatch.other, null, 2)}
+</pre>
 style={{
 padding: '4px 10px',
 borderRadius: 999,
