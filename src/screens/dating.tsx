@@ -77,11 +77,37 @@ export function DatingScreen({ myId, onBack }: { myId: string; onBack: () => voi
       )}
 {view === 'profile-view' && activeMatch?.other && (
 <div className="dating-screen" style={{ padding: 16 }}>
-<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-<button type="button" className="btn-secondary" onClick={() => setView('matches')}>
+  
+<div
+style={{
+display: 'flex',
+justifyContent: 'space-between',
+alignItems: 'center',
+flexWrap: 'wrap',
+gap: 8,
+marginBottom: 12,
+position: 'sticky',
+top: 0,
+zIndex: 10,
+}}
+>
+<button
+type="button"
+className="btn-secondary"
+style={{ flexShrink: 0 }}
+onClick={() => {
+setActiveMatch(null);
+setView('matches');
+}}
+>
 ← Back
 </button>
-<button type="button" className="btn-primary" onClick={() => setView('chat')}>
+<button
+type="button"
+className="btn-primary"
+style={{ flexShrink: 0 }}
+onClick={() => setView('chat')}
+>
 Message
 </button>
 </div>
