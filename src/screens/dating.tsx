@@ -128,57 +128,42 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 )}
 
 <div style={{ padding: 16 }}>
-<h2 style={{ margin: 0 }}>{activeMatch.other.first_name || 'Match'}</h2>
+<h2 style={{ margin: 0 }}>
+{activeMatch.other.first_name || 'Match'}
+{activeMatch.other.birth_date ? `, ${ageFromBirthDate(activeMatch.other.birth_date)}` : ''}
+</h2>
+
 <p style={{ margin: '6px 0 0', opacity: 0.8 }}>
 {activeMatch.other.city || 'Somewhere nearby'}
+{typeof (activeMatch.other.distance_km ?? activeMatch.other.km ?? activeMatch.distance_km) === 'number'
+? ` · ${Math.round(activeMatch.other.distance_km ?? activeMatch.other.km ?? activeMatch.distance_km)} km away`
+: ''}
 </p>
+
 {activeMatch.other.bio && (
 <p style={{ marginTop: 12, lineHeight: 1.5 }}>{activeMatch.other.bio}</p>
 )}
-</div>
-</div>
+
+{Array.isArray(activeMatch.other.interests) && activeMatch.other.interests.length > 0 && (
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+{activeMatch.other.interests.map((tag: string, i: number) => (
+<span
+key={`${tag}-${i}`}
+style={{
+padding: '4px 10px',
+borderRadius: 999,
+fontSize: 13,
+background: 'rgba(255, 255, 255, 0.08)',
+border: '1px solid rgba(255, 255, 255, 0.14)',
+}}
+>
+{tag}
+</span>
+))}
 </div>
 )}
-      {view === 'profile' && (
-        <ProfileEditor
-          myId={myId}
-          profile={myDating}
-          onBack={() => setView('discover')}
-          onSaved={saveProfile}
-          show={show}
-        />
-      )}
-      {view === 'settings' && (
-        <DatingSettings
-          profile={myDating}
-          onBack={() => setView('discover')}
-          onSaved={saveProfile}
-          onDeleted={() => { setMyDating(null); setView('discover') }}
-          show={show}
-        />
-      )}
-      {matchCelebration && (
-        <ActionModal title="It's a match!" onClose={() => setMatchCelebration(null)}>
-          <div className="dating-match-celebration">
-            <div className="dating-match-avatars">
-              <Avatar src={matchCelebration.other?.photos?.[0]} name={matchCelebration.other?.first_name} size={72} />
-              <span className="dating-match-heart"><Icon name="heart" size={30} filled /></span>
-              <Avatar name={myDating?.first_name || 'You'} size={72} />
-            </div>
-            <p className="dating-match-text">
-              You and {matchCelebration.other?.first_name || 'they'} liked each other.
-            </p>
-            <button
-              className="dating-primary"
-              onClick={() => { const m = matchCelebration; setMatchCelebration(null); setActiveMatch(m); setView('chat') }}
-            >Say hi</button>
-            <button className="dating-ghost" onClick={() => setMatchCelebration(null)}>Keep swiping</button>
-          </div>
-        </ActionModal>
-      )}
-    </div>
-  )
-}
+</div>
+</div>
 
 /* ---------------- discover + swipe deck ---------------- */
 
