@@ -93,9 +93,8 @@ supabase
 .from('dating_profiles')
 .select('*')
 .in('user_id', otherIds.length > 0 ? otherIds : ['00000000-0000-0000-0000-000000000000']),
-supabase.rpc('dating_discovery_with_distance', {
-p_min_age: 18,
-p_max_age: 100,
+supabase.rpc('get_match_distances', {
+p_user_ids: otherIds,
 }),
 ])
 
