@@ -127,6 +127,7 @@ Message
 </button>
 </div>
   )}
+{activeMatch && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
 <div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
 {activeMatch.other.photos?.[0] ? (
 <img
@@ -217,9 +218,11 @@ fontSize: 14,
 )}
 </div>
 </div>
+)}
 </div>
 );
-}   
+}
+ 
 /* ---------------- discover + swipe deck ---------------- */
 
 function DiscoverView({
