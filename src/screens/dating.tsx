@@ -126,7 +126,7 @@ Message
 </button>
 </div>
 
-{activeMatch && (<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
+{activeMatch && view !== 'chat' && (<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
 {activeMatch.other.photos?.[0] ? (
 <img
 src={activeMatch.other.photos[0]}
