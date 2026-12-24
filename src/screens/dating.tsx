@@ -105,24 +105,50 @@ zIndex: 10,
 >
 <button
 type="button"
-className="btn-secondary"
-style={{ flexShrink: 0 }}
+aria-label="Back to matches"
 onClick={() => {
 setActiveMatch(null);
 setView('matches');
 }}
+style={{
+display: 'flex',
+alignItems: 'center',
+justifyContent: 'center',
+width: 40,
+height: 40,
+borderRadius: '50%',
+background: 'rgba(255,255,255,0.06)',
+border: '1px solid rgba(255,255,255,0.12)',
+color: '#e2e8f0',
+cursor: 'pointer'
+}}
 >
-← Back
+<Icon name="arrow-left" size={19} />
 </button>
+
 <button
 type="button"
 className="btn-primary"
-style={{ flexShrink: 0 }}
 onClick={() => {
-
 setView('chat');
 }}
+style={{
+flexShrink: 0,
+display: 'inline-flex',
+alignItems: 'center',
+justifyContent: 'center',
+gap: 8,
+padding: '10px 22px',
+minHeight: 42,
+borderRadius: 12,
+fontSize: 14,
+fontWeight: 600,
+letterSpacing: '0.2px',
+boxShadow: '0 4px 14px rgba(59,130,246,0.2)',
+cursor: 'pointer'
+}}
 >
+<Icon name="message-circle" size={16} />
 Message
 </button>
 </div>
