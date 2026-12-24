@@ -126,7 +126,7 @@ Message
 </button>
 </div>
 
-<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
+{activeMatch && (<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
 {activeMatch.other.photos?.[0] ? (
 <img
 src={activeMatch.other.photos[0]}
@@ -217,8 +217,9 @@ fontSize: 14,
 </div>
 </div>
 </div>
+)}
+)}
 )
-}
 /* ---------------- discover + swipe deck ---------------- */
 
 function DiscoverView({
