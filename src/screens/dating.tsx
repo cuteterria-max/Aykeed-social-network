@@ -151,12 +151,12 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 <Icon name="pin" size={12} /> {activeMatch.other.city}
 </p>
 )}
-{activeMatch.other.distance_km != null && (
+{(activeMatch.other.distance_km ?? activeMatch.distance_km) != null && (
 <p
 className="dating-card-distance"
 style={{ fontSize: '12px', opacity: 0.75, fontWeight: 400, margin: '2px 0 0' }}
 >
-📍 {Math.round(activeMatch.other.distance_km)} km away
+📍 {Math.round(activeMatch.other.distance_km ?? activeMatch.distance_km)} km away
 </p>
 )}
 <p style={{ margin: '6px 0 0', opacity: 0.8 }}>
