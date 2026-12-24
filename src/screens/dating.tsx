@@ -151,6 +151,7 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 <Icon name="pin" size={12} /> {activeMatch.other.city}
 </p>
 )}
+{console.log('ACTIVE MATCH:', activeMatch)}
 {(activeMatch.other.distance_km ?? activeMatch.distance_km) != null && (
 <p
 className="dating-card-distance"
