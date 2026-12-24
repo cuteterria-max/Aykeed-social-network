@@ -212,12 +212,10 @@ fontSize: 14,
 >
 <span>♡</span>
 <span>{INTENTIONS[activeMatch.other.intentions] || activeMatch.other.intentions}</span>
-</div>
 )}
 </div>
 </div>
 </div>
-)}
 </div>
 )
 }
