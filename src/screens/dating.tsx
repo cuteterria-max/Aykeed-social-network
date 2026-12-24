@@ -217,8 +217,9 @@ fontSize: 14,
 </div>
 </div>
 )}
+</div>
 );
-}    
+}   
 /* ---------------- discover + swipe deck ---------------- */
 
 function DiscoverView({
