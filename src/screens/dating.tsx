@@ -89,6 +89,7 @@ show={show}
 />
 )}
   
+{activeMatch && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
 <div
 style={{
 display: 'flex',
@@ -125,8 +126,8 @@ setView('chat');
 Message
 </button>
 </div>
-
-{activeMatch && view !== 'chat' && (<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
+  )}
+<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
 {activeMatch.other.photos?.[0] ? (
 <img
 src={activeMatch.other.photos[0]}
