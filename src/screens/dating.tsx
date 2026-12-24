@@ -111,45 +111,49 @@ setActiveMatch(null);
 setView('matches');
 }}
 style={{
-display: 'flex',
+display: 'inline-flex',
 alignItems: 'center',
 justifyContent: 'center',
-width: 40,
-height: 40,
+width: 42,
+height: 42,
+minWidth: 42,
 borderRadius: '50%',
-background: 'rgba(255,255,255,0.06)',
-border: '1px solid rgba(255,255,255,0.12)',
-color: '#e2e8f0',
-cursor: 'pointer'
+background: '#1e293b',
+border: '1px solid rgba(255,255,255,0.2)',
+color: '#ffffff',
+fontSize: 25,
+fontWeight: 500,
+cursor: 'pointer',
+flexShrink: 0
 }}
 >
-<Icon name="arrow-left" size={19} />
+←
 </button>
 
 <button
 type="button"
-className="btn-primary"
 onClick={() => {
 setView('chat');
 }}
 style={{
-flexShrink: 0,
 display: 'inline-flex',
 alignItems: 'center',
 justifyContent: 'center',
-gap: 8,
-padding: '10px 22px',
-minHeight: 42,
+gap: 9,
+padding: '12px 24px',
+minHeight: 44,
 borderRadius: 12,
+background: '#2563eb',
+border: '1px solid #3b82f6',
+color: '#ffffff',
 fontSize: 14,
 fontWeight: 600,
-letterSpacing: '0.2px',
-boxShadow: '0 4px 14px rgba(59,130,246,0.2)',
-cursor: 'pointer'
+cursor: 'pointer',
+flexShrink: 0,
+boxShadow: '0 4px 12px rgba(37,99,235,0.3)'
 }}
 >
-<Icon name="message-circle" size={16} />
-Message
+✉ Message
 </button>
 </div>
   )}
