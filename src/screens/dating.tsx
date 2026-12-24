@@ -146,19 +146,35 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 {activeMatch.other.first_name || 'Match'}
 {activeMatch.other.birth_date ? `, ${ageFromBirthDate(activeMatch.other.birth_date)}` : ''}
 </h2>
-  {activeMatch.other.city && (
-<p className="dating-card-city">
-<Icon name="pin" size={12} /> {activeMatch.other.city}
-</p>
-)}
-{console.log('ACTIVE MATCH:', activeMatch)}
-{(activeMatch.other.distance_km ?? activeMatch.distance_km) != null && (
-<p
-className="dating-card-distance"
-style={{ fontSize: '12px', opacity: 0.75, fontWeight: 400, margin: '2px 0 0' }}
+  {(activeMatch.other.city || (activeMatch.other.distance_km ?? activeMatch.distance_km) != null) && (
+<div
+style={{
+display: 'flex',
+alignItems: 'center',
+gap: '6px',
+marginTop: '4px',
+fontSize: '12px',
+lineHeight: 1.3,
+letterSpacing: '0.01em',
+color: 'rgba(255, 255, 255, 0.72)',
+fontWeight: 500,
+}}
 >
-📍 {Math.round(activeMatch.other.distance_km ?? activeMatch.distance_km)} km away
-</p>
+{activeMatch.other.city && (
+<span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+<Icon name="pin" size={12} />
+{activeMatch.other.city}
+</span>
+)}
+{activeMatch.other.city && (activeMatch.other.distance_km ?? activeMatch.distance_km) != null && (
+<span style={{ opacity: 0.45 }}>•</span>
+)}
+{(activeMatch.other.distance_km ?? activeMatch.distance_km) != null && (
+<span style={{ fontWeight: 400, color: 'rgba(255, 255, 255, 0.58)' }}>
+{Math.round(activeMatch.other.distance_km ?? activeMatch.distance_km)} km away
+</span>
+)}
+</div>
 )}
 <p style={{ margin: '6px 0 0', opacity: 0.8 }}>
 {(() => {
