@@ -216,13 +216,7 @@ marginBottom: 12,
 : 'Distance unavailable'}
 </p>
 {person.bio && <p style={{ margin: '0 0 12px' }}>{person.bio}</p>}
-{typeof person.distance_km === 'number'
-? `${person.distance_km} km away`
-: 'Distance unavailable'}
-</p>
-<p>{person.bio}</p>
 
-<h3>Interests</h3>
 <p>{person.interests?.join(' • ')}</p>
 
 <p>{INTENTIONS[person.intentions]}</p>
@@ -232,6 +226,7 @@ marginBottom: 12,
 Message
 </button>
 )}
+</div>
 </div>
 );
 })()}
