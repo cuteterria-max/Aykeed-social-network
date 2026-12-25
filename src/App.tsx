@@ -248,9 +248,11 @@ function AppInner() {
           onBack={() => window.history.back()}
             onOpenProfile={openProfile}
             onOpenPost={() => navigate('home')}
-            onOpenDating={() => {
+           onOpenDating={() => {
 setDatingOpen(true)
-window.scrollTo({ top: 0 })
+setScreen('explore')
+window.history.pushState({}, '', '?screen=explore&dating=1')
+window.scrollTo({ top: 0, behavior: 'smooth' })
 }}
             refreshUnread={refreshUnread}
           />
