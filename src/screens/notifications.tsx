@@ -160,8 +160,13 @@ onClick={() => {
 markRead(notification)
 
 if (notification.type.startsWith('dating_')) {
-onOpenDating(notification)
+const isMessage = notification.type === 'dating_message'
+const url = isMessage
+? `/?screen=dating-messages&userId=${notification.actor_id}`
+: `/?screen=dating&profileId=${notification.actor_id}`
+window.location.href = url
 } else if (notification.post_id) {
+
 onOpenPost(notification.post_id)
 } else if (notification.actor_id) {
 onOpenProfile(notification.actor_id)
