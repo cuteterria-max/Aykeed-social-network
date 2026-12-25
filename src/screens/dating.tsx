@@ -162,16 +162,16 @@ setView('profile-view');
         />
       )}
 {view === 'profile-view' && (notificationProfile || activeMatch?.other) && (() => {
-const person = notificationProfile || activeMatch?.other!
+const person = notificationProfile || activeMatch?.other!;
 
 return (
 <div className="dating-screen" style={{ padding: 16 }}>
 <button
 type="button"
 onClick={() => {
-setNotificationProfile(null)
-setActiveMatch(null)
-setView('discover')
+setNotificationProfile(null);
+setActiveMatch(null);
+setView('discover');
 }}
 >
 ← Back
@@ -186,7 +186,7 @@ width: '100%',
 maxHeight: 400,
 objectFit: 'cover',
 borderRadius: 16,
-marginTop: 16
+marginTop: 16,
 }}
 />
 )}
@@ -199,9 +199,7 @@ marginTop: 16
 <h3>Interests</h3>
 <p>{person.interests?.join(' • ')}</p>
 
-<p>
-{INTENTIONS[person.intentions]}
-</p>
+<p>{INTENTIONS[person.intentions]}</p>
 
 {activeMatch && (
 <button type="button" onClick={() => setView('chat')}>
@@ -209,18 +207,19 @@ Message
 </button>
 )}
 </div>
-)
+);
+})()}
 
 {view === 'settings' && (
 <DatingSettings
 profile={myDating}
 onBack={() => setView('discover')}
 onSaved={saveProfile}
-onDeleted={() => { saveProfile(null); setView('discover') }}
+onDeleted={() => { saveProfile(null); setView('discover'); }}
 show={show}
 />
 )}
-  
+
 {activeMatch && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
 <div
 style={{
@@ -256,7 +255,7 @@ color: '#ffffff',
 fontSize: 25,
 fontWeight: 500,
 cursor: 'pointer',
-flexShrink: 0
+flexShrink: 0,
 }}
 >
 ←
@@ -282,15 +281,19 @@ fontSize: 14,
 fontWeight: 600,
 cursor: 'pointer',
 flexShrink: 0,
-boxShadow: '0 4px 12px rgba(37,99,235,0.3)'
+boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
 }}
 >
 ✉ Message
 </button>
 </div>
-  )}
+)}
+
 {activeMatch && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
-<div className="dating-card" style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}>
+<div
+className="dating-card"
+style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}
+>
 {activeMatch.other.photos?.[0] ? (
 <img
 src={activeMatch.other.photos[0]}
@@ -308,7 +311,8 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 {activeMatch.other.first_name || 'Match'}
 {activeMatch.other.birth_date ? `, ${ageFromBirthDate(activeMatch.other.birth_date)}` : ''}
 </h2>
-  {(activeMatch.other.city || (activeMatch.other.distance_km ?? activeMatch.distance_km) != null) && (
+
+{(activeMatch.other.city || (activeMatch.other.distance_km ?? activeMatch.distance_km) != null) && (
 <div
 style={{
 display: 'flex',
@@ -338,6 +342,7 @@ fontWeight: 500,
 )}
 </div>
 )}
+
 <div style={{ margin: '6px 0 0', opacity: 0.8 }}>
 {(() => {
 const bio =
@@ -369,11 +374,8 @@ return (
 );
 })()}
 </div>
-</div>
-</div>
-)}
 
-{activeMatch.other.bio?.trim() && (
+{Boolean(activeMatch.other.bio?.trim()) && (
 <p style={{ marginTop: 12, lineHeight: 1.5 }}>{activeMatch.other.bio}</p>
 )}
 
@@ -382,7 +384,6 @@ return (
 {activeMatch.other.interests.map((tag: string, i: number) => (
 <span
 key={`${tag}-${i}`}
-
 style={{
 padding: '4px 10px',
 borderRadius: 999,
@@ -410,6 +411,9 @@ fontSize: 14,
 >
 <span>♡</span>
 <span>{INTENTIONS[activeMatch.other.intentions] || activeMatch.other.intentions}</span>
+</div>
+)}
+</div>
 </div>
 )}
  
