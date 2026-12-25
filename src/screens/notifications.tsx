@@ -67,7 +67,7 @@ export function useUnreadNotifications(enabled: boolean) {
   return { unreadCount: count, refreshUnread: load }
 }
 
-export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, refreshUnread }: {
+export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, onOpenDating, refreshUnread }: {
   myId: string
   onBack: () => void
   onOpenProfile: (userId: string) => void
@@ -160,11 +160,7 @@ onClick={() => {
 markRead(notification)
 
 if (notification.type.startsWith('dating_')) {
-const isMessage = notification.type === 'dating_message'
-const url = isMessage
-? `/?screen=dating-messages&userId=${notification.actor_id}`
-: `/?screen=dating&profileId=${notification.actor_id}`
-window.location.href = url
+onOpenDating(notification)
 } else if (notification.post_id) {
 
 onOpenPost(notification.post_id)
