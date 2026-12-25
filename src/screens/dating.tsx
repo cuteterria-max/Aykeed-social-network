@@ -193,7 +193,11 @@ marginTop: 16,
 
 <h2>{person.first_name}, {ageFromBirthDate(person.birth_date)}</h2>
 <p>{person.city}</p>
-<p>{person.distance_km ?? 'Distance unavailable'} km away</p>
+<p>
+{typeof person.distance_km === 'number'
+? `${person.distance_km} km away`
+: 'Distance unavailable'}
+</p>
 <p>{person.bio}</p>
 
 <h3>Interests</h3>
