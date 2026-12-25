@@ -49,6 +49,55 @@ const { show, node } = useToast();
   }, [myId])
 
   const saveProfile = (p: DatingProfile | null) => setMyDating(p)
+  useEffect(() => {
+if (!notification?.actor_id) return
+
+const openNotification = async () => {
+const { matches } = await fetchMatches(myId)
+
+const matchedPerson = matches.find(
+(m) => m.other?.user_id === notification.actor_id
+)
+
+if (notification.type === 'dating_message') {
+if (matchedPerson) {
+setActiveMatch(matchedPerson)
+setView('chat')
+} else {
+show('Could not find this dating conversation.')
+}
+return
+}
+
+if (notification.type === 'dating_match') {
+if (matchedPerson) {
+setActiveMatch(matchedPerson)
+setView('profile-view')
+} else {
+show('Could not find this match.')
+}
+return
+}
+
+if (notification.type === 'dating_like') {
+const { data, error } = await supabase
+.from('dating_profiles')
+.select('*')
+.eq('user_id', notification.actor_id)
+.maybeSingle()
+
+if (error || !data) {
+show('Could not load this dating profile.')
+return
+}
+
+setNotificationProfile(data as DatingProfile)
+setView('profile-view')
+}
+}
+
+openNotification()
+}, [notification, myId])
 
   if (!loaded) {
     return <div className="dating-shell"><LoadingBlock label="Loading dating…" /></div>
