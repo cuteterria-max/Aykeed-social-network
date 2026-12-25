@@ -251,25 +251,25 @@ boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
 className="dating-card"
 style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}
 >
-{activeMatch.other.photos?.[0] ? (
+{cardPerson.photos?.[0] ? (
 <img
-src={activeMatch.other.photos[0]}
-alt={activeMatch.other.first_name || 'Match'}
+src={cardPerson.photos[0]}
+alt={cardPerson.first_name || 'Match'}
 style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 />
 ) : (
 <div style={{ padding: 32, textAlign: 'center' }}>
-<Avatar src={undefined} name={activeMatch.other.first_name} size={120} />
+<Avatar src={undefined} name={cardPerson.first_name} size={120} />
 </div>
 )}
 
 <div style={{ padding: 16 }}>
 <h2 style={{ margin: 0 }}>
-{activeMatch.other.first_name || 'Match'}
-{activeMatch.other.birth_date ? `, ${ageFromBirthDate(activeMatch.other.birth_date)}` : ''}
+{cardPerson.first_name || 'Match'}
+{cardPerson.birth_date ? `, ${ageFromBirthDate(cardPerson.birth_date)}` : ''}
 </h2>
 
-{(activeMatch.other.city || (activeMatch.other.distance_km ?? activeMatch.distance_km) != null) && (
+{(cardPerson.city || (cardPerson.distance_km ?? activeMatch.distance_km) != null) && (
 <div
 style={{
 display: 'flex',
@@ -283,18 +283,18 @@ color: 'rgba(255, 255, 255, 0.72)',
 fontWeight: 500,
 }}
 >
-{activeMatch.other.city && (
+{cardPerson.city && (
 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
 <Icon name="pin" size={12} />
-{activeMatch.other.city}
+{cardPerson.city}
 </span>
 )}
-{activeMatch.other.city && (activeMatch.other.distance_km ?? activeMatch.distance_km) != null && (
+{cardPerson.city && (cardPerson.distance_km ?? activeMatch.distance_km) != null && (
 <span style={{ opacity: 0.45 }}>•</span>
 )}
-{(activeMatch.other.distance_km ?? activeMatch.distance_km) != null && (
+{(cardPerson.distance_km ?? activeMatch.distance_km) != null && (
 <span style={{ fontWeight: 400, color: 'rgba(255, 255, 255, 0.58)' }}>
-{Math.round(activeMatch.other.distance_km ?? activeMatch.distance_km)} km away
+{Math.round(cardPerson.distance_km ?? activeMatch.distance_km)} km away
 </span>
 )}
 </div>
@@ -303,9 +303,9 @@ fontWeight: 500,
 <div style={{ margin: '6px 0 0', opacity: 0.8 }}>
 {(() => {
 const bio =
-activeMatch.other.bio ??
-activeMatch.other.about ??
-activeMatch.other.tagline;
+cardPerson.bio ??
+cardPerson.about ??
+cardPerson.tagline;
 
 const rawDist = activeMatch.distance_km ?? activeMatch.distance;
 
@@ -332,13 +332,13 @@ return (
 })()}
 </div>
 
-{Boolean(activeMatch.other.bio?.trim()) && (
-<p style={{ marginTop: 12, lineHeight: 1.5 }}>{activeMatch.other.bio}</p>
+{Boolean(cardPerson.bio?.trim()) && (
+<p style={{ marginTop: 12, lineHeight: 1.5 }}>{cardPerson.bio}</p>
 )}
 
-{Array.isArray(activeMatch.other.interests) && activeMatch.other.interests.length > 0 && (
+{Array.isArray(cardPerson.interests) && cardPerson.interests.length > 0 && (
 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
-{activeMatch.other.interests.map((tag: string, i: number) => (
+{cardPerson.interests.map((tag: string, i: number) => (
 <span
 key={`${tag}-${i}`}
 style={{
@@ -355,7 +355,7 @@ border: '1px solid rgba(255, 255, 255, 0.14)',
 </div>
 )}
 
-{activeMatch.other.intentions && (
+{cardPerson.intentions && (
 <div
 style={{
 marginTop: 12,
@@ -367,7 +367,7 @@ fontSize: 14,
 }}
 >
 <span>♡</span>
-<span>{INTENTIONS[activeMatch.other.intentions] || activeMatch.other.intentions}</span>
+<span>{INTENTIONS[cardPerson.intentions] || cardPerson.intentions}</span>
 </div>
 )}
 </div>
