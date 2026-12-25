@@ -38,6 +38,7 @@ conversation_id: string | null
   const [loaded, setLoaded] = useState(false)
   const [matchCelebration, setMatchCelebration] = useState<DatingMatch | null>(null)
   const [activeMatch, setActiveMatch] = useState<DatingMatch | null>(null)
+  const [notificationProfile, setNotificationProfile] = useState<DatingProfile | null>(null
   const { show, node } = useToast()
 
   useEffect(() => {
