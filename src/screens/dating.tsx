@@ -419,6 +419,12 @@ fontSize: 14,
 function DiscoverView({
   myId, myDating, onBack, onOpenProfileEditor, onOpenSettings, onOpenMatches, onMatch, show,
 }: {
+ 
+/* ---------------- discover + swipe deck ---------------- */
+
+function DiscoverView({
+  myId, myDating, onBack, onOpenProfileEditor, onOpenSettings, onOpenMatches, onMatch, show,
+}: {
   myId: string
   myDating: DatingProfile | null
   onBack: () => void
