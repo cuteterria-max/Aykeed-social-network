@@ -377,7 +377,6 @@ fontSize: 14,
 </div>
 </div>
 )
-)}
 
 /* ---------------- discover + swipe deck ---------------- */
 
