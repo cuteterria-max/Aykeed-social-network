@@ -247,8 +247,23 @@ boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
 )
 );
 })()}
+{(() => {
 const cardPerson = activeMatch?.other || notificationProfile;
-return cardPerson && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
+if (!cardPerson || view === 'chat' || view === 'matches' || view === 'settings') {
+return null;
+}
+
+const distValue = cardPerson.distance_km ?? activeMatch?.distance_km ?? activeMatch?.distance;
+const dist =
+typeof distValue === 'number'
+? distValue
+: typeof distValue === 'string' && distValue.trim() !== ''
+? Number(distValue)
+: NaN;
+
+const bio = (cardPerson.bio ?? cardPerson.about ?? cardPerson.tagline)?.trim();
+
+return (
 <div
 className="dating-card"
 style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}
@@ -271,7 +286,7 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 {cardPerson.birth_date ? `, ${ageFromBirthDate(cardPerson.birth_date)}` : ''}
 </h2>
 
-{(cardPerson.city || (cardPerson.distance_km ?? activeMatch.distance_km) != null) && (
+{(cardPerson.city || Number.isFinite(dist)) && (
 <div
 style={{
 display: 'flex',
@@ -291,51 +306,22 @@ fontWeight: 500,
 {cardPerson.city}
 </span>
 )}
-{cardPerson.city && (cardPerson.distance_km ?? activeMatch.distance_km) != null && (
+{cardPerson.city && Number.isFinite(dist) && (
 <span style={{ opacity: 0.45 }}>•</span>
 )}
-{(cardPerson.distance_km ?? activeMatch.distance_km) != null && (
+{Number.isFinite(dist) && (
 <span style={{ fontWeight: 400, color: 'rgba(255, 255, 255, 0.58)' }}>
-{Math.round(cardPerson.distance_km ?? activeMatch.distance_km)} km away
+{Math.round(dist)} km away
 </span>
 )}
 </div>
 )}
 
+{(bio || Number.isFinite(dist)) && (
 <div style={{ margin: '6px 0 0', opacity: 0.8 }}>
-{(() => {
-const bio =
-cardPerson.bio ??
-cardPerson.about ??
-cardPerson.tagline;
-
-const rawDist = activeMatch.distance_km ?? activeMatch.distance;
-
-const dist =
-typeof rawDist === 'number'
-? rawDist
-: typeof rawDist === 'string' && rawDist.trim() !== ''
-? Number(rawDist)
-: NaN;
-
-return (
-<>
-{bio?.trim() ? (
-<p style={{ marginTop: 12, lineHeight: 1.5 }}>
-{bio}
-</p>
-) : null}
-
-{Number.isFinite(dist)
-? ` · ${Math.round(dist)} km away`
-: ''}
-</>
-);
-})()}
+{bio ? <p style={{ marginTop: 12, lineHeight: 1.5 }}>{bio}</p> : null}
+{Number.isFinite(dist) ? ` · ${Math.round(dist)} km away` : ''}
 </div>
-
-{Boolean(cardPerson.bio?.trim()) && (
-<p style={{ marginTop: 12, lineHeight: 1.5 }}>{cardPerson.bio}</p>
 )}
 
 {Array.isArray(cardPerson.interests) && cardPerson.interests.length > 0 && (
@@ -374,7 +360,8 @@ fontSize: 14,
 )}
 </div>
 </div>
-)
+);
+})()}
 
 /* ---------------- discover + swipe deck ---------------- */
 
