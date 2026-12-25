@@ -153,11 +153,11 @@ export function NotificationsScreen({ myId, onBack, onOpenProfile, onOpenPost, r
         <div className="day-label">RECENT</div>
         <section className="notification-list">
           {visible.map((notification) => (
-            <article
-              className={notification.is_read ? 'notification' : 'notification unread'}
-              key={notification.id}
-              onClick={() => {
-                markRead(notification)
+         <article
+className={notification.is_read ? 'notification' : 'notification unread'}
+key={notification.id}
+onClick={() => {
+markRead(notification)
 if (notification.type.startsWith('dating_')) {
 onOpenDating(notification)
 } else if (notification.post_id) {
@@ -165,6 +165,8 @@ onOpenPost(notification.post_id)
 } else if (notification.actor_id) {
 onOpenProfile(notification.actor_id)
 }
+}}
+>
               <div className="notification-avatar">
                 <Avatar src={notification.profiles?.avatar_url} name={notification.profiles?.full_name} size={50} />
                 <span className={TYPE_COLOR[notification.type]}><Icon name={TYPE_ICON[notification.type]} size={13} filled={notification.type === 'like'} /></span>
