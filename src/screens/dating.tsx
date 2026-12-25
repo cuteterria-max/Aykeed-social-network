@@ -247,7 +247,9 @@ boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
 );
 })()}
 
-{activeMatch && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
+{(() => {
+const cardPerson = activeMatch?.other || notificationProfile;
+return cardPerson && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
 <div
 className="dating-card"
 style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}
