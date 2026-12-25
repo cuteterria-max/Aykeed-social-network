@@ -250,6 +250,7 @@ function AppInner() {
             onOpenProfile={openProfile}
             onOpenPost={() => navigate('home')}
            onOpenDating={(notification) => {
+             setPendingDatingNotification(notification)
 setDatingOpen(true)
 setScreen('explore')
 window.history.pushState({}, '', '?screen=explore&dating=1')
