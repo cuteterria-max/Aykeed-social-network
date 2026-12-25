@@ -40,7 +40,6 @@ conversation_id: string | null
   const [activeMatch, setActiveMatch] = useState<DatingMatch | null>(null)
  const [notificationProfile, setNotificationProfile] = useState<DatingProfile | null>(null);
 const { show, node } = useToast();
-  const { show, node } = useToast()
 
   useEffect(() => {
     fetchMyDatingProfile(myId).then((p) => {
