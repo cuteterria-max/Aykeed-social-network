@@ -165,7 +165,6 @@ onOpenPost(notification.post_id)
 } else if (notification.actor_id) {
 onOpenProfile(notification.actor_id)
 }
-            >
               <div className="notification-avatar">
                 <Avatar src={notification.profiles?.avatar_url} name={notification.profiles?.full_name} size={50} />
                 <span className={TYPE_COLOR[notification.type]}><Icon name={TYPE_ICON[notification.type]} size={13} filled={notification.type === 'like'} /></span>
