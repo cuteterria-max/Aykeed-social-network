@@ -158,10 +158,10 @@ className={notification.is_read ? 'notification' : 'notification unread'}
 key={notification.id}
 onClick={() => {
 markRead(notification)
+
 if (notification.type.startsWith('dating_')) {
 alert('Dating notification clicked')
 onOpenDating(notification)
-}
 } else if (notification.post_id) {
 onOpenPost(notification.post_id)
 } else if (notification.actor_id) {
