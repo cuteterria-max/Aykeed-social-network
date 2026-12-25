@@ -161,10 +161,55 @@ setView('profile-view');
           onBack={() => { setActiveMatch(null); setView('matches') }}
         />
       )}
-{view === 'profile-view' && activeMatch?.other && (
+{view === 'profile-view' && (notificationProfile || activeMatch?.other) && (() => {
+const person = notificationProfile || activeMatch?.other!
+
+return (
 <div className="dating-screen" style={{ padding: 16 }}>
-  </div>
+<button
+type="button"
+onClick={() => {
+setNotificationProfile(null)
+setActiveMatch(null)
+setView('discover')
+}}
+>
+← Back
+</button>
+
+{person.photos?.[0] && (
+<img
+src={person.photos[0]}
+alt={person.first_name}
+style={{
+width: '100%',
+maxHeight: 400,
+objectFit: 'cover',
+borderRadius: 16,
+marginTop: 16
+}}
+/>
 )}
+
+<h2>{person.first_name}, {ageFromBirthDate(person.birth_date)}</h2>
+<p>{person.city}</p>
+<p>{person.distance_km ?? 'Distance unavailable'} km away</p>
+<p>{person.bio}</p>
+
+<h3>Interests</h3>
+<p>{person.interests?.join(' • ')}</p>
+
+<p>
+{INTENTIONS[person.intentions]}
+</p>
+
+{activeMatch && (
+<button type="button" onClick={() => setView('chat')}>
+Message
+</button>
+)}
+</div>
+)
 
 {view === 'settings' && (
 <DatingSettings
