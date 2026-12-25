@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { AuthProvider, useAuth } from './lib/auth'
-import { supabase, type Conversation, type Community } from './lib/supabase'
+import { supabase, type Conversation, type Community, type Notification } from './lib/supabase'
 import { BottomNav, useToast } from './components/shared'
 import { LoginScreen, CreateAccountScreen, ForgotPasswordScreen, VerifyEmailScreen, type AuthView } from './screens/auth'
 import { HomeScreen } from './screens/home'
