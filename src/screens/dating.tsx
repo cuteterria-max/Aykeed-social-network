@@ -378,7 +378,8 @@ return (
 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
 {activeMatch.other.interests.map((tag: string, i: number) => (
 <span
-key={`${tag}-${i}`
+key={`${tag}-${i}`}
+
 style={{
 padding: '4px 10px',
 borderRadius: 999,
