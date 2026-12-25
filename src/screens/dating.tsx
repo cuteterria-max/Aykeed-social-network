@@ -24,7 +24,15 @@ const GENDERS: { value: DatingProfile['gender']; label: string }[] = [
   { value: 'other', label: 'Other' },
 ]
 
-export function DatingScreen({ myId, onBack }: { myId: string; onBack: () => void }) {
+export function DatingScreen({ myId, onBack, notification }: {
+myId: string
+onBack: () => void
+notification: {
+type: string
+actor_id: string | null
+conversation_id: string | null
+} | null
+}) {
   const [view, setView] = useState<DatingView>('discover')
   const [myDating, setMyDating] = useState<DatingProfile | null>(null)
   const [loaded, setLoaded] = useState(false)
