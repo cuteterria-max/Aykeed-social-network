@@ -244,7 +244,8 @@ boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
 ✉ Message
 </button>
 </div>
-)}
+);
+})()}
 
 {activeMatch && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
 <div
