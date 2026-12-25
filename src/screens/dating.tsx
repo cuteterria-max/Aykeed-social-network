@@ -247,7 +247,6 @@ boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
 )
 );
 })()}
-
 const cardPerson = activeMatch?.other || notificationProfile;
 return cardPerson && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
 <div
