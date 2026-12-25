@@ -165,7 +165,7 @@ setView('profile-view');
 const person = notificationProfile || activeMatch?.other!;
 
 return (
-<div className="dating-screen" style={{ padding: 16 }}>
+<div className="dating-screen" style={{ padding: 16, maxWidth: 420, margin: '0 auto' }}>
 <button
 type="button"
 onClick={() => {
@@ -173,10 +173,25 @@ setNotificationProfile(null);
 setActiveMatch(null);
 setView('discover');
 }}
+style={{
+background: 'transparent',
+border: 'none',
+color: '#fff',
+fontSize: 16,
+cursor: 'pointer',
+padding: '8px 0',
+marginBottom: 12,
+}}
 >
 ← Back
 </button>
 
+<div style={{
+background: 'rgba(255,255,255,0.06)',
+borderRadius: 20,
+padding: 16,
+border: '1px solid rgba(255,255,255,0.1)',
+}}>
 {person.photos?.[0] && (
 <img
 src={person.photos[0]}
@@ -186,14 +201,21 @@ width: '100%',
 maxHeight: 400,
 objectFit: 'cover',
 borderRadius: 16,
-marginTop: 16,
+marginBottom: 12,
 }}
 />
 )}
 
-<h2>{person.first_name}, {ageFromBirthDate(person.birth_date)}</h2>
-<p>{person.city}</p>
-<p>
+<h2 style={{ margin: '0 0 4px', fontSize: 22 }}>
+{person.first_name}, {ageFromBirthDate(person.birth_date)}
+</h2>
+<p style={{ margin: '0 0 4px', opacity: 0.8 }}>{person.city}</p>
+<p style={{ margin: '0 0 12px', opacity: 0.7 }}>
+{typeof person.distance_km === 'number'
+? `${person.distance_km} km away`
+: 'Distance unavailable'}
+</p>
+{person.bio && <p style={{ margin: '0 0 12px' }}>{person.bio}</p>}
 {typeof person.distance_km === 'number'
 ? `${person.distance_km} km away`
 : 'Distance unavailable'}
