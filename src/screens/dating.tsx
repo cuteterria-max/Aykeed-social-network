@@ -372,7 +372,6 @@ return (
 </div>
 </div>
 )}
-</>
 );
 
 {activeMatch.other.bio?.trim() && (
