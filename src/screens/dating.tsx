@@ -416,11 +416,15 @@ fontSize: 14,
 </div>
 </div>
 )}
+</div>
+</div>
+)}
 </>
 )
 }
 
 /* ---------------- discover + swipe deck ---------------- */
+
 
 function DiscoverView({
   myId, myDating, onBack, onOpenProfileEditor, onOpenSettings, onOpenMatches, onMatch, show,
