@@ -412,7 +412,7 @@ fontSize: 14,
 <span>{INTENTIONS[activeMatch.other.intentions] || activeMatch.other.intentions}</span>
 </div>
 )}
- 
+})} 
  
 /* ---------------- discover + swipe deck ---------------- */
 
