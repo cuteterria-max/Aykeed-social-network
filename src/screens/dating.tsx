@@ -241,7 +241,13 @@ show={show}
 />
 )}
 
-{activeMatch && view !== 'chat' && view !== 'matches' && view !== 'settings' && (
+{(() => {
+const cardPerson = activeMatch?.other || notificationProfile;
+return (
+cardPerson &&
+view !== 'chat' &&
+view !== 'matches' &&
+view !== 'settings' && (
 <div
 style={{
 display: 'flex',
