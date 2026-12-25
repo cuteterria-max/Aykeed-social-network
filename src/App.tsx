@@ -207,7 +207,15 @@ function AppInner() {
           />
         )}
         {screen === 'explore' && datingOpen && (
-          <DatingScreen myId={userId} onBack={() => { setDatingOpen(false); window.scrollTo({ top: 0 }) }} />
+          <DatingScreen
+myId={userId}
+onBack={() => {
+setDatingOpen(false)
+setPendingDatingNotification(null)
+window.scrollTo({ top: 0 })
+}}
+notification={pendingDatingNotification}
+/>
         )}
         {screen === 'communities' && (
           <CommunitiesScreen myId={userId} onOpenCommunity={openCommunity} />
