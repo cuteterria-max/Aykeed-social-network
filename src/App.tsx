@@ -248,6 +248,10 @@ function AppInner() {
           onBack={() => window.history.back()}
             onOpenProfile={openProfile}
             onOpenPost={() => navigate('home')}
+            onOpenDating={() => {
+setDatingOpen(true)
+window.scrollTo({ top: 0 })
+}}
             refreshUnread={refreshUnread}
           />
         )}
