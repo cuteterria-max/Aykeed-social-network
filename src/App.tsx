@@ -248,7 +248,7 @@ function AppInner() {
           onBack={() => window.history.back()}
             onOpenProfile={openProfile}
             onOpenPost={() => navigate('home')}
-           onOpenDating={() => {
+           onOpenDating={(notification) => {
 setDatingOpen(true)
 setScreen('explore')
 window.history.pushState({}, '', '?screen=explore&dating=1')
