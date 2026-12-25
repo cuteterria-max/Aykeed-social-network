@@ -372,7 +372,6 @@ return (
 </div>
 </div>
 )}
-);
 
 {activeMatch.other.bio?.trim() && (
 <p style={{ marginTop: 12, lineHeight: 1.5 }}>{activeMatch.other.bio}</p>
