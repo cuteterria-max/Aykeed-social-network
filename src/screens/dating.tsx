@@ -338,7 +338,7 @@ fontWeight: 500,
 )}
 </div>
 )}
-<p style={{ margin: '6px 0 0', opacity: 0.8 }}>
+<div style={{ margin: '6px 0 0', opacity: 0.8 }}>
 {(() => {
 const bio =
 activeMatch.other.bio ??
@@ -368,7 +368,12 @@ return (
 </>
 );
 })()}
-</p>
+</div>
+</div>
+</div>
+)}
+</>
+);
 
 {activeMatch.other.bio?.trim() && (
 <p style={{ marginTop: 12, lineHeight: 1.5 }}>{activeMatch.other.bio}</p>
