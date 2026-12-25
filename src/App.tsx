@@ -27,6 +27,7 @@ function AppInner() {
   const [activeChat, setActiveChat] = useState<Conversation | null>(null)
   const [activeCommunity, setActiveCommunity] = useState<Community | null>(null)
   const [datingOpen, setDatingOpen] = useState(false)
+  const [pendingDatingNotification, setPendingDatingNotification] = useState<Notification | null>(null)
   const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
   const [activePostId, setActivePostId] = useState<string | null>(null)
   const { show, node } = useToast()
