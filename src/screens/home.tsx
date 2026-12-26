@@ -23,6 +23,7 @@ export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, on
   const [error, setError] = useState('')
   const [loadingMore, setLoadingMore] = useState(false)
   const [hasMore, setHasMore] = useState(true)
+  const [newPostsAvailable, setNewPostsAvailable] = useState(false)
   const [stories, setStories] = useState<Story[]>([])
   const [addStoryOpen, setAddStoryOpen] = useState(false)
   const [viewingStory, setViewingStory] = useState<Story[] | null>(null)
