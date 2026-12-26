@@ -248,7 +248,16 @@ const bio = (cardPerson.bio ?? cardPerson.about ?? cardPerson.tagline)?.trim();
 return (
 <div
 className="dating-card"
-style={{ maxWidth: 420, margin: '0 auto', overflow: 'hidden', borderRadius: 16 }}
+style={{
+width: 'calc(100% - 32px)',
+maxWidth: 420,
+margin: '24px auto',
+overflow: 'hidden',
+borderRadius: 16,
+height: 'auto',
+maxHeight: 'calc(100vh - 120px)',
+overflowY: 'auto'
+}}
 >
 {cardPerson.photos?.[0] ? (
 <img
