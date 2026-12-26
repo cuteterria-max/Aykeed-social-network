@@ -814,11 +814,17 @@ position: relative;
 z-index: 1;
 }
 
-.modal-card button[type="submit"],
-.sheet-card button[type="submit"],
-.dialog-card button[type="submit"],
-.modal-footer {
-position: relative;
-z-index: 5;
-flex-shrink: 0;
+.modal-card label,
+.sheet-card label,
+.dialog-card label {
+display: grid;
+gap: 6px;
+}
+
+.modal-card textarea,
+.sheet-card textarea,
+.dialog-card textarea {
+position: static;
+z-index: auto;
+margin-top: 4px;
 }
