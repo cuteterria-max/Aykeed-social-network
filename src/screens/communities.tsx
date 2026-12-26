@@ -3,7 +3,6 @@ import { Icon } from '../lib/icons'
 import { supabase, type Community, type Profile, type CommunityPost, type CommunityMember, type JoinRequest } from '../lib/supabase'
 import { uploadToMediaBucket, timeAgo } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
-import { fetchUpcomingEvents, createGamingEvent, toggleEventRsvp, deleteGamingEvent, type GamingEvent } from '../lib/gamingEvents'
 
 const CATEGORIES = ['general', 'sports', 'gaming', 'music', 'food', 'technology', 'business', 'art', 'travel', 'education', 'health', 'other']
 
@@ -12,31 +11,14 @@ export function CommunitiesScreen({ myId, onOpenCommunity }: { myId: string; onO
   const [state, setState] = useState<{ communities: Community[] | null; error: string | null }>({ communities: null, error: null })
   const [createOpen, setCreateOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const [attendeesEvent, setAttendeesEvent] = useState<GamingEvent | null>(null);
   const { show, node } = useToast()
-  const [events, setEvents] = useState<GamingEvent[]>([])
-const [showAddEvent, setShowAddEvent] = useState(false)
-const [evTitle, setEvTitle] = useState('')
-const [evStartsAt, setEvStartsAt] = useState('')
-const [evLocation, setEvLocation] = useState('')
-const [evCommunityId, setEvCommunityId] = useState('')
-  const [savingEvent, setSavingEvent] = useState(false)
-
-const loadEvents = async () => {
-try {
-const rows = await fetchUpcomingEvents()
-setEvents(rows)
-} catch (err) {
-console.error(err)
-}
-}
 
   const load = async () => {
     const { communities, error } = await fetchAllCommunities(myId)
     setState({ communities: error ? [] : communities, error })
   }
 
-  useEffect(() => { load(); loadEvents() }, [])
+  useEffect(() => { load() }, [])
 
   const mine = state.communities?.filter((c) => c.joined_by_me) || []
   const discover = state.communities?.filter((c) => !c.joined_by_me) || []
@@ -100,197 +82,62 @@ onClick={() => setCreateOpen(true)}
 
 <section className="gaming-section">
 <div className="gaming-section-head">
-<h4>Upcoming events</h4>
-<button
-type="button"
-className="gaming-event-toggle"
-onClick={() => setShowAddEvent((v) => !v)}
-aria-label={showAddEvent ? 'Close event form' : 'Add event'}
->
-{showAddEvent ? '×' : '+ Add event'}
-</button>
+<h4>Game groups</h4>
+<span>{(state.communities ?? []).filter((c) => (((c as { topic?: string; category?: string }).topic || (c as { topic?: string; category?: string }).category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name))).length || 'Featured'}</span>
 </div>
 
-{showAddEvent && (
-<form
-className="gaming-event-form"
-onSubmit={async (e) => {
-e.preventDefault()
-if (savingEvent || !evTitle.trim() || !evStartsAt || !evCommunityId) return
-setSavingEvent(true)
-try {
-const created = await createGamingEvent({
-community_id: evCommunityId,
-title: evTitle.trim(),
-starts_at: new Date(evStartsAt).toISOString(),
-location: evLocation.trim() || undefined,
-})
-setEvents((prev) => [...prev, created])
-setEvTitle('')
-setEvStartsAt('')
-setEvLocation('')
-setShowAddEvent(false)
-} finally {
-setSavingEvent(false)
-}
-}}
+<div className="gaming-grid">
+{(state.communities ?? [])
+.filter((c) => (((c as { topic?: string; category?: string }).topic || (c as { topic?: string; category?: string }).category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name)))
+.map((group) => (
+<button
+key={group.id}
+type="button"
+className="gaming-card"
+onClick={() => onOpenCommunity?.(group)}
 >
-<select
-value={evCommunityId}
-onChange={(e) => setEvCommunityId(e.target.value)}
-required
-style={{ backgroundColor: '#1e293b', color: '#ffffff' }}
->
-<option value="" style={{ backgroundColor: '#1e293b', color: '#ffffff' }}>
-Choose a group...
-</option>
-{(state.communities || []).map((c) => (
-<option key={c.id} value={c.id} style={{ backgroundColor: '#1e293b', color: '#ffffff' }}>
-{c.name}
-</option>
+<div className="gaming-card-top">
+<span className="gaming-badge">Live feed</span>
+<span className="gaming-meta">{group.member_count ?? 0} members</span>
+</div>
+<strong>{group.name}</strong>
+<p>{group.description || 'Match discussions, clips, and squad invites.'}</p>
+</button>
 ))}
-</select>
-<input
-type="text"
-placeholder="Event title"
-value={evTitle}
-onChange={(e) => setEvTitle(e.target.value)}
-required
-/>
-<input
-type="datetime-local"
-value={evStartsAt}
-onChange={(e) => setEvStartsAt(e.target.value)}
-required
-/>
-<input
-type="text"
-placeholder="Lobby / venue (optional)"
-value={evLocation}
-onChange={(e) => setEvLocation(e.target.value)}
-/>
-<button type="submit" disabled={savingEvent}>
-{savingEvent ? 'Saving...' : 'Save event'}
-</button>
-</form>
-)}
-
-<div className="gaming-events">
-{events.length === 0 ? (
-<div className="gaming-event-row">
-<div className="gaming-event-info">
-<span>No upcoming events yet.</span>
-</div>
-</div>
-) : (
-events.map((ev) => {
-const dt = new Date(ev.starts_at)
-const day = dt.toLocaleDateString(undefined, { weekday: 'short' }).toUpperCase()
-const time = dt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
-const rsvps = ev.gaming_event_rsvps ?? []
-const isGoing = rsvps.some((r) => r.user_id === myId)
-const groupName = state.communities?.find((c) => c.id === ev.community_id)?.name
-const attendeeNames = rsvps
-.map((r) => {
-if (r.profiles?.username) return `@${r.profiles.username}`;
-if (r.profiles?.rull_name) return r.profiles.full_name;
-if (r.user_id === myId) return 'You';
-return null;
-})
-.filter(Boolean) as string[];
-
-return (
-<div key={ev.id} className="gaming-event-row">
-<div className="gaming-event-date">
-<strong>{day}</strong>
-<span>{time}</span>
-</div>
-
-<div className="gaming-event-info">
-<strong>{ev.title}</strong>
-<span>
-{groupName ? `${groupName}` : ''}
-{groupName && ev.location ? ' • ' : ''}
-{ev.location || ''}
-</span>
-{attendeeNames.length > 0 && (
-<button
-type="button"
-className="gaming-attendees-btn"
-onClick={() => setAttendeesEvent(ev)}
->
-View attendees ({attendeeNames.length})
-</button>
-)}
-</div>
-
-<div className="gaming-event-actions">
-<button
-type="button"
-className={`gaming-rsvp-btn ${isGoing ? 'is-going' : ''}`}
-onClick={async () => {
-const goingNow = await toggleEventRsvp(ev.id, isGoing);
-setEvents((prev) =>
-prev.map((item) => {
-if (item.id !== ev.id) return item;
-const nextRsvps = goingNow
-? [
-...(item.gaming_event_rsvps ?? []),
-{ user_id: myId, profiles: { display_name: 'You' } },
-]
-: (item.gaming_event_rsvps ?? []).filter((r) => r.user_id !== myId);
-return { ...item, gaming_event_rsvps: nextRsvps };
-})
-);
-}}
->
-{isGoing ? 'Going' : 'RSVP'} ({rsvps.length})
-</button>
-
-{ev.created_by === myId && (
-<button
-type="button"
-className="gaming-delete-btn"
-onClick={async () => {
-await deleteGamingEvent(ev.id);
-setEvents((prev) => prev.filter((item) => item.id !== ev.id));
-}}
->
-Delete
-</button>
-)}
-</div>
-</div>
-);
-
-})
-)}
 </div>
 </section>
-{attendeesEvent && (
-<ActionModal
-title={`${attendeesEvent.title} — Attendees`}
-onClose={() => setAttendeesEvent(null)}
->
-<div className="gaming-attendees-list">
-{(attendeesEvent.gaming_event_rsvps ?? []).map((r, idx) => {
-const name = r.profiles?.username
-? `@${r.profiles.username}`
-: r.profiles?.full_name
-? r.profiles.full_name
-: r.user_id === myId
-? 'You'
-: 'Player';
 
-return (
-<div key={r.user_id || idx} className="gaming-attendee-row">
-<span className="gaming-attendee-dot" />
-<span>{name}</span>
+<section className="gaming-section">
+<div className="gaming-section-head">
+<h4>Upcoming events</h4>
+<span>This week</span>
 </div>
-);
-})}
+
+<div className="gaming-events">
+<div className="gaming-event-row">
+<div className="gaming-event-date">
+<strong>SAT</strong>
+<span>8 PM</span>
 </div>
-</ActionModal>
+<div className="gaming-event-info">
+<strong>EA Sports FC Weekend Cup</strong>
+<span>Knockout bracket · Open to all members</span>
+</div>
+</div>
+
+<div className="gaming-event-row">
+<div className="gaming-event-date">
+<strong>SUN</strong>
+<span>6 PM</span>
+</div>
+<div className="gaming-event-info">
+<strong>Mobile Gaming Squad Night</strong>
+<span>Live lobbies · Voice &amp; clip sharing</span>
+</div>
+</div>
+</div>
+</section>
+</div>
 )}
       </main>
       {createOpen && <CreateCommunityModal myId={myId} onClose={() => setCreateOpen(false)} onCreated={() => { setCreateOpen(false); load() }} showError={show} />}
