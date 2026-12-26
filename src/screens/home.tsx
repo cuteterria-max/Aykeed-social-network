@@ -119,7 +119,7 @@ supabase.removeChannel(channel)
       {node}
       <BrandHeader profile={myProfile} onProfile={() => onOpenProfile(myId)} onNotifications={() => navigate('notifications')} unreadCount={unreadCount} />
       <main className="screen-content home-content">
-        {newPostsAvailable && (
+     {newPostsAvailable && (
 <button
 onClick={() => {
 setLoading(true)
@@ -134,14 +134,19 @@ setLoading(false)
 })
 }}
 style={{
-display: 'block',
-margin: '12px auto',
-padding: '10px 18px',
-borderRadius: 20,
+position: 'fixed',
+top: 85,
+left: '50%',
+transform: 'translateX(-50%)',
+zIndex: 9999,
+padding: '12px 20px',
+borderRadius: 25,
 background: '#2563eb',
 color: 'white',
 border: 'none',
-cursor: 'pointer'
+cursor: 'pointer',
+boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
+whiteSpace: 'nowrap'
 }}
 >
 New posts available — Tap to refresh
