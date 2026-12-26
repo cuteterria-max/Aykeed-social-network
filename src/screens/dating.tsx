@@ -120,26 +120,7 @@ openNotification()
       )}
       {view === 'matches' && (
 <>
-<button
-type="button"
-onClick={() => setView('discover')}
-style={{
-display: 'inline-flex',
-alignItems: 'center',
-gap: 8,
-padding: '10px 16px',
-marginBottom: 16,
-borderRadius: 10,
-background: 'rgba(255,255,255,0.07)',
-border: '1px solid rgba(255,255,255,0.14)',
-color: '#e2e8f0',
-fontSize: 14,
-fontWeight: 600,
-cursor: 'pointer'
-}}
->
-← Back to Discover
-</button>
+
 
 <MatchesView
 myId={myId}
