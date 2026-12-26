@@ -64,8 +64,15 @@ export function CommunitiesScreen({ myId, onOpenCommunity }: { myId: string; onO
             )}
           </>
         ) : (
-          <EmptyBlock title="Pages are coming soon" hint="Every community on NEIGBOR is a group with a full feed, members and admin tools. Pages will use the same system soon." />
-        )}
+         ) : (
+<div className="gaming-community-panel">
+<h3>Gaming Community</h3>
+<p>Squads, tournaments, clips, and match lobbies are active on NEIGHBOR.</p>
+<button type="button" onClick={() => setCreateOpen(true)}>
+Create Gaming Community
+</button>
+</div>
+)}
       </main>
       {createOpen && <CreateCommunityModal myId={myId} onClose={() => setCreateOpen(false)} onCreated={() => { setCreateOpen(false); load() }} showError={show} />}
     </>
