@@ -37,9 +37,14 @@ conversation_id: string | null
   const [myDating, setMyDating] = useState<DatingProfile | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [matchCelebration, setMatchCelebration] = useState<DatingMatch | null>(null)
-  const [activeMatch, setActiveMatch] = useState<DatingMatch | null>(null)
- const [notificationProfile, setNotificationProfile] = useState<DatingProfile | null>(null);
+ const [activeMatch, setActiveMatch] = useState<DatingMatch | null>(null)
+const [notificationProfile, setNotificationProfile] = useState<DatingProfile | null>(null);
+const [photoIndex, setPhotoIndex] = useState(0);
 const { show, node } = useToast();
+
+useEffect(() => {
+setPhotoIndex(0);
+}, [activeMatch?.other?.user_id, notificationProfile?.user_id]);
 
   useEffect(() => {
     fetchMyDatingProfile(myId).then((p) => {
@@ -155,7 +160,6 @@ show={show}
 
 {(() => {
 const cardPerson = activeMatch?.other || notificationProfile;
-const safePhotoIndex = cardPerson?.photos?.length ? photoIndex % cardPerson.photos.length : 0;  
 return (
 cardPerson &&
 view !== 'chat' &&
