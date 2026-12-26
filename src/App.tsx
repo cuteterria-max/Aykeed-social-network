@@ -52,7 +52,11 @@ return localStorage.getItem('datingOpen') === '1'
     if (urlScreen) setScreen(urlScreen)
     if (urlProfile) setViewingProfileId(urlProfile)
     if (urlPost) setActivePostId(urlPost)
-    if (urlDating === '1') setDatingOpen(true)
+   if (urlDating === '1' || localStorage.getItem('datingOpen') === '1') {
+setDatingOpen(true)
+setScreen('explore')
+}
+
 
     const onPopState = () => {
      isHandlingPopState = true
