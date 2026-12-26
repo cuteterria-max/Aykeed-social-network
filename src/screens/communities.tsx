@@ -64,7 +64,6 @@ export function CommunitiesScreen({ myId, onOpenCommunity }: { myId: string; onO
             )}
           </>
         ) : (
-         ) : (
 <div className="gaming-community-panel">
 <h3>Gaming Community</h3>
 <p>Squads, tournaments, clips, and match lobbies are active on NEIGHBOR.</p>
