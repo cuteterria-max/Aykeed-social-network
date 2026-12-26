@@ -94,7 +94,7 @@ onClick={() => setCreateOpen(true)}
 key={group.id}
 type="button"
 className="gaming-card"
-onClick={() => onOpenCommunity?.(group.id)}
+onClick={() => onOpenCommunity?.(group)}
 >
 <div className="gaming-card-top">
 <span className="gaming-badge">Live feed</span>
