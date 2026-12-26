@@ -83,12 +83,12 @@ onClick={() => setCreateOpen(true)}
 <section className="gaming-section">
 <div className="gaming-section-head">
 <h4>Game groups</h4>
-<span>{communities.filter((c) => (c.topic || c.category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name)).length || 'Featured'}</span>
+<span>{(state.communities ?? []).filter((c) => (((c as { topic?: string; category?: string }).topic || (c as { topic?: string; category?: string }).category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name))).length || 'Featured'}</span>
 </div>
 
 <div className="gaming-grid">
-{communities
-.filter((c) => (c.topic || c.category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name))
+{(state.communities ?? [])
+.filter((c) => (((c as { topic?: string; category?: string }).topic || (c as { topic?: string; category?: string }).category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name)))
 .map((group) => (
 <button
 key={group.id}
