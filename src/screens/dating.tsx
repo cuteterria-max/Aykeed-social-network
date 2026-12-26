@@ -261,7 +261,7 @@ maxHeight: 'calc(100vh - 120px)',
 overflowY: 'auto'
 }}
 >
-cardPerson.photos?.length > 0 ? (
+{cardPerson.photos?.[0] ? (
 <div style={{ position: 'relative', width: '100%', height: 340 }}>
 <img
 src={cardPerson.photos[safePhotoIndex] || cardPerson.photos[0]}
