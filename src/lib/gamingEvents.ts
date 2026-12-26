@@ -1,5 +1,13 @@
 import { supabase } from '@/lib/supabase'; // update this to match your actual supabase client path
 
+export type GamingEventRsvp = {
+user_id: string;
+profiles?: {
+username?: string | null;
+display_name?: string | null;
+} | null;
+};
+
 export type GamingEvent = {
 id: string;
 community_id: string;
@@ -8,13 +16,14 @@ title: string;
 description: string | null;
 starts_at: string;
 location: string | null;
-gaming_event_rsvps?: { user_id: string }[];
+gaming_event_rsvps?: GamingEventRsvp[];
 };
+
 
 export async function fetchUpcomingEvents(communityId?: string) {
 let query = supabase
 .from('gaming_events')
-.select('*, gaming_event_rsvps(user_id)')
+.select('*, gaming_event_rsvps(user_id, profiles(username, display_name))')
 .gte('starts_at', new Date().toISOString())
 .order('starts_at', { ascending: true });
 
