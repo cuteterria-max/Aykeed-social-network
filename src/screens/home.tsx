@@ -68,7 +68,22 @@ export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, on
     loadStories()
     return () => { cancelled = true }
   }, [feed])
+  useEffect(() => {
+const channel = supabase
+.channel('home-new-posts')
+.on(
+'postgres_changes',
+{ event: 'INSERT', schema: 'public', table: 'posts' },
+() => {
+setNewPostsAvailable(true)
+}
+)
+.subscribe()
 
+return () => {
+supabase.removeChannel(channel)
+}
+}, [])
   useEffect(() => {
     const target = sentinel.current
     if (!target) return
