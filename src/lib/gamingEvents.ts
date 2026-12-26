@@ -67,3 +67,10 @@ const { error } = await supabase
 if (error) throw error;
 return true;
 }
+export async function deleteGamingEvent(eventId: string) {
+const { error } = await supabase
+.from('gaming_events')
+.delete()
+.eq('id', eventId);
+if (error) throw error;
+}
