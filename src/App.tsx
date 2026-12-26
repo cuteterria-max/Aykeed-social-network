@@ -41,6 +41,13 @@ return localStorage.getItem('datingOpen') === '1'
   const [activeChat, setActiveChat] = useState<Conversation | null>(null)
   const { show, node } = useToast()
   const { unreadCount, refreshUnread } = useUnreadNotifications(Boolean(userId))
+  useEffect(() => {
+if (activeChat) {
+localStorage.setItem('activeChat', JSON.stringify(activeChat));
+} else if (screen !== 'chat') {
+localStorage.removeItem('activeChat');
+}
+}, [activeChat, screen]);
   // Sync navigation state with URL so refresh & Back button work
 
   useEffect(() => {
@@ -49,8 +56,15 @@ return localStorage.getItem('datingOpen') === '1'
     const urlProfile = params.get('profile')
     const urlPost = params.get('post')
     const urlDating = params.get('dating')
-
     if (urlScreen) setScreen(urlScreen)
+    const savedChat = localStorage.getItem('activeChat');
+if (savedChat) {
+try {
+setActiveChat(JSON.parse(savedChat));
+} catch {
+localStorage.removeItem('activeChat');
+}
+}
     if (urlProfile) setViewingProfileId(urlProfile)
     if (urlPost) setActivePostId(urlPost)
  if (urlDating === '1' || (localStorage.getItem('datingOpen') === '1' && !urlScreen)) {
@@ -262,6 +276,16 @@ navigate('communities')
             onRefreshUnread={refreshUnread}
           />
         )}
+        {screen === 'chat' && !activeChat && (
+<MessagesScreen
+myId={userId}
+onOpenChat={(conversation) => {
+setActiveChat(conversation);
+navigate('chat');
+}}
+onRefreshUnread={refreshUnread}
+/>
+)}
         {screen === 'create' && (
           <CreateScreen
             profile={profile}
