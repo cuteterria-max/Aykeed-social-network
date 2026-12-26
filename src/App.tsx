@@ -24,7 +24,15 @@ function AppInner() {
   const [screen, setScreen] = useState<Screen>('home')
   const [authView, setAuthView] = useState<AuthView>('login')
   const [verificationEmail, setVerificationEmail] = useState('')
-  const [activeChat, setActiveChat] = useState<Conversation | null>(null)
+  const [activeCommunity, setActiveCommunity] = useState<Community | null>(() => {
+try {
+const saved = localStorage.getItem('activeCommunity')
+return saved ? (JSON.parse(saved) as Community) : null
+} catch {
+return null
+}
+})
+
   const [activeCommunity, setActiveCommunity] = useState<Community | null>(null)
   const [datingOpen, setDatingOpen] = useState(false)
   const [pendingDatingNotification, setPendingDatingNotification] = useState<Notification | null>(null)
@@ -108,9 +116,10 @@ function AppInner() {
   }
 
   const openCommunity = (community: Community) => {
-    setActiveCommunity(community)
-    navigate('community-detail')
-  }
+setActiveCommunity(community)
+localStorage.setItem('activeCommunity', JSON.stringify(community))
+navigate('community-detail')
+}
 
   const logout = async () => {
     await supabase.auth.signOut()
@@ -224,7 +233,11 @@ notification={pendingDatingNotification}
           <CommunityDetailScreen
             community={activeCommunity}
             myId={userId}
-            onBack={() => navigate('communities')}
+            onBack={() => {
+localStorage.removeItem('activeCommunity')
+setActiveCommunity(null)
+navigate('communities')
+}}
             onOpenProfile={openProfile}
           />
         )}
