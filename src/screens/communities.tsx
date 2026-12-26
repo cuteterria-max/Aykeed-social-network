@@ -19,6 +19,7 @@ const [evTitle, setEvTitle] = useState('')
 const [evStartsAt, setEvStartsAt] = useState('')
 const [evLocation, setEvLocation] = useState('')
 const [evCommunityId, setEvCommunityId] = useState('')
+  const [savingEvent, setSavingEvent] = useState(false)
 
 const loadEvents = async () => {
 try {
