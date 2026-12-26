@@ -299,10 +299,9 @@ fontWeight: 500,
 </div>
 )}
 
-{(bio || Number.isFinite(dist)) && (
+{bio && (
 <div style={{ margin: '6px 0 0', opacity: 0.8 }}>
-{bio ? <p style={{ marginTop: 12, lineHeight: 1.5 }}>{bio}</p> : null}
-{Number.isFinite(dist) ? ` · ${Math.round(dist)} km away` : ''}
+<p style={{ marginTop: 12, lineHeight: 1.5 }}>{bio}</p>
 </div>
 )}
 
