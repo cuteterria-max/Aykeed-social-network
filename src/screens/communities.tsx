@@ -291,8 +291,6 @@ return (
 })}
 </div>
 </ActionModal>
-)}  
-</div>
 )}
       </main>
       {createOpen && <CreateCommunityModal myId={myId} onClose={() => setCreateOpen(false)} onCreated={() => { setCreateOpen(false); load() }} showError={show} />}
