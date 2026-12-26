@@ -119,6 +119,34 @@ supabase.removeChannel(channel)
       {node}
       <BrandHeader profile={myProfile} onProfile={() => onOpenProfile(myId)} onNotifications={() => navigate('notifications')} unreadCount={unreadCount} />
       <main className="screen-content home-content">
+        {newPostsAvailable && (
+<button
+onClick={() => {
+setLoading(true)
+loadPosts(feed).then(({ list, error }) => {
+if (error) setError(error)
+else {
+setPosts(list)
+setHasMore(list.length === PAGE_SIZE)
+setNewPostsAvailable(false)
+}
+setLoading(false)
+})
+}}
+style={{
+display: 'block',
+margin: '12px auto',
+padding: '10px 18px',
+borderRadius: 20,
+background: '#2563eb',
+color: 'white',
+border: 'none',
+cursor: 'pointer'
+}}
+>
+New posts available — Tap to refresh
+</button>
+)}
         <div className="welcome-row">
           <div><p className="eyebrow">YOUR NETWORK</p><h1>Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'}, {myProfile?.full_name?.split(' ')[0] || 'there'}</h1></div>
           {myProfile?.city && <div className="weather-pill">{myProfile.city} <span>{myProfile.country}</span></div>}
