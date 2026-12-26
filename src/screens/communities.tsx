@@ -154,7 +154,7 @@ return (
 {names.length > 0 && <button type="button" className="gaming-attendees-btn" onClick={() => setAttendeesEvent(ev)}>View attendees ({names.length})</button>}
 </div>
 <div className="gaming-event-actions">
-<button type="button" className={isGoing ? 'gaming-rsvp-btn going' : 'gaming-rsvp-btn'} disabled={rsvpBusyId === ev.id} onClick={async () => {
+<button type="button" className={isGoing ? 'gaming-rsvp-btn going' : 'gaming-rsvp-btn'} style={isGoing ? { backgroundColor: '#16a34a', borderColor: '#16a34a', color: '#ffffff' } : undefined} disabled={rsvpBusyId === ev.id} onClick={async () => {
 setRsvpBusyId(ev.id)
 try {
 const goingNow = await toggleEventRsvp(ev.id, isGoing)
