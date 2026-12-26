@@ -4,7 +4,7 @@ export type GamingEventRsvp = {
 user_id: string;
 profiles?: {
 username?: string | null;
-display_name?: string | null;
+full_name?: string | null;
 } | null;
 };
 
