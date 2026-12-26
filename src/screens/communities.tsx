@@ -6,7 +6,7 @@ import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, 
 import {
 fetchUpcomingEvents,
 createGamingEvent,
-toggleGamingEventRsvp,
+toggleEventRsvp,
 deleteGamingEvent,
 type GamingEvent,
 } from '../lib/gamingEvents'
