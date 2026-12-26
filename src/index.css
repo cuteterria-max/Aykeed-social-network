@@ -834,6 +834,16 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
 gap: 10px;
 margin: 12px 0 16px;
 }
+.gaming-event-form {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 10px;
+margin: 12px 0 16px;
+padding: 14px;
+border-radius: 14px;
+background: rgba(15, 23, 42, 0.72);
+border: 1px solid rgba(148, 163, 184, 0.25);
+}
 
 .gaming-event-form input,
 .gaming-event-form select {
@@ -841,11 +851,17 @@ width: 100%;
 min-width: 0;
 padding: 10px 12px;
 border-radius: 10px;
+background: #1e293b;
+color: #ffffff;
+border: 1px solid rgba(148, 163, 184, 0.3);
 }
 
 .gaming-event-form button[type="submit"] {
 grid-column: 1 / -1;
 justify-self: end;
+padding: 10px 16px;
+border-radius: 10px;
+cursor: pointer;
 }
 
 @media (max-width: 640px) {
