@@ -154,7 +154,7 @@ return (
 {names.length > 0 && <button type="button" className="gaming-attendees-btn" onClick={() => setAttendeesEvent(ev)}>View attendees ({names.length})</button>}
 </div>
 <div className="gaming-event-actions">
-<button type="button" disabled={rsvpBusyId === ev.id} onClick={async () => {
+<button type="button" className={isGoing ? 'gaming-rsvp-btn going' : 'gaming-rsvp-btn'} disabled={rsvpBusyId === ev.id} onClick={async () => {
 setRsvpBusyId(ev.id)
 try {
 const goingNow = await toggleEventRsvp(ev.id, isGoing)
@@ -162,7 +162,7 @@ const next = goingNow ? [...rsvps.filter((r) => r.user_id !== myId), { user_id: 
 setEvents((prev) => prev.map((item) => item.id === ev.id ? { ...item, gaming_event_rsvps: next } : item))
 } finally { setRsvpBusyId(null) }
 }}>{isGoing ? 'Going' : 'RSVP'}</button>
-{ev.created_by === myId && <button type="button" onClick={async () => { await deleteGamingEvent(ev.id); setEvents((prev) => prev.filter((item) => item.id !== ev.id)) }}>Delete</button>}
+{ev.created_by === myId && <button type="button" className="gaming-delete-btn" onClick={async () => { await deleteGamingEvent(ev.id); setEvents((prev) => prev.filter((item) => item.id !== ev.id)) }}>Delete</button>}
 </div>
 </div>
 )
