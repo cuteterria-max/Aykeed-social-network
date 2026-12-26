@@ -128,7 +128,10 @@ return (
 <input value={eventLocation} onChange={(e) => setEventLocation(e.target.value)} placeholder="Lobby / location (optional)" />
 <select value={eventCommunityId} onChange={(e) => setEventCommunityId(e.target.value)}>
 <option value="">Any gaming group</option>
-{gamingGroups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+<option value="">Select community (optional)</option>
+{(state.communities ?? []).map((g) => (
+<option key={g.id} value={g.id}>{g.name}</option>
+))}
 </select>
 <input value={eventNotes} onChange={(e) => setEventNotes(e.target.value)} placeholder="Notes (optional)" />
 <button type="submit" disabled={eventBusy}>{eventBusy ? 'Saving…' : 'Save event'}</button>
