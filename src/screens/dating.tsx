@@ -263,7 +263,12 @@ overflowY: 'auto'
 <img
 src={cardPerson.photos[0]}
 alt={cardPerson.first_name || 'Match'}
-style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
+style={{
+width: '100%',
+height: 280,
+objectFit: 'contain',
+display: 'block'
+}}
 />
 ) : (
 <div style={{ padding: 32, textAlign: 'center' }}>
