@@ -124,6 +124,7 @@ openNotification()
 
 <MatchesView
 myId={myId}
+ onBack={() => setView('discover')}
 onOpenChat={(m) => {
 setActiveMatch(m);
 setView('chat');
