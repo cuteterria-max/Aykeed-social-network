@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { AuthProvider, useAuth } from './lib/auth'
 import { supabase, type Conversation, type Community, type Notification } from './lib/supabase'
 import { BottomNav, useToast } from './components/shared'
@@ -39,7 +39,7 @@ return localStorage.getItem('datingOpen') === '1'
   const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
   const [activePostId, setActivePostId] = useState<string | null>(null)
   const [activeChat, setActiveChat] = useState<Conversation | null>(null)
- const didHydrateChat = React.useRef(false);
+  const didHydrateChat = useRef(false)
   const { show, node } = useToast()
   const { unreadCount, refreshUnread } = useUnreadNotifications(Boolean(userId))
   useEffect(() => {
