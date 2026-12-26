@@ -1072,8 +1072,8 @@ e.target.value = ''
 if (!file || !profile) return
 setUploadingPhoto(true)
 try {
-const url = await uploadToMediaBucket(file, profile.user_id)
-if (!url) throw new Error('Upload returned no URL')
+const { url, error } = await uploadToMediaBucket(profile.user_id, file)
+if (error || !url) throw new Error(error || 'Upload returned no URL')
 setPhotos((prev) => [...prev, url])
 show('Photo added. Click Save Changes to keep it.', 'success')
 } catch (err) {
