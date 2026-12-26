@@ -38,6 +38,7 @@ return localStorage.getItem('datingOpen') === '1'
   const [pendingDatingNotification, setPendingDatingNotification] = useState<Notification | null>(null)
   const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
   const [activePostId, setActivePostId] = useState<string | null>(null)
+  const [activeChat, setActiveChat] = useState<Conversation | null>(null)
   const { show, node } = useToast()
   const { unreadCount, refreshUnread } = useUnreadNotifications(Boolean(userId))
   // Sync navigation state with URL so refresh & Back button work
