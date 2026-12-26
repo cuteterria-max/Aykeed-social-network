@@ -52,10 +52,7 @@ return localStorage.getItem('datingOpen') === '1'
     if (urlScreen) setScreen(urlScreen)
     if (urlProfile) setViewingProfileId(urlProfile)
     if (urlPost) setActivePostId(urlPost)
-  if (urlDating === '1' || (localStorage.getItem('datingOpen') === '1' && !urlScreen)) {
-setDatingOpen(true)
-setScreen('explore')
-}
+ if (urlDating === '1' || (localStorage.getItem('datingOpen') === '1' && !urlScreen)) {
 setDatingOpen(true)
 setScreen('explore')
 }
