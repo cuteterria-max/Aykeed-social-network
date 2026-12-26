@@ -35,7 +35,7 @@ conversation_id: string | null
 }) {
   const [view, setView] = useState<DatingView>(() => {
 const saved = localStorage.getItem('datingView') as DatingView | null
-return saved && ['discover', 'matches', 'profile', 'settings'].includes(saved)
+return saved && ['discover', 'matches', 'chat', 'profile', 'settings'].includes(saved)
 
 ? saved
 : 'discover'
@@ -48,6 +48,13 @@ const [notificationProfile, setNotificationProfile] = useState<DatingProfile | n
 const [photoIndex, setPhotoIndex] = useState(0);
 const { show, node } = useToast();
 useEffect(() => { localStorage.setItem('datingView', view); }, [view]);
+ useEffect(() => {
+if (activeMatch) {
+localStorage.setItem('datingActiveMatchId', activeMatch.id);
+} else {
+localStorage.removeItem('datingActiveMatchId');
+}
+}, [activeMatch]); 
 useEffect(() => {
 setPhotoIndex(0);
 }, [activeMatch?.other?.user_id, notificationProfile?.user_id]);
@@ -109,7 +116,23 @@ setView('profile-view')
 
 openNotification()
 }, [notification, myId])
+useEffect(() => {
+const savedMatchId = localStorage.getItem('datingActiveMatchId');
+if (!savedMatchId || !myId) return;
 
+fetchMatches(myId).then(({ matches }) => {
+const found = matches?.find(
+(m) => m.id === savedMatchId || m.other?.user_id === savedMatchId
+);
+if (found) {
+setActiveMatch(found);
+setView('chat');
+} else {
+localStorage.removeItem('datingActiveMatchId');
+setView('matches');
+}
+});
+}, [myId]);
   if (!loaded) {
     return <div className="dating-shell"><LoadingBlock label="Loading dating…" /></div>
   }
