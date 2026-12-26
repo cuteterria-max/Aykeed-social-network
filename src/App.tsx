@@ -39,7 +39,7 @@ return localStorage.getItem('datingOpen') === '1'
   const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
   const [activePostId, setActivePostId] = useState<string | null>(null)
   const [activeChat, setActiveChat] = useState<Conversation | null>(null)
-  const didHydrateChat = useRef(false)
+ const didHydrateChat = React.useRef(false);
   const { show, node } = useToast()
   const { unreadCount, refreshUnread } = useUnreadNotifications(Boolean(userId))
   useEffect(() => {
