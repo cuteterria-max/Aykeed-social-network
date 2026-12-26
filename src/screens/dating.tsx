@@ -1044,6 +1044,15 @@ const [messageAlerts, setMessageAlerts] = useState(true)
 const [confirmDelete, setConfirmDelete] = useState(false)
 const [busy, setBusy] = useState(false)
 
+// Edit Dating Profile state
+const [firstName, setFirstName] = useState(profile?.first_name ?? '')
+const [bio, setBio] = useState(profile?.bio ?? '')
+const [photos, setPhotos] = useState<string[]>(profile?.photos ?? [])
+const [interestsText, setInterestsText] = useState((profile?.interests ?? []).join(', '))
+const [intentions, setIntentions] = useState<DatingProfile['intentions']>(profile?.intentions ?? 'relationship')
+const [uploadingPhoto, setUploadingPhoto] = useState(false)
+const fileInputRef = useRef<HTMLInputElement | null>(null)
+
 const updateProfileField = async (patch: Partial<DatingProfile>, successMsg: string) => {
 if (!profile || busy) return
 setBusy(true)
@@ -1051,15 +1060,313 @@ const { data, error } = await supabase.from('dating_profiles').update(patch).eq(
 setBusy(false)
 if (error || !data) { show('Could not save that setting. Try again.', 'error'); return }
 const updated = data as unknown as DatingProfile
-setPaused(Boolean(updated.is_paused)); setPreferredGender(updated.preferred_gender)
-onSaved(updated); show(successMsg, 'success')
+setPaused(Boolean(updated.is_paused))
+setPreferredGender(updated.preferred_gender)
+onSaved(updated)
+show(successMsg, 'success')
+}
+
+const handleAddPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+const file = e.target.files?.[0]
+e.target.value = ''
+if (!file || !profile) return
+setUploadingPhoto(true)
+try {
+const url = await uploadToMediaBucket(file, profile.user_id)
+if (!url) throw new Error('Upload failed')
+setPhotos((prev) => [...prev, url])
+show('Photo added. Click Save Changes to keep it.', 'success')
+} catch {
+show('Could not upload photo. Try again.', 'error')
+} finally {
+setUploadingPhoto(false)
+}
+}
+
+const handleRemovePhoto = (index: number) => {
+setPhotos((prev) => prev.filter((_, idx) => idx !== index))
+}
+
+const handleSetMainPhoto = (index: number) => {
+if (index === 0) return
+setPhotos((prev) => {
+const next = [...prev]
+const [chosen] = next.splice(index, 1)
+return [chosen, ...next]
+})
+}
+
+const handleSaveProfileEdits = async () => {
+const parsedInterests = interestsText
+.split(',')
+.map((s) => s.trim())
+.filter(Boolean)
+
+await updateProfileField(
+{
+first_name: firstName.trim(),
+bio: bio.trim(),
+photos,
+interests: parsedInterests,
+intentions,
+},
+'Dating profile updated.'
+)
 }
 
 return (
 <>
 <PageHeader title="Dating settings" subtitle="Preferences, privacy & account" onBack={onBack} />
 <main className="screen-content" style={{ paddingBottom: 32 }}>
-<p style={{ ...settingsSectionLabel, marginTop: 4 }}>Discovery preferences</p>
+{/* -------- Edit Dating Profile -------- */}
+<p style={{ ...settingsSectionLabel, marginTop: 4 }}>Edit dating profile</p>
+<div style={{ ...settingsCard, padding: 16, display: 'flex', flexDirection: 'column', gap: 14 }}>
+<div>
+<label style={{ display: 'block', fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: 6 }}>
+Profile Name
+</label>
+<input
+type="text"
+value={firstName}
+disabled={busy || !profile}
+onChange={(e) => setFirstName(e.target.value)}
+placeholder="Your dating display name"
+style={{
+width: '100%',
+boxSizing: 'border-box',
+padding: '10px 12px',
+borderRadius: 10,
+background: 'rgba(255,255,255,0.06)',
+border: '1px solid rgba(255,255,255,0.12)',
+color: '#fff',
+fontSize: 14,
+outline: 'none',
+}}
+/>
+</div>
+
+<div>
+<label style={{ display: 'block', fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: 6 }}>
+Bio
+</label>
+<textarea
+value={bio}
+disabled={busy || !profile}
+onChange={(e) => setBio(e.target.value)}
+placeholder="Tell people a little about yourself..."
+rows={3}
+style={{
+width: '100%',
+boxSizing: 'border-box',
+padding: '10px 12px',
+borderRadius: 10,
+background: 'rgba(255,255,255,0.06)',
+border: '1px solid rgba(255,255,255,0.12)',
+color: '#fff',
+fontSize: 14,
+resize: 'vertical',
+outline: 'none',
+}}
+/>
+</div>
+
+<div>
+<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+<label style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)' }}>
+Dating Photos
+</label>
+<span style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)' }}>
+First photo is your main picture
+</span>
+</div>
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+{photos.map((url, idx) => (
+<div
+key={`${url}-${idx}`}
+style={{
+position: 'relative',
+aspectRatio: '3 / 4',
+borderRadius: 10,
+overflow: 'hidden',
+border: idx === 0 ? '2px solid #5EEAD4' : '1px solid rgba(255,255,255,0.12)',
+}}
+>
+<img
+src={url}
+alt={`Photo ${idx + 1}`}
+style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+/>
+<button
+type="button"
+aria-label="Remove photo"
+onClick={() => handleRemovePhoto(idx)}
+style={{
+position: 'absolute',
+top: 4,
+right: 4,
+width: 22,
+height: 22,
+borderRadius: '50%',
+border: 'none',
+background: 'rgba(0,0,0,0.65)',
+color: '#fff',
+fontSize: 12,
+cursor: 'pointer',
+display: 'flex',
+alignItems: 'center',
+justifyContent: 'center',
+}}
+>
+✕
+</button>
+{idx === 0 ? (
+<span
+style={{
+position: 'absolute',
+bottom: 4,
+left: 4,
+padding: '2px 6px',
+borderRadius: 6,
+background: 'rgba(0,0,0,0.65)',
+color: '#5EEAD4',
+fontSize: 10,
+fontWeight: 600,
+}}
+>
+Main
+</span>
+) : (
+<button
+type="button"
+onClick={() => handleSetMainPhoto(idx)}
+style={{
+position: 'absolute',
+bottom: 4,
+left: 4,
+right: 4,
+padding: '3px 4px',
+borderRadius: 6,
+border: 'none',
+background: 'rgba(0,0,0,0.7)',
+color: '#fff',
+fontSize: 10,
+cursor: 'pointer',
+}}
+>
+Make main
+</button>
+)}
+</div>
+))}
+
+<button
+type="button"
+disabled={busy || uploadingPhoto || !profile}
+onClick={() => fileInputRef.current?.click()}
+style={{
+aspectRatio: '3 / 4',
+borderRadius: 10,
+border: '1px dashed rgba(255,255,255,0.22)',
+background: 'rgba(255,255,255,0.04)',
+color: 'rgba(255,255,255,0.8)',
+cursor: 'pointer',
+display: 'flex',
+flexDirection: 'column',
+alignItems: 'center',
+justifyContent: 'center',
+gap: 4,
+fontSize: 12,
+}}
+>
+<span style={{ fontSize: 20, lineHeight: 1 }}>+</span>
+<span>{uploadingPhoto ? 'Uploading…' : 'Add photo'}</span>
+</button>
+</div>
+<input
+ref={fileInputRef}
+type="file"
+accept="image/*"
+onChange={handleAddPhoto}
+style={{ display: 'none' }}
+/>
+</div>
+
+<div>
+<label style={{ display: 'block', fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: 6 }}>
+Interests
+</label>
+<input
+type="text"
+value={interestsText}
+disabled={busy || !profile}
+onChange={(e) => setInterestsText(e.target.value)}
+placeholder="e.g. Music, Travel, Cooking (comma-separated)"
+style={{
+width: '100%',
+boxSizing: 'border-box',
+padding: '10px 12px',
+borderRadius: 10,
+background: 'rgba(255,255,255,0.06)',
+border: '1px solid rgba(255,255,255,0.12)',
+color: '#fff',
+fontSize: 14,
+outline: 'none',
+}}
+/>
+</div>
+
+<div>
+<label style={{ display: 'block', fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: 6 }}>
+Intentions
+</label>
+<select
+value={intentions}
+disabled={busy || !profile}
+onChange={(e) => setIntentions(e.target.value as DatingProfile['intentions'])}
+style={{
+width: '100%',
+boxSizing: 'border-box',
+backgroundColor: '#1b2235',
+color: '#f4f6fc',
+border: '1px solid #39445f',
+borderRadius: 10,
+padding: '10px 12px',
+fontSize: 14,
+outline: 'none',
+cursor: 'pointer',
+}}
+>
+{(Object.entries(INTENTIONS) as [DatingProfile['intentions'], string][]).map(([value, label]) => (
+<option key={value} value={value} style={{ backgroundColor: '#1b2235', color: '#f4f6fc' }}>
+{label}
+</option>
+))}
+</select>
+</div>
+
+<button
+type="button"
+disabled={busy || uploadingPhoto || !profile}
+onClick={() => void handleSaveProfileEdits()}
+style={{
+width: '100%',
+padding: '12px 16px',
+borderRadius: 10,
+border: 'none',
+background: '#2563eb',
+color: '#fff',
+fontSize: 14,
+fontWeight: 600,
+cursor: busy || uploadingPhoto ? 'not-allowed' : 'pointer',
+}}
+>
+{busy ? 'Saving…' : 'Save Changes'}
+</button>
+</div>
+
+{/* -------- Discovery Preferences (unchanged) -------- */}
+<p style={settingsSectionLabel}>Discovery preferences</p>
 <div style={settingsCard}>
 <div style={settingsRow}>
 <div><strong>Interested in</strong><div style={{ fontSize: 12, color: 'rgba(255, 255, 255, 0.5)' }}>Saved to your dating profile</div></div>
@@ -1105,12 +1412,16 @@ cursor: 'pointer'
 <input type="range" min={5} max={200} step={5} value={maxDistanceKm} onChange={(e) => setMaxDistanceKm(Number(e.target.value))} />
 </div>
 </div>
-  <p style={settingsSectionLabel}>Privacy & notifications</p>
+
+{/* -------- Privacy & Notifications (unchanged) -------- */}
+<p style={settingsSectionLabel}>Privacy & notifications</p>
 <div style={settingsCard}>
 <label style={settingsRow}><span>Show my distance on profile</span><input type="checkbox" checked={showDistance} onChange={(e) => setShowDistance(e.target.checked)} /></label>
 <label style={settingsRow}><span>New match alerts</span><input type="checkbox" checked={matchAlerts} onChange={(e) => setMatchAlerts(e.target.checked)} /></label>
 <label style={{ ...settingsRow, borderBottom: 'none' }}><span>New message alerts</span><input type="checkbox" checked={messageAlerts} onChange={(e) => setMessageAlerts(e.target.checked)} /></label>
 </div>
+
+{/* -------- Account (unchanged) -------- */}
 <p style={settingsSectionLabel}>Account</p>
 <div style={settingsCard}>
 <button type="button" disabled={busy || !profile} onClick={() => void updateProfileField({ is_paused: !paused }, !paused ? 'Dating profile paused. You are hidden.' : 'Dating profile reactivated.')} style={{ ...settingsRow, width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', cursor: 'pointer', textAlign: 'left' }}>
