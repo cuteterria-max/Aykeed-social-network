@@ -271,7 +271,7 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 </div>
 )}
 
-<div style={{ padding: 16 }}>
+<div style={{ padding: '10px 16px 4px' }}>
 <h2 style={{ margin: 0 }}>
 {cardPerson.first_name || 'Match'}
 {cardPerson.birth_date ? `, ${ageFromBirthDate(cardPerson.birth_date)}` : ''}
