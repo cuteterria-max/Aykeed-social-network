@@ -697,3 +697,79 @@
 .dating-match-avatars { display: flex; align-items: center; gap: 14px; }
 .dating-match-heart { color: #ff4d6a; }
 .dating-match-text { color: #d7dbe3; font-size: 14px; }
+) : (
+<div className="gaming-hub">
+<div className="gaming-hero">
+<div>
+<span className="gaming-eyebrow">Gaming Community</span>
+<h3>Your next squad is here</h3>
+<p>Pick a game group to jump into its feed, clips, and match lobbies.</p>
+</div>
+<button
+type="button"
+className="gaming-cta"
+onClick={() => setCreateOpen(true)}
+>
++ Create group
+</button>
+</div>
+
+<section className="gaming-section">
+<div className="gaming-section-head">
+<h4>Game groups</h4>
+<span>{communities.filter((c) => (c.topic || c.category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name)).length || 'Featured'}</span>
+</div>
+
+<div className="gaming-grid">
+{communities
+.filter((c) => (c.topic || c.category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name))
+.map((group) => (
+<button
+key={group.id}
+type="button"
+className="gaming-card"
+onClick={() => onOpenCommunity?.(group.id)}
+>
+<div className="gaming-card-top">
+<span className="gaming-badge">Live feed</span>
+<span className="gaming-meta">{group.member_count ?? 0} members</span>
+</div>
+<strong>{group.name}</strong>
+<p>{group.description || 'Match discussions, clips, and squad invites.'}</p>
+</button>
+))}
+</div>
+</section>
+
+<section className="gaming-section">
+<div className="gaming-section-head">
+<h4>Upcoming events</h4>
+<span>This week</span>
+</div>
+
+<div className="gaming-events">
+<div className="gaming-event-row">
+<div className="gaming-event-date">
+<strong>SAT</strong>
+<span>8 PM</span>
+</div>
+<div className="gaming-event-info">
+<strong>EA Sports FC Weekend Cup</strong>
+<span>Knockout bracket · Open to all members</span>
+</div>
+</div>
+
+<div className="gaming-event-row">
+<div className="gaming-event-date">
+<strong>SUN</strong>
+<span>6 PM</span>
+</div>
+<div className="gaming-event-info">
+<strong>Mobile Gaming Squad Night</strong>
+<span>Live lobbies · Voice &amp; clip sharing</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+)}
