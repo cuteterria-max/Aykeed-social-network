@@ -3,6 +3,7 @@ import { Icon } from '../lib/icons'
 import { supabase, type Community, type Profile, type CommunityPost, type CommunityMember, type JoinRequest } from '../lib/supabase'
 import { uploadToMediaBucket, timeAgo } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
+import { fetchUpcomingEvents, createGamingEvent, toggleEventRsvp, type GamingEvent } from '../lib/gamingEvents'
 
 const CATEGORIES = ['general', 'sports', 'gaming', 'music', 'food', 'technology', 'business', 'art', 'travel', 'education', 'health', 'other']
 
@@ -12,13 +13,28 @@ export function CommunitiesScreen({ myId, onOpenCommunity }: { myId: string; onO
   const [createOpen, setCreateOpen] = useState(false)
   const [query, setQuery] = useState('')
   const { show, node } = useToast()
+  const [events, setEvents] = useState<GamingEvent[]>([])
+const [showAddEvent, setShowAddEvent] = useState(false)
+const [evTitle, setEvTitle] = useState('')
+const [evStartsAt, setEvStartsAt] = useState('')
+const [evLocation, setEvLocation] = useState('')
+const [evCommunityId, setEvCommunityId] = useState('')
+
+const loadEvents = async () => {
+try {
+const rows = await fetchUpcomingEvents()
+setEvents(rows)
+} catch (err) {
+console.error(err)
+}
+}
 
   const load = async () => {
     const { communities, error } = await fetchAllCommunities(myId)
     setState({ communities: error ? [] : communities, error })
   }
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { load(); loadEvents() }, [])
 
   const mine = state.communities?.filter((c) => c.joined_by_me) || []
   const discover = state.communities?.filter((c) => !c.joined_by_me) || []
@@ -110,31 +126,104 @@ onClick={() => onOpenCommunity?.(group)}
 <section className="gaming-section">
 <div className="gaming-section-head">
 <h4>Upcoming events</h4>
-<span>This week</span>
+<button type="button" onClick={() => setShowAddEvent((v) => !v)}>
+{showAddEvent ? 'Cancel' : '+ Add event'}
+</button>
 </div>
+
+{showAddEvent && (
+<form
+onSubmit={async (e) => {
+e.preventDefault()
+if (!evTitle.trim() || !evStartsAt || !evCommunityId) return
+const created = await createGamingEvent({
+community_id: evCommunityId,
+title: evTitle.trim(),
+starts_at: new Date(evStartsAt).toISOString(),
+location: evLocation.trim() || undefined,
+})
+setEvents((prev) => [...prev, created])
+setEvTitle('')
+setEvStartsAt('')
+setEvLocation('')
+setShowAddEvent(false)
+}}
+>
+<select value={evCommunityId} onChange={(e) => setEvCommunityId(e.target.value)} required>
+<option value="">Choose a group...</option>
+{(state.communities || []).map((c) => (
+<option key={c.id} value={c.id}>{c.name}</option>
+))}
+</select>
+<input
+type="text"
+placeholder="Event title"
+value={evTitle}
+onChange={(e) => setEvTitle(e.target.value)}
+required
+/>
+<input
+type="datetime-local"
+value={evStartsAt}
+onChange={(e) => setEvStartsAt(e.target.value)}
+required
+/>
+<input
+type="text"
+placeholder="Lobby / venue (optional)"
+value={evLocation}
+onChange={(e) => setEvLocation(e.target.value)}
+/>
+<button type="submit">Save event</button>
+</form>
+)}
 
 <div className="gaming-events">
+{events.length === 0 ? (
 <div className="gaming-event-row">
-<div className="gaming-event-date">
-<strong>SAT</strong>
-<span>8 PM</span>
-</div>
 <div className="gaming-event-info">
-<strong>EA Sports FC Weekend Cup</strong>
-<span>Knockout bracket · Open to all members</span>
+<span>No upcoming events yet.</span>
 </div>
 </div>
+) : (
+events.map((ev) => {
+const dt = new Date(ev.starts_at)
+const day = dt.toLocaleDateString(undefined, { weekday: 'short' }).toUpperCase()
+const time = dt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+const rsvps = ev.gaming_event_rsvps ?? []
+const isGoing = rsvps.some((r) => r.user_id === myId)
 
-<div className="gaming-event-row">
+return (
+<div key={ev.id} className="gaming-event-row">
 <div className="gaming-event-date">
-<strong>SUN</strong>
-<span>6 PM</span>
+<strong>{day}</strong>
+<span>{time}</span>
 </div>
 <div className="gaming-event-info">
-<strong>Mobile Gaming Squad Night</strong>
-<span>Live lobbies · Voice &amp; clip sharing</span>
+<strong>{ev.title}</strong>
+{ev.location && <span>{ev.location}</span>}
 </div>
+<button
+type="button"
+onClick={async () => {
+const goingNow = await toggleEventRsvp(ev.id, isGoing)
+setEvents((prev) =>
+prev.map((item) => {
+if (item.id !== ev.id) return item
+const nextRsvps = goingNow
+? [...(item.gaming_event_rsvps ?? []), { user_id: myId }]
+: (item.gaming_event_rsvps ?? []).filter((r) => r.user_id !== myId)
+return { ...item, gaming_event_rsvps: nextRsvps }
+})
+)
+}}
+>
+{isGoing ? 'Going' : 'RSVP'} ({rsvps.length})
+</button>
 </div>
+)
+})
+)}
 </div>
 </section>
 </div>
