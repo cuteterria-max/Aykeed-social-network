@@ -32,8 +32,6 @@ return saved ? (JSON.parse(saved) as Community) : null
 return null
 }
 })
-
-  const [activeCommunity, setActiveCommunity] = useState<Community | null>(null)
   const [datingOpen, setDatingOpen] = useState(false)
   const [pendingDatingNotification, setPendingDatingNotification] = useState<Notification | null>(null)
   const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
