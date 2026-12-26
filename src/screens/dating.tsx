@@ -1073,11 +1073,13 @@ if (!file || !profile) return
 setUploadingPhoto(true)
 try {
 const url = await uploadToMediaBucket(file, profile.user_id)
-if (!url) throw new Error('Upload failed')
+if (!url) throw new Error('Upload returned no URL')
 setPhotos((prev) => [...prev, url])
 show('Photo added. Click Save Changes to keep it.', 'success')
-} catch {
-show('Could not upload photo. Try again.', 'error')
+} catch (err) {
+const msg = err instanceof Error ? err.message : String(err)
+console.error('Upload error:', err)
+show(`Upload failed: ${msg}`, 'error')
 } finally {
 setUploadingPhoto(false)
 }
