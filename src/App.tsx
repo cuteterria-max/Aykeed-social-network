@@ -32,7 +32,9 @@ return saved ? (JSON.parse(saved) as Community) : null
 return null
 }
 })
-  const [datingOpen, setDatingOpen] = useState(false)
+  const [datingOpen, setDatingOpen] = useState<boolean>(() => {
+return localStorage.getItem('datingOpen') === '1'
+})
   const [pendingDatingNotification, setPendingDatingNotification] = useState<Notification | null>(null)
   const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
   const [activePostId, setActivePostId] = useState<string | null>(null)
