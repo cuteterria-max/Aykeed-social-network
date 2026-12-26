@@ -481,12 +481,12 @@ export function CommunityDetailScreen({ community, myId, onBack, onOpenProfile }
           <div className="community-hero-cover">
             {community.cover_url
               ? <img src={community.cover_url} alt="" />
-              : <div className="community-hero-cover-fallback">{(community.name?.trim() || 'G').charAt(0).toUpperCase()}
+              : <div className="community-hero-cover-fallback">{(community.name?.trim() || 'G').charAt(0).toUpperCase()
           </div>
           <div className="community-hero-head">
             {community.image_url
               ? <img className="community-hero-avatar" src={community.image_url} alt="" />
-              : <span className="community-hero-avatar avatar-fallback">{(community.name?.trim() || 'G').charAt(0).toUpperCase()}
+              : <span className="community-hero-avatar avatar-fallback">{(community.name?.trim() || 'G').charAt(0).toUpperCase()
             <div><strong>{community.name}</strong><small>{community.description || 'No description yet.'}</small></div>
           </div>
           <div className="community-hero-actions">
