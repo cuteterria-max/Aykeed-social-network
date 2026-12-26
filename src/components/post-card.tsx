@@ -129,6 +129,7 @@ useEffect(() => {
           <strong>{author?.full_name || 'Member'}</strong>
           <span>{timeAgo(post.created_at)} · {post.audience === 'local' ? 'Local' : 'Worldwide'}</span>
         </div>
+       <div style={{ position: 'relative' }}> 
         {menuOpen && (
           <>
           <div className="menu-backdrop" onClick={(e) => { e.stopPropagation(); setMenuOpen(false) }} />
@@ -140,7 +141,7 @@ useEffect(() => {
                 </>
               )}
               <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); toggleSave() }}><Icon name="bookmark" size={16} /> {saved ? 'Unsave post' : 'Save post'}</button>
-              <button onClick={() => { setMenuOpen(false); copyLink() }}><Icon name="send" size={16} /> Copy post link</button>
+             <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); copyLink() }}><Icon name="send" size={16} /> Copy post link</button>
               {!isMine && (
                 <>
                  <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setHidden(true) }}><Icon name="eye" size={16} /> Hide post</button>
@@ -150,6 +151,7 @@ useEffect(() => {
             </div>
           </>
         )}
+        </div> 
        <button className="more-button" aria-label="More options" onClick={(e) => { e.stopPropagation(); setMenuOpen((o) => !o) }}><Icon name="more" size={18} /></button>
       </div>
   {post.share_location && post.city && (
