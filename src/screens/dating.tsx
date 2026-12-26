@@ -271,61 +271,76 @@ style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 <Avatar src={undefined} name={cardPerson.first_name} size={120} />
 </div>
 )}
-
-<div style={{ padding: '10px 16px 4px' }}>
-<h2 style={{ margin: 0 }}>
+<div style={{ padding: '16px 18px 20px' }}>
+{/* Name & Age */}
+<h2
+style={{
+margin: 0,
+fontSize: '22px',
+fontWeight: 700,
+letterSpacing: '-0.02em',
+lineHeight: 1.2,
+color: '#FFFFFF',
+}}
+>
 {cardPerson.first_name || 'Match'}
-{cardPerson.birth_date ? `, ${ageFromBirthDate(cardPerson.birth_date)}` : ''}
+{cardPerson.birth_date ? (
+<span style={{ fontWeight: 400, color: 'rgba(255, 255, 255, 0.72)' }}>
+{`, ${ageFromBirthDate(cardPerson.birth_date)}`}
+</span>
+) : (
+''
+)}
 </h2>
 
+{/* Location & Distance */}
 {(cardPerson.city || Number.isFinite(dist)) && (
 <div
 style={{
 display: 'flex',
 alignItems: 'center',
 gap: '6px',
-marginTop: '4px',
-fontSize: '12px',
-lineHeight: 1.3,
+marginTop: '6px',
+fontSize: '13px',
+lineHeight: 1.4,
 letterSpacing: '0.01em',
-color: 'rgba(255, 255, 255, 0.72)',
+color: 'rgba(255, 255, 255, 0.78)',
 fontWeight: 500,
 }}
 >
-{cardPerson.city && (
-<span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-<Icon name="pin" size={12} />
-{cardPerson.city}
+<span style={{ color: '#5EEAD4', display: 'inline-flex', alignItems: 'center' }}>
+{/* Keep your existing pin icon/SVG here if you have one */}
+📍
 </span>
-)}
-{cardPerson.city && Number.isFinite(dist) && (
-<span style={{ opacity: 0.45 }}>•</span>
-)}
-{Number.isFinite(dist) && (
-<span style={{ fontWeight: 400, color: 'rgba(255, 255, 255, 0.58)' }}>
-{Math.round(dist)} km away
-</span>
-)}
+{cardPerson.city && <span>{cardPerson.city}</span>}
+{cardPerson.city && Number.isFinite(dist) && <span>•</span>}
+{Number.isFinite(dist) && <span>{Math.round(dist)} km away</span>}
 </div>
 )}
 
-{bio && (
-<div style={{ margin: '6px 0 0', opacity: 0.8 }}>
-<p style={{ marginTop: 12, lineHeight: 1.5 }}>{bio}</p>
-</div>
-)}
-
-{Array.isArray(cardPerson.interests) && cardPerson.interests.length > 0 && (
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+{/* Interests Pills */}
+{cardPerson.interests?.length > 0 && (
+<div
+style={{
+display: 'flex',
+flexWrap: 'wrap',
+gap: '8px',
+marginTop: '14px',
+}}
+>
 {cardPerson.interests.map((tag: string, i: number) => (
 <span
 key={`${tag}-${i}`}
 style={{
-padding: '4px 10px',
+padding: '5px 12px',
 borderRadius: 999,
-fontSize: 13,
-background: 'rgba(255, 255, 255, 0.08)',
-border: '1px solid rgba(255, 255, 255, 0.14)',
+fontSize: '12px',
+fontWeight: 600,
+letterSpacing: '0.02em',
+textTransform: 'capitalize',
+color: '#F0FDFA',
+background: 'rgba(94, 234, 212, 0.12)',
+border: '1px solid rgba(94, 234, 212, 0.45)',
 }}
 >
 {tag}
@@ -334,21 +349,26 @@ border: '1px solid rgba(255, 255, 255, 0.14)',
 </div>
 )}
 
+{/* Intentions */}
 {cardPerson.intentions && (
 <div
 style={{
-marginTop: 12,
-opacity: 0.85,
+marginTop: '14px',
+paddingTop: '12px',
+borderTop: '1px solid rgba(255, 255, 255, 0.12)',
 display: 'flex',
 alignItems: 'center',
-gap: 6,
-fontSize: 14,
+gap: '8px',
+fontSize: '13px',
+fontWeight: 500,
+color: 'rgba(255, 255, 255, 0.86)',
 }}
 >
-<span>♡</span>
+<span style={{ color: '#FB7185', fontSize: '14px', lineHeight: 1 }}>♡</span>
 <span>{INTENTIONS[cardPerson.intentions] || cardPerson.intentions}</span>
 </div>
 )}
+</div>
 </div>
 </div>
 );
