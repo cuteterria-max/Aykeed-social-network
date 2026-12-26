@@ -310,7 +310,7 @@ window.scrollTo({ top: 0, behavior: 'smooth' })
           />
         )}
         {['home', 'explore', 'communities', 'messages', 'create'].includes(screen) && (
-          <BottomNav active={screen} navigate={(next) => navigate(next)} />
+          <BottomNav active={screen} navigate={(next) => { localStorage.removeItem('datingOpen'); setDatingOpen(false); navigate(next); }} />
         )}
       </div>
     </div>
