@@ -267,6 +267,31 @@ Delete
 )}
 </div>
 </section>
+{attendeesEvent && (
+<ActionModal
+title={`${attendeesEvent.title} — Attendees`}
+onClose={() => setAttendeesEvent(null)}
+>
+<div className="gaming-attendees-list">
+{(attendeesEvent.gaming_event_rsvps ?? []).map((r, idx) => {
+const name = r.profiles?.username
+? `@${r.profiles.username}`
+: r.profiles?.full_name
+? r.profiles.full_name
+: r.user_id === myId
+? 'You'
+: 'Player';
+
+return (
+<div key={r.user_id || idx} className="gaming-attendee-row">
+<span className="gaming-attendee-dot" />
+<span>{name}</span>
+</div>
+);
+})}
+</div>
+</ActionModal>
+)}  
 </div>
 )}
       </main>
