@@ -3,148 +3,199 @@ import { Icon } from '../lib/icons'
 import { supabase, type Community, type Profile, type CommunityPost, type CommunityMember, type JoinRequest } from '../lib/supabase'
 import { uploadToMediaBucket, timeAgo } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
+import {
+fetchUpcomingEvents,
+createGamingEvent,
+toggleGamingEventRsvp,
+deleteGamingEvent,
+type GamingEvent,
+} from '../lib/gamingEvents'
 
 const CATEGORIES = ['general', 'sports', 'gaming', 'music', 'food', 'technology', 'business', 'art', 'travel', 'education', 'health', 'other']
 
 export function CommunitiesScreen({ myId, onOpenCommunity }: { myId: string; onOpenCommunity: (community: Community) => void }) {
-  const [tab, setTab] = useState<'groups' | 'pages'>('groups')
-  const [state, setState] = useState<{ communities: Community[] | null; error: string | null }>({ communities: null, error: null })
-  const [createOpen, setCreateOpen] = useState(false)
-  const [query, setQuery] = useState('')
-  const { show, node } = useToast()
+const [tab, setTab] = useState<'groups' | 'pages'>('groups')
+const [state, setState] = useState<{ communities: Community[] | null; error: string | null }>({ communities: null, error: null })
+const [createOpen, setCreateOpen] = useState(false)
+const [query, setQuery] = useState('')
+const { show, node } = useToast()
 
-  const load = async () => {
-    const { communities, error } = await fetchAllCommunities(myId)
-    setState({ communities: error ? [] : communities, error })
-  }
+const [events, setEvents] = useState<GamingEvent[]>([])
+const [eventsLoading, setEventsLoading] = useState(false)
+const [showAddEvent, setShowAddEvent] = useState(false)
+const [eventTitle, setEventTitle] = useState('')
+const [eventStartsAt, setEventStartsAt] = useState('')
+const [eventLocation, setEventLocation] = useState('')
+const [eventCommunityId, setEventCommunityId] = useState('')
+const [eventNotes, setEventNotes] = useState('')
+const [eventBusy, setEventBusy] = useState(false)
+const [rsvpBusyId, setRsvpBusyId] = useState<string | null>(null)
+const [attendeesEvent, setAttendeesEvent] = useState<GamingEvent | null>(null)
 
-  useEffect(() => { load() }, [])
+const load = async () => {
+const { communities, error } = await fetchAllCommunities(myId)
+setState({ communities: error ? [] : communities, error })
+}
 
-  const mine = state.communities?.filter((c) => c.joined_by_me) || []
-  const discover = state.communities?.filter((c) => !c.joined_by_me) || []
-  const search = query.trim().toLowerCase()
-  const matches = (c: Community) =>
-    c.name.toLowerCase().includes(search) ||
-    c.description.toLowerCase().includes(search) ||
-    c.category.toLowerCase().includes(search) ||
-    c.location.toLowerCase().includes(search)
-  const shownMine = mine.filter(matches)
-  const shownDiscover = discover.filter(matches)
+const loadEvents = async () => {
+setEventsLoading(true)
+try { setEvents(await fetchUpcomingEvents()) } catch { setEvents([]) } finally { setEventsLoading(false) }
+}
 
-  return (
-    <>
-      {node}
-      <PageHeader title="Communities" subtitle="Belong somewhere" action={<button className="icon-button blue" onClick={() => setCreateOpen(true)} aria-label="Create community"><Icon name="plus" /></button>} />
-      <main className="screen-content">
-        <div className="feed-tabs" role="tablist">
-          <button role="tab" aria-selected={tab === 'groups'} className={tab === 'groups' ? 'active' : ''} onClick={() => setTab('groups')}>Groups</button>
-          <button role="tab" aria-selected={tab === 'pages'} className={tab === 'pages' ? 'active' : ''} onClick={() => setTab('pages')}>Gaming Community</button>
-        </div>
-        <label className="search-box"><Icon name="search" size={20} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search communities by name, topic or city" /></label>
+useEffect(() => { load(); loadEvents() }, [])
 
-        {state.error && <ErrorBlock message={state.error} onRetry={load} />}
-        {state.communities === null && !state.error && <LoadingBlock label="Loading communities…" />}
+const mine = state.communities?.filter((c) => c.joined_by_me) || []
+const discover = state.communities?.filter((c) => !c.joined_by_me) || []
+const search = query.trim().toLowerCase()
+const matches = (c: Community) =>
+c.name.toLowerCase().includes(search) || c.description.toLowerCase().includes(search) ||
+c.category.toLowerCase().includes(search) || c.location.toLowerCase().includes(search)
+const shownMine = mine.filter(matches)
+const shownDiscover = discover.filter(matches)
 
-        {tab === 'groups' ? (
-          <>
-            {shownMine.length > 0 && (
-              <>
-                <div className="section-title"><div><p className="eyebrow">YOUR COMMUNITIES</p><h2>Groups you belong to</h2></div></div>
-                <section className="community-grid">
-                  {shownMine.map((community) => <CommunityCard key={community.id} community={community} onOpen={onOpenCommunity} joined />)}
-                </section>
-              </>
-            )}
-            <div className="section-title"><div><p className="eyebrow">DISCOVER</p><h2>Find new communities</h2></div></div>
-            <section className="community-grid">
-              {shownDiscover.map((community) => <CommunityCard key={community.id} community={community} onOpen={onOpenCommunity} />)}
-            </section>
-            {state.communities !== null && shownMine.length === 0 && shownDiscover.length === 0 && (
-              <EmptyBlock title={search ? 'No matches' : 'No communities yet'} hint={search ? 'Try a different search.' : 'Create the first one with the + button.'} />
-            )}
-          </>
+const gamingGroups = (state.communities ?? []).filter((c) => {
+const raw = c as { topic?: string; category?: string }
+const tag = (raw.topic || raw.category || '').toLowerCase()
+return tag.includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name)
+})
+
+const handleCreateEvent = async (e: React.FormEvent) => {
+e.preventDefault()
+if (!eventTitle.trim() || !eventStartsAt || eventBusy) return
+setEventBusy(true)
+try {
+const created = await createGamingEvent({
+title: eventTitle.trim(),
+starts_at: new Date(eventStartsAt).toISOString(),
+location: eventLocation.trim() || null,
+community_id: eventCommunityId || gamingGroups[0]?.id || null,
+notes: eventNotes.trim() || null,
+created_by: myId,
+})
+setEvents((prev) => [...prev, created])
+setEventTitle(''); setEventStartsAt(''); setEventLocation(''); setEventNotes(''); setShowAddEvent(false)
+show('Event created.', 'success')
+} catch (err) {
+show(err instanceof Error ? err.message : 'Could not create event.')
+} finally { setEventBusy(false) }
+}
+
+return (
+<>
+{node}
+<PageHeader title="Communities" subtitle="Belong somewhere" action={<button className="icon-button blue" onClick={() => setCreateOpen(true)} aria-label="Create community"><Icon name="plus" /></button>} />
+<main className="screen-content">
+<div className="feed-tabs" role="tablist">
+<button role="tab" aria-selected={tab === 'groups'} className={tab === 'groups' ? 'active' : ''} onClick={() => setTab('groups')}>Groups</button>
+<button role="tab" aria-selected={tab === 'pages'} className={tab === 'pages' ? 'active' : ''} onClick={() => setTab('pages')}>Gaming Community</button>
+</div>
+<label className="search-box"><Icon name="search" size={20} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search communities by name, topic or city" /></label>
+{state.error && <ErrorBlock message={state.error} onRetry={load} />}
+{state.communities === null && !state.error && <LoadingBlock label="Loading communities…" />}
+{tab === 'groups' ? (
+<>
+{shownMine.length > 0 && (<><div className="section-title"><div><p className="eyebrow">YOUR COMMUNITIES</p><h2>Groups you belong to</h2></div></div><section className="community-grid">{shownMine.map((c) => <CommunityCard key={c.id} community={c} onOpen={onOpenCommunity} joined />)}</section></>)}
+<div className="section-title"><div><p className="eyebrow">DISCOVER</p><h2>Find new communities</h2></div></div>
+<section className="community-grid">{shownDiscover.map((c) => <CommunityCard key={c.id} community={c} onOpen={onOpenCommunity} />)}</section>
+{state.communities !== null && shownMine.length === 0 && shownDiscover.length === 0 && <EmptyBlock title={search ? 'No matches' : 'No communities yet'} hint={search ? 'Try a different search.' : 'Create the first one with the + button.'} />}
+</>
 ) : (
 <div className="gaming-hub">
 <div className="gaming-hero">
-<div>
-<span className="gaming-eyebrow">Gaming Community</span>
-<h3>Your next squad is here</h3>
-<p>Pick a game group to jump into its feed, clips, and match lobbies.</p>
+<div><span className="gaming-eyebrow">Gaming Community</span><h3>Your next squad is here</h3><p>Pick a game group to jump into its feed, clips, and match lobbies.</p></div>
+<button type="button" className="gaming-cta" onClick={() => setCreateOpen(true)}>+ Create group</button>
 </div>
-<button
-type="button"
-className="gaming-cta"
-onClick={() => setCreateOpen(true)}
->
-+ Create group
-</button>
-</div>
-
 <section className="gaming-section">
-<div className="gaming-section-head">
-<h4>Game groups</h4>
-<span>{(state.communities ?? []).filter((c) => (((c as { topic?: string; category?: string }).topic || (c as { topic?: string; category?: string }).category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name))).length || 'Featured'}</span>
-</div>
-
+<div className="gaming-section-head"><h4>Game groups</h4><span>{gamingGroups.length || 'Featured'}</span></div>
 <div className="gaming-grid">
-{(state.communities ?? [])
-.filter((c) => (((c as { topic?: string; category?: string }).topic || (c as { topic?: string; category?: string }).category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name)))
-.map((group) => (
-<button
-key={group.id}
-type="button"
-className="gaming-card"
-onClick={() => onOpenCommunity?.(group)}
->
-<div className="gaming-card-top">
-<span className="gaming-badge">Live feed</span>
-<span className="gaming-meta">{group.member_count ?? 0} members</span>
-</div>
-<strong>{group.name}</strong>
-<p>{group.description || 'Match discussions, clips, and squad invites.'}</p>
+{gamingGroups.map((g) => (
+<button key={g.id} type="button" className="gaming-card" onClick={() => onOpenCommunity?.(g)}>
+<div className="gaming-card-top"><span className="gaming-badge">Live feed</span><span className="gaming-meta">{g.member_count ?? 0} members</span></div>
+<strong>{g.name}</strong><p>{g.description || 'Match discussions, clips, and squad invites.'}</p>
 </button>
 ))}
 </div>
 </section>
-
 <section className="gaming-section">
 <div className="gaming-section-head">
 <h4>Upcoming events</h4>
-<span>This week</span>
+<button type="button" className="gaming-event-toggle" onClick={() => setShowAddEvent((v) => !v)}>{showAddEvent ? '×' : '+ Add event'}</button>
 </div>
-
+{showAddEvent && (
+<form className="gaming-event-form" onSubmit={handleCreateEvent}>
+<input value={eventTitle} onChange={(e) => setEventTitle(e.target.value)} placeholder="Event title" required />
+<input type="datetime-local" value={eventStartsAt} onChange={(e) => setEventStartsAt(e.target.value)} required />
+<input value={eventLocation} onChange={(e) => setEventLocation(e.target.value)} placeholder="Lobby / location (optional)" />
+<select value={eventCommunityId} onChange={(e) => setEventCommunityId(e.target.value)}>
+<option value="">Any gaming group</option>
+{gamingGroups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+</select>
+<input value={eventNotes} onChange={(e) => setEventNotes(e.target.value)} placeholder="Notes (optional)" />
+<button type="submit" disabled={eventBusy}>{eventBusy ? 'Saving…' : 'Save event'}</button>
+</form>
+)}
+{eventsLoading ? <LoadingBlock label="Loading events…" /> : events.length === 0 ? <EmptyBlock title="No upcoming events" hint="Create one above to kick off the next match." /> : (
 <div className="gaming-events">
-<div className="gaming-event-row">
-<div className="gaming-event-date">
-<strong>SAT</strong>
-<span>8 PM</span>
-</div>
+{events.map((ev) => {
+const dt = new Date(ev.starts_at)
+const rsvps = ev.gaming_event_rsvps ?? []
+const isGoing = rsvps.some((r) => r.user_id === myId)
+const groupName = state.communities?.find((c) => c.id === ev.community_id)?.name
+const names = rsvps.map((r) => r.profiles?.username ? `@${r.profiles.username}` : r.profiles?.full_name || (r.user_id === myId ? 'You' : null)).filter(Boolean) as string[]
+return (
+<div key={ev.id} className="gaming-event-row">
+<div className="gaming-event-date"><strong>{dt.toLocaleDateString(undefined, { weekday: 'short' }).toUpperCase()}</strong><span>{dt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</span></div>
 <div className="gaming-event-info">
-<strong>EA Sports FC Weekend Cup</strong>
-<span>Knockout bracket · Open to all members</span>
+<strong>{ev.title}</strong>
+<span>{groupName || ''}{groupName && ev.location ? ' · ' : ''}{ev.location || ev.notes || ''}</span>
+{names.length > 0 && <button type="button" className="gaming-attendees-btn" onClick={() => setAttendeesEvent(ev)}>View attendees ({names.length})</button>}
+</div>
+<div className="gaming-event-actions">
+<button type="button" disabled={rsvpBusyId === ev.id} onClick={async () => {
+setRsvpBusyId(ev.id)
+try {
+const goingNow = await toggleGamingEventRsvp(ev.id, myId, isGoing)
+const next = goingNow ? [...rsvps.filter((r) => r.user_id !== myId), { user_id: myId, profiles: { full_name: 'You' } }] : rsvps.filter((r) => r.user_id !== myId)
+setEvents((prev) => prev.map((item) => item.id === ev.id ? { ...item, gaming_event_rsvps: next } : item))
+} finally { setRsvpBusyId(null) }
+}}>{isGoing ? 'Going' : 'RSVP'}</button>
+{ev.created_by === myId && <button type="button" onClick={async () => { await deleteGamingEvent(ev.id); setEvents((prev) => prev.filter((item) => item.id !== ev.id)) }}>Delete</button>}
 </div>
 </div>
-
-<div className="gaming-event-row">
-<div className="gaming-event-date">
-<strong>SUN</strong>
-<span>6 PM</span>
+)
+})}
 </div>
-<div className="gaming-event-info">
-<strong>Mobile Gaming Squad Night</strong>
-<span>Live lobbies · Voice &amp; clip sharing</span>
-</div>
-</div>
-</div>
+)}
 </section>
 </div>
 )}
-      </main>
-      {createOpen && <CreateCommunityModal myId={myId} onClose={() => setCreateOpen(false)} onCreated={() => { setCreateOpen(false); load() }} showError={show} />}
-    </>
-  )
+</main>
+{attendeesEvent && (
+<ActionModal title={`${attendeesEvent.title} · ${(attendeesEvent.gaming_event_rsvps ?? []).length} going`} onClose={() => setAttendeesEvent(null)}>
+<div className="gaming-attendees-list">
+{(attendeesEvent.gaming_event_rsvps ?? []).map((r, idx) => {
+const label = r.profiles?.username ? `@${r.profiles.username}` : r.profiles?.full_name || (r.user_id === myId ? 'You' : 'Player')
+const isYou = r.user_id === myId
+return (
+<div key={r.user_id || idx} className="gaming-attendee-row">
+<div className="gaming-attendee-left">
+<div className={`gaming-attendee-avatar ${isYou ? 'is-you' : ''}`}>{label.replace('@', '').charAt(0).toUpperCase() || 'P'}</div>
+<div className="gaming-attendee-info">
+<span className="gaming-attendee-name">{label} {isYou && r.profiles?.username ? '(You)' : ''}</span>
+<span className="gaming-attendee-sub">{isYou ? 'Host / You' : 'Squad member'}</span>
+</div>
+</div>
+<span className="gaming-attendee-badge">Going</span>
+</div>
+)
+})}
+</div>
+</ActionModal>
+)}
+{createOpen && <CreateCommunityModal myId={myId} onClose={() => setCreateOpen(false)} onCreated={() => { setCreateOpen(false); load() }} showError={show} />}
+</>
+)
 }
-
 async function fetchAllCommunities(myId: string): Promise<{ communities: Community[]; error: string | null }> {
   const [communitiesRes, membershipsRes, myMembershipsRes] = await Promise.all([
     supabase.from('communities').select('*').order('created_at', { ascending: false }),
