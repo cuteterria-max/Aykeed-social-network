@@ -48,13 +48,15 @@ const [notificationProfile, setNotificationProfile] = useState<DatingProfile | n
 const [photoIndex, setPhotoIndex] = useState(0);
 const { show, node } = useToast();
 useEffect(() => { localStorage.setItem('datingView', view); }, [view]);
- useEffect(() => {
+ const didHydrateMatch = useRef(false);
+
+useEffect(() => {
 if (activeMatch) {
 localStorage.setItem('datingActiveMatchId', activeMatch.id);
-} else {
+} else if (didHydrateMatch.current && view !== 'chat') {
 localStorage.removeItem('datingActiveMatchId');
 }
-}, [activeMatch]); 
+}, [activeMatch, view]);
 useEffect(() => {
 setPhotoIndex(0);
 }, [activeMatch?.other?.user_id, notificationProfile?.user_id]);
@@ -118,10 +120,17 @@ openNotification()
 }, [notification, myId])
 useEffect(() => {
 const savedMatchId = localStorage.getItem('datingActiveMatchId');
-if (!savedMatchId || !myId) return;
+if (!savedMatchId || !myId) {
+didHydrateMatch.current = true;
+return;
+}
 
-fetchMatches(myId).then(({ matches }) => {
-const found = matches?.find(
+let cancelled = false;
+fetchMatches(myId)
+.then((res) => {
+if (cancelled) return;
+const list = Array.isArray(res) ? res : res?.matches;
+const found = list?.find(
 (m) => m.id === savedMatchId || m.other?.user_id === savedMatchId
 );
 if (found) {
@@ -131,7 +140,17 @@ setView('chat');
 localStorage.removeItem('datingActiveMatchId');
 setView('matches');
 }
+})
+.catch((err) => {
+console.error('Failed to restore dating match:', err);
+})
+.finally(() => {
+didHydrateMatch.current = true;
 });
+
+return () => {
+cancelled = true;
+};
 }, [myId]);
   if (!loaded) {
     return <div className="dating-shell"><LoadingBlock label="Loading dating…" /></div>
