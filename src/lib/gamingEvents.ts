@@ -23,7 +23,7 @@ gaming_event_rsvps?: GamingEventRsvp[];
 export async function fetchUpcomingEvents(communityId?: string) {
 let query = supabase
 .from('gaming_events')
-.select('*, gaming_event_rsvps(user_id, profiles(username, display_name))')
+.select('*, gaming_event_rsvps(user_id, profiles(username, full_name))')
 .gte('starts_at', new Date().toISOString())
 .order('starts_at', { ascending: true });
 
