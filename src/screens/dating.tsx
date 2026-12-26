@@ -255,6 +255,7 @@ margin: '24px auto',
 overflow: 'hidden',
 borderRadius: 16,
 height: 'auto',
+minHeight: 0,
 maxHeight: 'calc(100vh - 120px)',
 overflowY: 'auto'
 }}
@@ -264,7 +265,6 @@ overflowY: 'auto'
 src={cardPerson.photos[0]}
 alt={cardPerson.first_name || 'Match'}
 style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
-
 />
 ) : (
 <div style={{ padding: 32, textAlign: 'center' }}>
