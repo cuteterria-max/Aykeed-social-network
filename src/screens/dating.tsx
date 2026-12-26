@@ -33,7 +33,13 @@ actor_id: string | null
 conversation_id: string | null
 } | null
 }) {
-  const [view, setView] = useState<DatingView>('discover')
+  const [view, setView] = useState<DatingView>(() => {
+const saved = localStorage.getItem('datingView') as DatingView | null
+return saved && ['discover', 'matches', 'profile', 'settings'].includes(saved)
+
+? saved
+: 'discover'
+})
   const [myDating, setMyDating] = useState<DatingProfile | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [matchCelebration, setMatchCelebration] = useState<DatingMatch | null>(null)
@@ -41,7 +47,7 @@ conversation_id: string | null
 const [notificationProfile, setNotificationProfile] = useState<DatingProfile | null>(null);
 const [photoIndex, setPhotoIndex] = useState(0);
 const { show, node } = useToast();
-
+useEffect(() => { localStorage.setItem('datingView', view); }, [view]);
 useEffect(() => {
 setPhotoIndex(0);
 }, [activeMatch?.other?.user_id, notificationProfile?.user_id]);
