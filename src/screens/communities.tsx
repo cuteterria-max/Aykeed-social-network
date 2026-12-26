@@ -190,11 +190,10 @@ const time = dt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digi
 const rsvps = ev.gaming_event_rsvps ?? []
 const isGoing = rsvps.some((r) => r.user_id === myId)
 const groupName = state.communities?.find((c) => c.id === ev.community_id)?.name
-
 const attendeeNames = rsvps
 .map((r) => {
 if (r.profiles?.username) return `@${r.profiles.username}`;
-if (r.profiles?.display_name) return r.profiles.display_name;
+if (r.profiles?.rull_name) return r.profiles.full_name;
 if (r.user_id === myId) return 'You';
 return null;
 })
@@ -215,13 +214,13 @@ return (
 {ev.location || ''}
 </span>
 {attendeeNames.length > 0 && (
-<div className="gaming-event-attendees">
-{attendeeNames.map((name, idx) => (
-<span key={idx} className="gaming-attendee-chip">
-{name}
-</span>
-))}
-</div>
+<button
+type="button"
+className="gaming-attendees-btn"
+onClick={() => setAttendeesEvent(ev)}
+>
+View attendees ({attendeeNames.length})
+</button>
 )}
 </div>
 
