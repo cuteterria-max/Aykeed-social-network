@@ -12,6 +12,7 @@ export function CommunitiesScreen({ myId, onOpenCommunity }: { myId: string; onO
   const [state, setState] = useState<{ communities: Community[] | null; error: string | null }>({ communities: null, error: null })
   const [createOpen, setCreateOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const [attendeesEvent, setAttendeesEvent] = useState<GamingEvent | null>(null);
   const { show, node } = useToast()
   const [events, setEvents] = useState<GamingEvent[]>([])
 const [showAddEvent, setShowAddEvent] = useState(false)
