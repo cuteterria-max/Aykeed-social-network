@@ -1008,3 +1008,79 @@ cursor: pointer;
 background: #dc2626;
 color: #ffffff;
 }
+.gaming-attendees-list {
+display: flex;
+flex-direction: column;
+gap: 10px;
+max-height: 320px;
+overflow-y: auto;
+padding-right: 4px;
+margin-top: 6px;
+}
+
+.gaming-attendee-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 10px 12px;
+border-radius: 12px;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.08);
+transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.gaming-attendee-row:hover {
+background: rgba(255, 255, 255, 0.09);
+border-color: rgba(255, 255, 255, 0.16);
+}
+
+.gaming-attendee-left {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.gaming-attendee-avatar {
+width: 36px;
+height: 36px;
+border-radius: 50%;
+display: grid;
+place-items: center;
+font-size: 14px;
+font-weight: 700;
+color: #fff;
+background: linear-gradient(135deg, #4f46e5, #7c3aed);
+box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+}
+
+.gaming-attendee-avatar.is-you {
+background: linear-gradient(135deg, #10b981, #059669);
+box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+}
+
+.gaming-attendee-info {
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+
+.gaming-attendee-name {
+font-size: 14px;
+font-weight: 600;
+color: #f8fafc;
+}
+
+.gaming-attendee-sub {
+font-size: 12px;
+color: rgba(226, 232, 240, 0.6);
+}
+
+.gaming-attendee-badge {
+font-size: 11px;
+font-weight: 600;
+padding: 4px 10px;
+border-radius: 999px;
+color: #34d399;
+background: rgba(16, 185, 129, 0.14);
+border: 1px solid rgba(16, 185, 129, 0.3);
+}
