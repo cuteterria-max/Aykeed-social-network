@@ -773,3 +773,93 @@ onClick={() => onOpenCommunity?.(group.id)}
 </section>
 </div>
 )}
+   .gaming-hub { display: grid; gap: 18px; padding: 14px 0 90px; }
+
+.gaming-hero {
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+gap: 14px;
+padding: 20px;
+border-radius: 18px;
+border: 1px solid var(--line);
+background: linear-gradient(135deg, rgba(82, 96, 120, 0.22), var(--surface));
+}
+.gaming-eyebrow {
+font-size: 11px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.08em;
+color: #727d8e;
+}
+.gaming-hero h3 { margin: 4px 0 6px; font: 800 20px/1.2 "Manrope", sans-serif; }
+.gaming-hero p { margin: 0; font-size: 13px; color: var(--muted); max-width: 420px; }
+
+.gaming-cta {
+flex: 0 0 auto;
+padding: 10px 14px;
+border-radius: 12px;
+border: 1px solid var(--line);
+background: var(--surface-2);
+color: #f4f7fb;
+font: 700 13px/1 "Manrope", sans-serif;
+cursor: pointer;
+}
+
+.gaming-section { display: grid; gap: 10px; }
+.gaming-section-head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+.gaming-section-head h4 { margin: 0; font: 700 15px/1.2 "Manrope", sans-serif; }
+.gaming-section-head span { font-size: 12px; color: var(--muted); }
+
+.gaming-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.gaming-card {
+display: grid;
+gap: 6px;
+padding: 16px;
+border-radius: 16px;
+border: 1px solid var(--line);
+background: var(--surface);
+color: inherit;
+text-align: left;
+cursor: pointer;
+}
+.gaming-card:hover { background: var(--surface-2); }
+.gaming-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gaming-badge {
+font-size: 11px;
+font-weight: 700;
+padding: 3px 8px;
+border-radius: 999px;
+background: var(--surface-2);
+border: 1px solid var(--line);
+}
+.gaming-meta { font-size: 11px; color: var(--muted); }
+.gaming-card strong { font: 700 15px/1.3 "Manrope", sans-serif; }
+.gaming-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+.gaming-events { display: grid; gap: 10px; }
+.gaming-event-row {
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 12px 14px;
+border-radius: 14px;
+border: 1px solid var(--line);
+background: var(--surface);
+}
+.gaming-event-date {
+width: 52px;
+height: 52px;
+border-radius: 12px;
+background: var(--surface-2);
+border: 1px solid var(--line);
+display: grid;
+place-content: center;
+text-align: center;
+flex: 0 0 auto;
+}
+.gaming-event-date strong { font: 800 11px/1.1 "Manrope", sans-serif; letter-spacing: 0.04em; }
+.gaming-event-date span { font-size: 11px; color: var(--muted); }
+.gaming-event-info { display: grid; gap: 2px; }
+.gaming-event-info strong { font: 700 14px/1.3 "Manrope", sans-serif; }
+.gaming-event-info span { font-size: 12px; color: var(--muted); }      
