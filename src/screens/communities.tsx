@@ -99,28 +99,138 @@ onClick={() => setCreateOpen(true)}
 
 <section className="gaming-section">
 <div className="gaming-section-head">
-<h4>Game groups</h4>
-<span>{(state.communities ?? []).filter((c) => (((c as { topic?: string; category?: string }).topic || (c as { topic?: string; category?: string }).category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name))).length || 'Featured'}</span>
+<h4>Upcoming events</h4>
+<button type="button" onClick={() => setShowAddEvent((v) => !v)}>
+{showAddEvent ? 'Cancel' : '+ Add event'}
+</button>
 </div>
 
-<div className="gaming-grid">
-{(state.communities ?? [])
-.filter((c) => (((c as { topic?: string; category?: string }).topic || (c as { topic?: string; category?: string }).category || '').toLowerCase().includes('gam') || /ea sports|fc |cod|pubg|mobile|gaming/i.test(c.name)))
-.map((group) => (
-<button
-key={group.id}
-type="button"
-className="gaming-card"
-onClick={() => onOpenCommunity?.(group)}
+{showAddEvent && (
+<form
+className="gaming-event-form"
+onSubmit={async (e) => {
+e.preventDefault()
+if (savingEvent || !evTitle.trim() || !evStartsAt || !evCommunityId) return
+setSavingEvent(true)
+try {
+const created = await createGamingEvent({
+community_id: evCommunityId,
+title: evTitle.trim(),
+starts_at: new Date(evStartsAt).toISOString(),
+location: evLocation.trim() || undefined,
+})
+setEvents((prev) => [...prev, created])
+setEvTitle('')
+setEvStartsAt('')
+setEvLocation('')
+setShowAddEvent(false)
+} finally {
+setSavingEvent(false)
+}
+}}
 >
-<div className="gaming-card-top">
-<span className="gaming-badge">Live feed</span>
-<span className="gaming-meta">{group.member_count ?? 0} members</span>
-</div>
-<strong>{group.name}</strong>
-<p>{group.description || 'Match discussions, clips, and squad invites.'}</p>
-</button>
+<select
+value={evCommunityId}
+onChange={(e) => setEvCommunityId(e.target.value)}
+required
+style={{ backgroundColor: '#1e293b', color: '#ffffff' }}
+>
+<option value="" style={{ backgroundColor: '#1e293b', color: '#ffffff' }}>
+Choose a group...
+</option>
+{(state.communities || []).map((c) => (
+<option key={c.id} value={c.id} style={{ backgroundColor: '#1e293b', color: '#ffffff' }}>
+{c.name}
+</option>
 ))}
+</select>
+<input
+type="text"
+placeholder="Event title"
+value={evTitle}
+onChange={(e) => setEvTitle(e.target.value)}
+required
+/>
+<input
+type="datetime-local"
+value={evStartsAt}
+onChange={(e) => setEvStartsAt(e.target.value)}
+required
+/>
+<input
+type="text"
+placeholder="Lobby / venue (optional)"
+value={evLocation}
+onChange={(e) => setEvLocation(e.target.value)}
+/>
+<button type="submit" disabled={savingEvent}>
+{savingEvent ? 'Saving...' : 'Save event'}
+</button>
+</form>
+)}
+
+<div className="gaming-events">
+{events.length === 0 ? (
+<div className="gaming-event-row">
+<div className="gaming-event-info">
+<span>No upcoming events yet.</span>
+</div>
+</div>
+) : (
+events.map((ev) => {
+const dt = new Date(ev.starts_at)
+const day = dt.toLocaleDateString(undefined, { weekday: 'short' }).toUpperCase()
+const time = dt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+const rsvps = ev.gaming_event_rsvps ?? []
+const isGoing = rsvps.some((r) => r.user_id === myId)
+const groupName = state.communities?.find((c) => c.id === ev.community_id)?.name
+
+return (
+<div key={ev.id} className="gaming-event-row">
+<div className="gaming-event-date">
+<strong>{day}</strong>
+<span>{time}</span>
+</div>
+<div className="gaming-event-info">
+<strong>{ev.title}</strong>
+<span>
+{groupName ? `${groupName}` : ''}
+{groupName && ev.location ? ' • ' : ''}
+{ev.location || ''}
+</span>
+</div>
+<button
+type="button"
+onClick={async () => {
+const goingNow = await toggleEventRsvp(ev.id, isGoing)
+setEvents((prev) =>
+prev.map((item) => {
+if (item.id !== ev.id) return item
+const nextRsvps = goingNow
+? [...(item.gaming_event_rsvps ?? []), { user_id: myId }]
+: (item.gaming_event_rsvps ?? []).filter((r) => r.user_id !== myId)
+return { ...item, gaming_event_rsvps: nextRsvps }
+})
+)
+}}
+>
+{isGoing ? 'Going' : 'RSVP'} ({rsvps.length})
+</button>
+{ev.created_by === myId && (
+<button
+type="button"
+onClick={async () => {
+await deleteGamingEvent(ev.id)
+setEvents((prev) => prev.filter((item) => item.id !== ev.id))
+}}
+>
+Delete
+</button>
+)}
+</div>
+)
+})
+)}
 </div>
 </section>
 
