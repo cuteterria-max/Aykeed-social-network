@@ -157,7 +157,8 @@ export function HomeScreen({ profile: myProfile, myId, unreadCount, navigate, on
         />
       ))}
       {loadingMore && <LoadingBlock label="Loading more…" />}
-        </section>
+<div ref={sentinel} style={{ height: 20 }} />
+</section>
       </main>
       {addStoryOpen && <AddStoryModal myId={myId} onClose={() => setAddStoryOpen(false)} onDone={() => { setAddStoryOpen(false); loadStories() }} showError={show} />}
       {viewingStory && <StoryViewer stories={viewingStory} onClose={() => setViewingStory(null)} onDelete={(id) => { setStories((list) => list.filter((s) => s.id !== id)); setViewingStory(null) }} isMine={myId} />}
