@@ -869,3 +869,38 @@ cursor: pointer;
 grid-template-columns: 1fr;
 }
 }
+.gaming-event-toggle {
+background: rgba(148, 163, 184, 0.16);
+color: #ffffff;
+border: 1px solid rgba(148, 163, 184, 0.3);
+border-radius: 999px;
+padding: 6px 12px;
+font-size: 16px;
+line-height: 1;
+cursor: pointer;
+}
+
+.gaming-event-toggle:hover {
+background: rgba(148, 163, 184, 0.28);
+}
+
+.gaming-event-form button[type="submit"] {
+grid-column: 1 / -1;
+justify-self: end;
+background: #2563eb;
+color: #ffffff;
+border: none;
+border-radius: 10px;
+padding: 10px 20px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.gaming-event-form button[type="submit"]:hover {
+background: #1d4ed8;
+}
+
+.gaming-event-form button[type="submit"]:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+}
