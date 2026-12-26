@@ -154,7 +154,7 @@ return (
 <button type="button" disabled={rsvpBusyId === ev.id} onClick={async () => {
 setRsvpBusyId(ev.id)
 try {
-const goingNow = await toggleGamingEventRsvp(ev.id, myId, isGoing)
+const goingNow = await toggleEventRsvp(ev.id, isGoing)
 const next = goingNow ? [...rsvps.filter((r) => r.user_id !== myId), { user_id: myId, profiles: { full_name: 'You' } }] : rsvps.filter((r) => r.user_id !== myId)
 setEvents((prev) => prev.map((item) => item.id === ev.id ? { ...item, gaming_event_rsvps: next } : item))
 } finally { setRsvpBusyId(null) }
