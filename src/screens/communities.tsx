@@ -190,12 +190,22 @@ const rsvps = ev.gaming_event_rsvps ?? []
 const isGoing = rsvps.some((r) => r.user_id === myId)
 const groupName = state.communities?.find((c) => c.id === ev.community_id)?.name
 
+const attendeeNames = rsvps
+.map((r) => {
+if (r.profiles?.username) return `@${r.profiles.username}`;
+if (r.profiles?.display_name) return r.profiles.display_name;
+if (r.user_id === myId) return 'You';
+return null;
+})
+.filter(Boolean) as string[];
+
 return (
 <div key={ev.id} className="gaming-event-row">
 <div className="gaming-event-date">
 <strong>{day}</strong>
 <span>{time}</span>
 </div>
+
 <div className="gaming-event-info">
 <strong>{ev.title}</strong>
 <span>
@@ -203,37 +213,56 @@ return (
 {groupName && ev.location ? ' • ' : ''}
 {ev.location || ''}
 </span>
+{attendeeNames.length > 0 && (
+<div className="gaming-event-attendees">
+{attendeeNames.map((name, idx) => (
+<span key={idx} className="gaming-attendee-chip">
+{name}
+</span>
+))}
 </div>
+)}
+</div>
+
+<div className="gaming-event-actions">
 <button
 type="button"
+className={`gaming-rsvp-btn ${isGoing ? 'is-going' : ''}`}
 onClick={async () => {
-const goingNow = await toggleEventRsvp(ev.id, isGoing)
+const goingNow = await toggleEventRsvp(ev.id, isGoing);
 setEvents((prev) =>
 prev.map((item) => {
-if (item.id !== ev.id) return item
+if (item.id !== ev.id) return item;
 const nextRsvps = goingNow
-? [...(item.gaming_event_rsvps ?? []), { user_id: myId }]
-: (item.gaming_event_rsvps ?? []).filter((r) => r.user_id !== myId)
-return { ...item, gaming_event_rsvps: nextRsvps }
+? [
+...(item.gaming_event_rsvps ?? []),
+{ user_id: myId, profiles: { display_name: 'You' } },
+]
+: (item.gaming_event_rsvps ?? []).filter((r) => r.user_id !== myId);
+return { ...item, gaming_event_rsvps: nextRsvps };
 })
-)
+);
 }}
 >
 {isGoing ? 'Going' : 'RSVP'} ({rsvps.length})
 </button>
+
 {ev.created_by === myId && (
 <button
 type="button"
+className="gaming-delete-btn"
 onClick={async () => {
-await deleteGamingEvent(ev.id)
-setEvents((prev) => prev.filter((item) => item.id !== ev.id))
+await deleteGamingEvent(ev.id);
+setEvents((prev) => prev.filter((item) => item.id !== ev.id));
 }}
 >
 Delete
 </button>
 )}
 </div>
-)
+</div>
+);
+
 })
 )}
 </div>
