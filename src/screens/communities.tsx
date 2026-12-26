@@ -38,7 +38,7 @@ export function CommunitiesScreen({ myId, onOpenCommunity }: { myId: string; onO
       <main className="screen-content">
         <div className="feed-tabs" role="tablist">
           <button role="tab" aria-selected={tab === 'groups'} className={tab === 'groups' ? 'active' : ''} onClick={() => setTab('groups')}>Groups</button>
-          <button role="tab" aria-selected={tab === 'pages'} className={tab === 'pages' ? 'active' : ''} onClick={() => setTab('pages')}>Pages</button>
+          <button role="tab" aria-selected={tab === 'pages'} className={tab === 'pages' ? 'active' : ''} onClick={() => setTab('pages')}>Gaming Community</button>
         </div>
         <label className="search-box"><Icon name="search" size={20} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search communities by name, topic or city" /></label>
 
