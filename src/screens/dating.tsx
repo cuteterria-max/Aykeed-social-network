@@ -155,6 +155,7 @@ show={show}
 
 {(() => {
 const cardPerson = activeMatch?.other || notificationProfile;
+const safePhotoIndex = cardPerson?.photos?.length ? photoIndex % cardPerson.photos.length : 0;  
 return (
 cardPerson &&
 view !== 'chat' &&
@@ -234,7 +235,7 @@ const cardPerson = activeMatch?.other || notificationProfile;
 if (!cardPerson || view === 'chat' || view === 'matches' || view === 'settings') {
 return null;
 }
-
+const safePhotoIndex = cardPerson?.photos?.length ? photoIndex % cardPerson.photos.length : 0;
 const distValue = cardPerson.distance_km ?? activeMatch?.distance_km ?? activeMatch?.distance;
 const dist =
 typeof distValue === 'number'
@@ -260,17 +261,75 @@ maxHeight: 'calc(100vh - 120px)',
 overflowY: 'auto'
 }}
 >
-{cardPerson.photos?.[0] ? (
+cardPerson.photos?.length > 0 ? (
+<div style={{ position: 'relative', width: '100%', height: 340 }}>
 <img
-src={cardPerson.photos[0]}
+src={cardPerson.photos[safePhotoIndex] || cardPerson.photos[0]}
 alt={cardPerson.first_name || 'Match'}
 style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
 />
+{cardPerson.photos.length > 1 && (
+<>
+<div
+style={{
+position: 'absolute',
+top: 10,
+left: 12,
+right: 12,
+display: 'flex',
+gap: 4,
+pointerEvents: 'none',
+}}
+>
+{cardPerson.photos.map((_: string, idx: number) => (
+<div
+key={idx}
+style={{
+flex: 1,
+height: 3,
+borderRadius: 999,
+background:
+idx === safePhotoIndex ? '#5EEAD4' : 'rgba(255, 255, 255, 0.35)',
+}}
+/>
+))}
+</div>
+<button
+type="button"
+onClick={(e) => {
+e.stopPropagation();
+setPhotoIndex((prev) => (prev + 1) % cardPerson.photos.length);
+}}
+aria-label="Next photo"
+style={{
+position: 'absolute',
+left: 12,
+top: '50%',
+transform: 'translateY(-50%)',
+width: 36,
+height: 36,
+borderRadius: '50%',
+border: '1px solid rgba(255, 255, 255, 0.25)',
+background: 'rgba(15, 23, 42, 0.65)',
+color: '#FFFFFF',
+display: 'flex',
+alignItems: 'center',
+justifyContent: 'center',
+cursor: 'pointer',
+zIndex: 2,
+}}
+>
+›
+</button>
+</>
+)}
+</div>
 ) : (
 <div style={{ padding: 32, textAlign: 'center' }}>
 <Avatar src={undefined} name={cardPerson.first_name} size={120} />
 </div>
 )}
+
 <div style={{ padding: '16px 18px 20px' }}>
 {/* Name & Age */}
 <h2
@@ -398,6 +457,7 @@ function DiscoverView({
   const [exiting, setExiting] = useState<{ id: string; dir: 'left' | 'right' } | null>(null)
   const [matchPreview, setMatchPreview] = useState<{ match: DatingMatch } | null>(null)
   const [prefOpen, setPrefOpen] = useState(false)
+  const [photoIndex, setPhotoIndex] = useState(0)
   const busy = useRef(false)
 
   const minAge = 18
