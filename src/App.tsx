@@ -212,13 +212,14 @@ navigate('community-detail')
             myProfile={profile}
             onOpenProfile={openProfile}
             onOpenCommunity={openCommunity}
-            onOpenDating={() => { setDatingOpen(true); window.scrollTo({ top: 0 }) }}
+            onOpenDating={() => { localStorage.setItem('datingOpen', '1'); setDatingOpen(true); window.scrollTo({ top: 0 }) }}
           />
         )}
         {screen === 'explore' && datingOpen && (
           <DatingScreen
 myId={userId}
 onBack={() => {
+ localStorage.removeItem('datingOpen') 
 setDatingOpen(false)
 setPendingDatingNotification(null)
 window.scrollTo({ top: 0 })
