@@ -100,8 +100,13 @@ onClick={() => setCreateOpen(true)}
 <section className="gaming-section">
 <div className="gaming-section-head">
 <h4>Upcoming events</h4>
-<button type="button" onClick={() => setShowAddEvent((v) => !v)}>
-{showAddEvent ? 'Cancel' : '+ Add event'}
+<button
+type="button"
+className="gaming-event-toggle"
+onClick={() => setShowAddEvent((v) => !v)}
+aria-label={showAddEvent ? 'Close event form' : 'Add event'}
+>
+{showAddEvent ? '×' : '+ Add event'}
 </button>
 </div>
 
