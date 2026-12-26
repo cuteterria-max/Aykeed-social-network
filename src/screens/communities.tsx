@@ -3,7 +3,7 @@ import { Icon } from '../lib/icons'
 import { supabase, type Community, type Profile, type CommunityPost, type CommunityMember, type JoinRequest } from '../lib/supabase'
 import { uploadToMediaBucket, timeAgo } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
-import { fetchUpcomingEvents, createGamingEvent, toggleEventRsvp, type GamingEvent } from '../lib/gamingEvents'
+import { fetchUpcomingEvents, createGamingEvent, toggleEventRsvp, deleteGamingEvent, type GamingEvent } from '../lib/gamingEvents'
 
 const CATEGORIES = ['general', 'sports', 'gaming', 'music', 'food', 'technology', 'business', 'art', 'travel', 'education', 'health', 'other']
 
