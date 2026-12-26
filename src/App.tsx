@@ -39,15 +39,17 @@ return localStorage.getItem('datingOpen') === '1'
   const [viewingProfileId, setViewingProfileId] = useState<string | null>(null)
   const [activePostId, setActivePostId] = useState<string | null>(null)
   const [activeChat, setActiveChat] = useState<Conversation | null>(null)
+  const didHydrateChat = useRef(false)
   const { show, node } = useToast()
   const { unreadCount, refreshUnread } = useUnreadNotifications(Boolean(userId))
   useEffect(() => {
+if (!didHydrateChat.current) return
 if (activeChat) {
-localStorage.setItem('activeChat', JSON.stringify(activeChat));
+localStorage.setItem('activeChat', JSON.stringify(activeChat))
 } else if (screen !== 'chat') {
-localStorage.removeItem('activeChat');
+localStorage.removeItem('activeChat')
 }
-}, [activeChat, screen]);
+}, [activeChat, screen])
   // Sync navigation state with URL so refresh & Back button work
 
   useEffect(() => {
@@ -65,6 +67,7 @@ setActiveChat(JSON.parse(savedChat));
 localStorage.removeItem('activeChat');
 }
 }
+ didHydrateChat.current = true   
     if (urlProfile) setViewingProfileId(urlProfile)
     if (urlPost) setActivePostId(urlPost)
  if (urlDating === '1' || (localStorage.getItem('datingOpen') === '1' && !urlScreen)) {
