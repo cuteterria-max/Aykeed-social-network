@@ -46,11 +46,21 @@ location?: string;
 const { data: { user } } = await supabase.auth.getUser();
 if (!user) throw new Error('You must be signed in to create an event.');
 
+const payload: Record<string, unknown> = {
+title: input.title,
+starts_at: input.starts_at,
+created_by: user.id,
+};
+if (input.community_id) payload.community_id = input.community_id;
+if (input.description?.trim()) payload.description = input.description.trim();
+if (input.location?.trim()) payload.location = input.location.trim();
+
 const { data, error } = await supabase
 .from('gaming_events')
-.insert({ ...input, created_by: user.id })
+.insert(payload)
 .select()
 .single();
+
 
 if (error) throw error;
 return data as GamingEvent;
