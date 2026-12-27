@@ -55,12 +55,34 @@ useEffect(() => {
 setPhotoIndex(0);
 }, [activeMatch?.other?.user_id, notificationProfile?.user_id]);
 
-  useEffect(() => {
-    fetchMyDatingProfile(myId).then((p) => {
-      setMyDating(p)
-      setLoaded(true)
-    })
-  }, [myId])
+ useEffect(() => {
+let cancelled = false
+
+const loadProfile = async () => {
+try {
+const p = await fetchMyDatingProfile(myId)
+if (!cancelled) {
+setMyDating(p)
+}
+} catch (error) {
+console.error('Failed to load dating profile:', error)
+if (!cancelled) {
+setMyDating(null)
+}
+} finally {
+if (!cancelled) {
+setLoaded(true)
+}
+}
+}
+
+setLoaded(false)
+loadProfile()
+
+return () => {
+cancelled = true
+}
+}, [myId])
 
   const saveProfile = (p: DatingProfile | null) => setMyDating(p)
   useEffect(() => {
