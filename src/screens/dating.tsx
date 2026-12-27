@@ -205,7 +205,15 @@ onDeleted={() => { saveProfile(null); setView('discover'); }}
 show={show}
 />
 )}
-
+{view === 'profile' && (
+<DatingSettings
+profile={myDating}
+onBack={() => setView('discover')}
+onSaved={saveProfile}
+onDeleted={() => { saveProfile(null); setView('discover'); }}
+show={show}
+/>
+)}
 {(() => {
 const cardPerson = activeMatch?.other || notificationProfile;
 return (
@@ -284,7 +292,7 @@ boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
 })()}
 {(() => {
 const cardPerson = activeMatch?.other || notificationProfile;
-if (!cardPerson || view === 'chat' || view === 'matches' || view === 'settings') {
+if (!cardPerson || view === 'chat' || view === 'matches' || view === 'settings' || view === 'profile') {
 return null;
 }
 const safePhotoIndex = cardPerson?.photos?.length ? photoIndex % cardPerson.photos.length : 0;
