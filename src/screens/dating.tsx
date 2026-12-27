@@ -205,25 +205,6 @@ onDeleted={() => { saveProfile(null); setView('discover'); }}
 show={show}
 />
 )}
-{view === 'profile' && (
-<div className="dating-shell">
-<PageHeader
-title="Create dating profile"
-subtitle="Set up your dating profile"
-onBack={() => setView('discover')}
-/>
-<main className="screen-content">
-<p>Your profile is not set up yet. Complete your details to continue.</p>
-<button
-type="button"
-className="dating-primary"
-onClick={() => setView('discover')}
->
-Back to Dating
-</button>
-</main>
-</div>
-)}
 {(() => {
 const cardPerson = activeMatch?.other || notificationProfile;
 return (
