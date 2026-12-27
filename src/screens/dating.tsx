@@ -33,13 +33,7 @@ actor_id: string | null
 conversation_id: string | null
 } | null
 }) {
- const [view, setView] = useState<DatingView>('discover')
-const saved = localStorage.getItem('datingView') as DatingView | null
-return saved && ['discover', 'matches', 'chat', 'profile', 'settings'].includes(saved)
-
-? saved
-: 'discover'
-})
+const [view, setView] = useState<DatingView>('discover')
   const [myDating, setMyDating] = useState<DatingProfile | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [matchCelebration, setMatchCelebration] = useState<DatingMatch | null>(null)
