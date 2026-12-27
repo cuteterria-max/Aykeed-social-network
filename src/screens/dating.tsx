@@ -180,7 +180,10 @@ cancelled = true;
           myId={myId}
           myDating={myDating}
           onBack={onBack}
-          onOpenProfileEditor={() => setView('profile')}
+          onOpenProfileEditor={() => {
+console.log('CREATE PROFILE BUTTON CLICKED')
+setView('profile')
+}}
           onOpenSettings={() => setView('settings')}
           onOpenMatches={() => setView('matches')}
           onMatch={(m) => setMatchCelebration(m)}
