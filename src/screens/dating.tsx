@@ -205,6 +205,18 @@ onDeleted={() => { saveProfile(null); setView('discover'); }}
 show={show}
 />
 )}
+{view === 'profile' && (
+<ProfileEditor
+myId={myId}
+profile={myDating}
+onBack={() => setView('discover')}
+onSaved={(p) => {
+saveProfile(p)
+setView('discover')
+}}
+show={show}
+/>
+)}      
 {(() => {
 const cardPerson = activeMatch?.other || notificationProfile;
 return (
