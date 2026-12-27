@@ -222,17 +222,15 @@ show={show}
 />
 )}
 {view === 'profile' && (
-<ProfileEditor
-myId={myId}
-profile={myDating}
-onBack={() => setView('discover')}
-onSaved={(p) => {
-saveProfile(p)
-setView('discover')
-}}
-show={show}
-/>
-)}      
+<div style={{ padding: 24, color: '#ffffff' }}>
+<h2>Create Dating Profile</h2>
+<p>The profile screen is opening.</p>
+<button onClick={() => setView('discover')}>
+Back to Dating
+</button>
+</div>
+)}
+
 {(() => {
 const cardPerson = activeMatch?.other || notificationProfile;
 return (
