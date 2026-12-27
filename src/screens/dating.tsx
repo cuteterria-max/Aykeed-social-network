@@ -598,7 +598,15 @@ function DiscoverView({
               Dating is strictly for people 18 and over. Only users who opt in
               appear here, and you can pause or delete your dating profile at any time.
             </p>
-            <button className="dating-primary" onClick={onOpenProfileEditor}>Create dating profile</button>
+           <button
+className="dating-primary"
+onClick={() => {
+console.log('BUTTON WORKING')
+onOpenProfileEditor()
+}}
+>
+Create dating profile
+</button>
           </div>
         </main>
       </>
