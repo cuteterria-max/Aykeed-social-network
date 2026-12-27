@@ -225,13 +225,16 @@ show={show}
 />
 )}
 {view === 'profile' && (
-<div style={{ padding: 24, color: '#ffffff' }}>
-<h2>Create Dating Profile</h2>
-<p>The profile screen is opening.</p>
-<button onClick={() => setView('discover')}>
-Back to Dating
-</button>
-</div>
+<ProfileEditor
+myId={myId}
+profile={myDating}
+onBack={() => setView('discover')}
+onSaved={(p) => {
+saveProfile(p)
+setView('discover')
+}}
+show={show}
+/>
 )}
 
 {(() => {
