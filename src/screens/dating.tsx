@@ -175,6 +175,9 @@ cancelled = true;
   return (
     <div className="dating-shell">
       {node}
+     <div style={{padding: 10, background: 'yellow', color: 'black'}}>
+Dating view: {view} | Loaded: {String(loaded)}
+</div> 
       {view === 'discover' && (
         <DiscoverView
           myId={myId}
