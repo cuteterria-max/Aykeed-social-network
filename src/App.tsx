@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { AuthProvider, useAuth } from './lib/auth'
 import { supabase, type Conversation, type Community, type Notification } from './lib/supabase'
-import { BottomNav, useToast } from './components/shared'
+import { BottomNav, useToast, ScreenErrorBoundary } from './components/shared'
 import { LoginScreen, CreateAccountScreen, ForgotPasswordScreen, VerifyEmailScreen, type AuthView } from './screens/auth'
 import { HomeScreen } from './screens/home'
 import { ExploreScreen } from './screens/explore'
@@ -238,16 +238,18 @@ navigate('community-detail')
           />
         )}
         {screen === 'explore' && datingOpen && (
-          <DatingScreen
+          <ScreenErrorBoundary>
+            <DatingScreen
 myId={userId}
 onBack={() => {
- localStorage.removeItem('datingOpen') 
+ localStorage.removeItem('datingOpen')
 setDatingOpen(false)
 setPendingDatingNotification(null)
 window.scrollTo({ top: 0 })
 }}
 notification={pendingDatingNotification}
 />
+          </ScreenErrorBoundary>
         )}
         {screen === 'communities' && (
           <CommunitiesScreen myId={userId} onOpenCommunity={openCommunity} />

@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from 'react'
+import { Component, useState, useEffect, type ReactNode } from 'react'
 import type { IconName } from '../lib/icons'
 import { Icon } from '../lib/icons'
 import type { Profile } from '../lib/supabase'
@@ -115,6 +115,33 @@ export function useToast() {
   }
   const node = toast ? <div className={`toast ${toast.kind}`}>{toast.message}</div> : null
   return { show, node }
+}
+
+export class ScreenErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+
+  componentDidCatch(error: Error, info: { componentStack?: string | null }) {
+    console.error('Screen crashed:', error, info.componentStack)
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="state-block error" style={{ margin: '40px 16px' }}>
+          <p style={{ fontWeight: 700 }}>This screen hit an error.</p>
+          <p style={{ fontSize: 12, wordBreak: 'break-word', color: '#f87171' }}>
+            {this.state.error.message}
+          </p>
+          <button onClick={() => { this.setState({ error: null }) }}>Try again</button>
+        </div>
+      )
+    }
+    return this.props.children
+  }
 }
 
 export type Screen =
