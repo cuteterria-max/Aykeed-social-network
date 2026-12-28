@@ -193,7 +193,7 @@ show={show}
 {(() => {
 const cardPerson = activeMatch?.other || notificationProfile;
 return (
-ardPerson &&
+cardPerson &&
 view !== 'chat' &&
 view !== 'matches' &&
 view !== 'settings' &&
