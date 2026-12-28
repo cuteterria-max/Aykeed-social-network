@@ -130,6 +130,7 @@ openNotification()
 
   return (
     <div className="dating-shell">
+      <div style={{ background: 'red', color: 'white', padding: 8 }}>DEBUG: {view}</div>
       {node} 
       {view === 'discover' && (
         <DiscoverView
