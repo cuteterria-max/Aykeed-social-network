@@ -23,6 +23,9 @@ const TYPE_COLOR: Record<Notification['type'], string> = {
   follow: 'purple',
   message: 'green',
   community: 'orange',
+  dating_like: 'pink',
+  dating_message: 'green',
+  dating_match: 'pink',
 }
 
 export function notificationText(notification: Notification): string {

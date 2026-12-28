@@ -9,7 +9,7 @@ import {
   fetchMatches, fetchDatingMessages, sendDatingMessage,
 } from '../lib/dating'
 
-type DatingView = 'discover' | 'matches' | 'chat' | 'profile' | 'settings'
+type DatingView = 'discover' | 'matches' | 'chat' | 'profile' | 'profile-view' | 'settings'
 
 const INTENTIONS: Record<DatingProfile['intentions'], string> = {
   relationship: 'Looking for a relationship',
@@ -180,10 +180,7 @@ cancelled = true;
           myId={myId}
           myDating={myDating}
           onBack={onBack}
-          onOpenProfileEditor={() => {
-console.log('CREATE PROFILE BUTTON CLICKED')
-setView('profile')
-}}
+          onOpenProfileEditor={() => setView('profile')}
           onOpenSettings={() => setView('settings')}
           onOpenMatches={() => setView('matches')}
           onMatch={(m) => setMatchCelebration(m)}
@@ -319,15 +316,11 @@ if (!cardPerson || view === 'chat' || view === 'matches' || view === 'settings' 
 return null;
 }
 const safePhotoIndex = cardPerson?.photos?.length ? photoIndex % cardPerson.photos.length : 0;
-const distValue = cardPerson.distance_km ?? activeMatch?.distance_km ?? activeMatch?.distance;
+const distValue = cardPerson.distance_km;
 const dist =
 typeof distValue === 'number'
 ? distValue
-: typeof distValue === 'string' && distValue.trim() !== ''
-? Number(distValue)
 : NaN;
-
-const bio = (cardPerson.bio ?? cardPerson.about ?? cardPerson.tagline)?.trim();
 
 return (
 <div
@@ -574,13 +567,7 @@ function DiscoverView({
         user_a: myId,
         user_b: target.user_id,
         created_at: new Date().toISOString(),
-        other: {
-          user_id: target.user_id,
-          first_name: target.first_name,
-          birth_date: target.birth_date,
-          photos: target.photos,
-          city: target.city,
-        },
+        other: target,
       })
     }
   }
@@ -600,10 +587,7 @@ function DiscoverView({
             </p>
            <button
 className="dating-primary"
-onClick={() => {
-console.log('BUTTON WORKING')
-onOpenProfileEditor()
-}}
+onClick={onOpenProfileEditor}
 >
 Create dating profile
 </button>
@@ -1023,11 +1007,6 @@ setError(
     ? 'Dating is strictly 18+. Please check your date of birth.'
     : message
 )
-  setError(
-    message.includes('18')
-      ? 'Dating is strictly 18+. Please check your date of birth.'
-      : message
-  )
 
   setSaving(false)
   return
