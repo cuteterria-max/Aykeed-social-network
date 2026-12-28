@@ -34,7 +34,6 @@ conversation_id: string | null
 } | null
 }) {
 const [view, setView] = useState<DatingView>('discover')
-  console.log('DatingScreen', { view, myDating });
   const [myDating, setMyDating] = useState<DatingProfile | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [matchCelebration, setMatchCelebration] = useState<DatingMatch | null>(null)
