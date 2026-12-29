@@ -1163,7 +1163,7 @@ return (
 <PageHeader title="Dating settings" subtitle="Preferences, privacy & account" onBack={onBack} />
 <main className="screen-content" style={{ paddingBottom: 32 }}>
 {/* -------- Edit Dating Profile -------- */}
-<p style={{ ...settingsSectionLabel, marginTop: 4 }}>Edit dating profile</p>
+{/*<p style={{ ...settingsSectionLabel, marginTop: 4 }}>Edit dating profile</p>
 <div style={{ ...settingsCard, padding: 16, display: 'flex', flexDirection: 'column', gap: 14 }}>
 <div>
 <label style={{ display: 'block', fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: 6 }}>
@@ -1407,7 +1407,7 @@ cursor: busy || uploadingPhoto ? 'not-allowed' : 'pointer',
 >
 {busy ? 'Saving…' : 'Save Changes'}
 </button>
-</div>
+</div> */}
 
 {/* -------- Discovery Preferences (unchanged) -------- */}
 <p style={settingsSectionLabel}>Discovery preferences</p>
