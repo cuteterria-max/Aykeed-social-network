@@ -144,16 +144,6 @@ openNotification()
   return (
     <div className="dating-shell">
       {node}
-      <div style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 9999, pointerEvents: 'none' }}>
-        {debugClicked && (
-          <div style={{ background: '#facc15', color: '#000', padding: '6px 10px', fontSize: 12, fontWeight: 700 }}>
-          </div>
-        )}
-        {view === 'profile' && (
-          <div style={{ background: '#fb923c', color: '#000', padding: '6px 10px', fontSize: 12, fontWeight: 700 }}>
-          </div>
-        )}
-      </div>
       {view === 'discover' && (
         <DiscoverView
           myId={myId}
