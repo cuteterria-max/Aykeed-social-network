@@ -11,7 +11,7 @@ export function CreateScreen({ profile, myId, onBack, onPublished }: {
   onPublished: () => void
 }) {
   const [caption, setCaption] = useState('')
-  const [audience] = useState<'local' | 'worldwide'>('worldwide')
+  const [audience, setAudience] = useState<'local' | 'worldwide' | 'both'>('both')
   const [files, setFiles] = useState<File[]>([])
   const [locationChoice, setLocationChoice] = useState<'auto' | 'custom'>('auto')
   const [shareLocation, setShareLocation] = useState(true)
@@ -34,6 +34,10 @@ export function CreateScreen({ profile, myId, onBack, onPublished }: {
   const publish = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!caption.trim()) return
+    if (audience !== 'worldwide' && (!shareLocation || !city)) {
+  show('Turn on location and set your city to post locally')
+  return
+}
     setPublishing(true)
     const { data: post, error: postError } = await supabase
       .from('posts')
@@ -100,7 +104,26 @@ export function CreateScreen({ profile, myId, onBack, onPublished }: {
               <button type="button" className={shareLocation ? 'toggle on' : 'toggle'} onClick={() => setShareLocation(!shareLocation)} aria-pressed={shareLocation} aria-label="Toggle post location sharing"><span /></button>
             </div>
           </section>
-          
+          <section className="form-section">
+  <p className="eyebrow">WHO CAN SEE THIS?</p>
+  <div style={{ display: 'flex', gap: 8 }}>
+    {(['local', 'worldwide', 'both'] as const).map((option) => (
+      <button
+        key={option}
+        type="button"
+        onClick={() => setAudience(option)}
+        aria-pressed={audience === option}
+        style={{
+          flex: 1, padding: 12, borderRadius: 10, border: '1px solid #888',
+          background: audience === option ? '#2563eb' : 'transparent',
+          color: audience === option ? '#fff' : 'inherit',
+        }}
+      >
+        {option === 'local' ? 'Local' : option === 'worldwide' ? 'Worldwide' : 'Both'}
+      </button>
+    ))}
+  </div>
+</section>
           <button className="publish-button" type="submit" disabled={publishing || !caption.trim()}>
             {publishing ? 'Publishing…' : <>Publish post <Icon name="send" size={19} /></>}
           </button>
