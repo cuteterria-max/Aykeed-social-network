@@ -64,11 +64,12 @@ export async function fetchPosts(options: {
     // opted into location-based discovery, and from public accounts.
     if (city) query = query.eq('city', city)
     else query = query.eq('city', '___no-city-set___')
-    query = query.eq('audience', 'local')
+    query = query.in('audience', ['local', 'both'])
     query = query.eq('share_location', true)
     query = query.eq('profiles.visibility', 'public')
   } else {
     // Worldwide feed: everything public regardless of where it was posted.
+    query = query.in('audience', ['worldwide', 'both'])
     query = query.eq('profiles.visibility', 'public')
   }
 
