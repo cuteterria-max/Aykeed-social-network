@@ -149,7 +149,7 @@ openNotification()
           myId={myId}
           myDating={myDating}
           onBack={onBack}
-          onOpenProfileEditor={() => { setDebugClicked(true); setView('profile') }}
+          nOpenProfileEditor={() => { console.log('[Dating] open profile editor'); setView('profile'); }}
           onOpenSettings={() => setView('settings')}
           onOpenMatches={() => setView('matches')}
           onMatch={(m) => setMatchCelebration(m)}
