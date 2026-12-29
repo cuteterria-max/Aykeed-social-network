@@ -144,34 +144,18 @@ openNotification()
           </div>
         )}
       </div>
-     {view === 'discover' && (
-<DiscoverView
-myId={myId}
-myDating={myDating}
-onBack={onBack}
-onOpenProfileEditor={() => { setDebugClicked(true); setView('profile') }}
-onOpenSettings={() => setView('settings')}
-onOpenMatches={() => setView('matches')}
-onMatch={(m) => setMatchCelebration(m)}
-show={show}
-/>
-)}
-
-{view === 'profile' && myDating && (
-<ProfileEditor
-myId={myId}
-profile={myDating}
-onBack={() => {
-setDebugClicked(false);
-setView('discover');
-}}
-onSaved={(p) => {
-saveProfile(p);
-setView('discover');
-}}
-show={show}
-/>
-)}
+      {view === 'discover' && (
+        <DiscoverView
+          myId={myId}
+          myDating={myDating}
+          onBack={onBack}
+          onOpenProfileEditor={() => { setDebugClicked(true); setView('profile') }}
+          onOpenSettings={() => setView('settings')}
+          onOpenMatches={() => setView('matches')}
+          onMatch={(m) => setMatchCelebration(m)}
+          show={show}
+        />
+      )}
       {view === 'matches' && (
 <>
 
@@ -1423,7 +1407,7 @@ cursor: busy || uploadingPhoto ? 'not-allowed' : 'pointer',
 >
 {busy ? 'Saving…' : 'Save Changes'}
 </button>
-</div>
+</div> */}
 
 {/* -------- Discovery Preferences (unchanged) -------- */}
 <p style={settingsSectionLabel}>Discovery preferences</p>
