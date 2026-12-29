@@ -1,3 +1,4 @@
+import { Component, type ReactNode } from 'react'
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { supabase } from '../lib/supabase'
 import { Icon } from '../lib/icons'
@@ -8,7 +9,18 @@ import {
   ageFromBirthDate, fetchMyDatingProfile, fetchDiscovery, swipe,
   fetchMatches, fetchDatingMessages, sendDatingMessage,
 } from '../lib/dating'
-
+class Trap extends Component<{ children: ReactNode }, { message: string }> {
+state = { message: '' }
+static getDerivedStateFromError(error: Error) {
+return { message: String(error.stack || error) }
+}
+render() {
+if (this.state.message) {
+return <pre style={{ color: 'red', whiteSpace: 'pre-wrap', padding: 16 }}>{this.state.message}</pre>
+}
+return this.props.children
+}
+}
 type DatingView = 'discover' | 'matches' | 'chat' | 'profile' | 'profile-view' | 'settings'
 
 const INTENTIONS: Record<DatingProfile['intentions'], string> = {
@@ -191,6 +203,8 @@ show={show}
 />
 )}
 {view === 'profile' && (
+{view === 'profile' && (
+<Trap>
 <ProfileEditor
 myId={myId}
 profile={myDating}
@@ -201,6 +215,7 @@ setView('discover')
 }}
 show={show}
 />
+</Trap>
 )}
 
 {(() => {
