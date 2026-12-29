@@ -1009,13 +1009,14 @@ setError(
           <label className="auth-field"><span>First name</span><input value={firstName} onChange={(e) => setFirstName(e.target.value)} maxLength={40} /></label>
           <label className="auth-field"><span>Date of birth (18+ only)</span><input type="date" value={birthDate} max={maxBirthStr} onChange={(e) => setBirthDate(e.target.value)} /></label>
 
-          <div className="audience-options">
-            {GENDERS.map((g) => (
-              <button type="button" key={g.value} className={gender === g.value ? 'selected' : ''} onClick={() => setGender(g.value)}>
-                <span><strong>{g.label}</strong><small>My gender</small></span>
-              </button>
-            ))}
-          </div>
+          <label className="auth-field">
+<span>Gender</span>
+<select value={gender} onChange={(e) => setGender(e.target.value as DatingProfile['gender'])}>
+<option value="woman">Woman</option>
+<option value="man">Man</option>
+<option value="other">Other</option>
+</select>
+</label>
 
           <label className="auth-field">
             <span>Show me</span>
