@@ -1046,8 +1046,6 @@ setError(
           </button>
           <p className="field-hint">By creating a dating profile you confirm you are 18 or older. Your profile is separate from your social account.</p>
         </form>
-        <div style={{ background: '#4ade80', color: '#000', padding: '6px 10px', fontSize: 12, fontWeight: 700 }}>
-        </div>
       </main>
     </>
   )
