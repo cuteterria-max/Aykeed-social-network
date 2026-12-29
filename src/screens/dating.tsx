@@ -190,13 +190,17 @@ onDeleted={() => { saveProfile(null); setView('discover'); }}
 show={show}
 />
 )}
-{view === 'profile' && (
+{(view === 'profile' || (!myDating && debugClicked)) && (
 <ProfileEditor
 myId={myId}
 profile={myDating}
-onBack={() => setView('discover')}
+onBack={() => {
+setDebugClicked(false)
+setView('discover')
+}}
 onSaved={(p) => {
 saveProfile(p)
+setDebugClicked(false)
 setView('discover')
 }}
 show={show}
