@@ -44,18 +44,12 @@ export function ageFromBirthDate(birthDate: string): number {
 }
 
 export async function fetchMyDatingProfile(userId: string): Promise<DatingProfile | null> {
-const { data, error } = await supabase
-.from('dating_profiles')
-.select('*')
-.eq('user_id', userId)
-.maybeSingle()
-
-if (error) {
-console.error('Dating profile fetch failed:', error.message)
-throw error
-}
-
-return (data as unknown as DatingProfile) || null
+  const { data } = await supabase
+    .from('dating_profiles')
+    .select('*')
+    .eq('user_id', userId)
+    .maybeSingle()
+  return (data as unknown as DatingProfile) || null
 }
 
 export async function fetchDiscovery(
