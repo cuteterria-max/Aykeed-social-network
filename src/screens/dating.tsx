@@ -1043,7 +1043,7 @@ setError(
           </label>
 
           <label className="auth-field"><span>City</span><input value={city} onChange={(e) => setCity(e.target.value)} maxLength={60} /></label>
-          <label className="auth-field"><span>Bio</span><textarea className="story-caption" value={bio} onChange={(e) => setBio(e.target.value)} maxLength={500} placeholder="A short introduction…" /></label>
+          <label className="auth-field"><span>Bio</span><textarea className="story-caption" style={{ position: 'static' }} value={bio} onChange={(e) => setBio(e.target.value)} maxLength={500} placeholder="A short introduction…" /></label>
           <label className="auth-field"><span>Interests (comma separated)</span><input value={interests} onChange={(e) => setInterests(e.target.value)} placeholder="hiking, coffee, jazz" /></label>
 
           <label className="auth-field">
