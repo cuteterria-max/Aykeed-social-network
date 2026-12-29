@@ -1407,7 +1407,7 @@ cursor: busy || uploadingPhoto ? 'not-allowed' : 'pointer',
 >
 {busy ? 'Saving…' : 'Save Changes'}
 </button>
-</div> */}
+</div>
 
 {/* -------- Discovery Preferences (unchanged) -------- */}
 <p style={settingsSectionLabel}>Discovery preferences</p>
