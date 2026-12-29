@@ -147,12 +147,10 @@ openNotification()
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 9999, pointerEvents: 'none' }}>
         {debugClicked && (
           <div style={{ background: '#facc15', color: '#000', padding: '6px 10px', fontSize: 12, fontWeight: 700 }}>
-            DEBUG 1 — Create button WAS clicked
           </div>
         )}
         {view === 'profile' && (
           <div style={{ background: '#fb923c', color: '#000', padding: '6px 10px', fontSize: 12, fontWeight: 700 }}>
-            DEBUG 2 — view is now "profile", ProfileEditor should mount
           </div>
         )}
       </div>
@@ -1000,9 +998,6 @@ setError(
   return (
     <>
       <PageHeader title={profile ? 'Edit dating profile' : 'Create dating profile'} subtitle="18+ only" onBack={onBack} />
-      <div style={{ background: '#facc15', color: '#000', padding: '6px 10px', fontSize: 12, fontWeight: 700 }}>
-        DEBUG 3 — ProfileEditor mounted (profile prop is {profile ? 'existing profile' : 'null — new user'})
-      </div>
       <main className="screen-content">
         <form className="dating-form" onSubmit={submit}>
           <div className="dating-photo-grid">
@@ -1062,7 +1057,6 @@ setError(
           <p className="field-hint">By creating a dating profile you confirm you are 18 or older. Your profile is separate from your social account.</p>
         </form>
         <div style={{ background: '#4ade80', color: '#000', padding: '6px 10px', fontSize: 12, fontWeight: 700 }}>
-          DEBUG 4 — form fully rendered. If you see this but no form fields above it, the content is being hidden by page layout, not by a crash.
         </div>
       </main>
     </>
