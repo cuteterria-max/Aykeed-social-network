@@ -1099,3 +1099,8 @@ gap: 6px;
 align-items: stretch;
 flex-shrink: 0;
 }
+.dating-card-info .dating-card-city { color: rgba(255,255,255,.78); }
+.dating-card-city svg { color: #5EEAD4; }
+.dating-card-info .dating-chips span { padding: 5px 12px; border-radius: 999px; color: #F0FDFA; background: rgba(94,234,212,.12); border: 1px solid rgba(94,234,212,.45); font-weight: 600; text-transform: capitalize; }
+.dating-card-info .dating-card-intent { border-top: 1px solid rgba(255,255,255,.12); padding-top: 12px; margin-top: 14px; color: rgba(255,255,255,.86); }
+.dating-card-intent svg { color: #FB7185; }
