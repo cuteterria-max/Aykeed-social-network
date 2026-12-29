@@ -203,7 +203,6 @@ show={show}
 />
 )}
 {view === 'profile' && (
-{view === 'profile' && (
 <Trap>
 <ProfileEditor
 myId={myId}
