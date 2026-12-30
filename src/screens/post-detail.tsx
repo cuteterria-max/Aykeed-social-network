@@ -93,7 +93,7 @@ useEffect(() => {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'likes' }, refresh)
     .subscribe();
   return () => { supabase.removeChannel(channel); };
-}, [postId, myId, loadComments]);s
+}, [postId, myId, loadComments]);
   const handleLike = async () => {
   if (likeBusy) return;
 
