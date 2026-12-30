@@ -74,7 +74,7 @@ export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
   useEffect(() => {
     const channel = supabase
       .channel('messages-screen')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, () => {
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, () => {
         load()
         onRefreshUnread()
       })
@@ -228,7 +228,7 @@ export function ChatScreen({ conversation, myId, onBack, onRefreshUnread }: {
     const channel = supabase
       .channel(`chat-${conversation.id}`)
       .on('postgres_changes', {
-        event: 'INSERT',
+        event: '*',
         schema: 'public',
         table: 'messages',
         filter: `conversation_id=eq.${conversation.id}`,
