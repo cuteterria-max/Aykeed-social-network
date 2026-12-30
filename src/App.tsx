@@ -126,7 +126,15 @@ setScreen('explore')
       setAuthView('login')
     }
   }, [])
+const homeScroll = useRef(0)
 
+useEffect(() => {
+  if (screen === 'home') {
+    const timer = setTimeout(() => window.scrollTo(0, homeScroll.current), 50)
+    return () => clearTimeout(timer)
+  }
+  if (screen !== 'post-detail' && screen !== 'profile') homeScroll.current = 0
+}, [screen])
   const navigate = (next: Screen) => {
     setScreen(next)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -204,21 +212,27 @@ navigate('community-detail')
     <div className="app-canvas">
       <div className="phone-shell">
         {node}
-        {screen === 'home' && (
-          <HomeScreen
-            profile={profile}
-            myId={userId}
-            unreadCount={unreadCount}
-            navigate={(next) => navigate(next)}
-            onOpenProfile={openProfile}
-            onRefreshProfile={refreshProfile}
-         onOpenPost={(postId) => {
-                setActivePostId(postId)
-                setScreen('post-detail')
-              }}
-   
-          />
-        )}
+       {['home', 'post-detail', 'profile'].includes(screen) && (
+  <div style={{ display: screen === 'home' ? 'contents' : 'none' }}>
+    <HomeScreen
+      profile={profile}
+      myId={userId}
+      unreadCount={unreadCount}
+      navigate={(next) => navigate(next)}
+      onRefreshProfile={refreshProfile}
+      onOpenProfile={(id) => {
+        if (screen === 'home') homeScroll.current = window.scrollY
+        openProfile(id)
+      }}
+      onOpenPost={(postId) => {
+        homeScroll.current = window.scrollY
+        setActivePostId(postId)
+        setScreen('post-detail')
+        window.scrollTo(0, 0)
+      }}
+    />
+  </div>
+)}
         {screen === 'post-detail' && activePostId && (
     <PostDetailScreen
       postId={activePostId}
