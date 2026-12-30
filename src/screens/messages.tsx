@@ -257,16 +257,17 @@ export function ChatScreen({ conversation, myId, onBack, onRefreshUnread }: {
     if (!draft.trim() && !imageFile) return
     setSending(true)
     let imageUrl = ''
-    if (imageFile) {
-      const { uploadToMediaBucket } = await import('../lib/data')
-      const { url, error: uploadError } = await uploadToMediaBucket(myId, imageFile)
-      if (uploadError || !url) {
-        setSending(false)
-        setError(uploadError || 'Could not upload the image')
-        return
-      }
-      imageUrl = url
-    }
+   if (imageFile) {
+  const ext = imageFile.name.split('.').pop() || 'jpg'
+  const path = `${conversation.id}/${crypto.randomUUID()}.${ext}`
+  const { error: uploadError } = await supabase.storage.from('chat-media').upload(path, imageFile)
+  if (uploadError) {
+    setSending(false)
+    setError(uploadError.message)
+    return
+  }
+  imageUrl = path
+}
     const { error } = await supabase
       .from('messages')
       .insert({ conversation_id: conversation.id, body: draft.trim(), image_url: imageUrl })
