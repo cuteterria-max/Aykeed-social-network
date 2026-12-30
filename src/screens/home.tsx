@@ -100,7 +100,28 @@ supabase.removeChannel(channel)
     observer.observe(target)
     return () => observer.disconnect()
   }, [posts, loadingMore, hasMore, loading, feed])
+const postsRef = useRef<Post[]>([])
+postsRef.current = posts
 
+useEffect(() => {
+  let timer: number | undefined
+  const refresh = () => {
+    window.clearTimeout(timer)
+    timer = window.setTimeout(async () => {
+      const fresh = await hydratePosts(postsRef.current, myId)
+      setPosts((list) => list.map((p) => fresh.find((f) => f.id === p.id) || p))
+    }, 400)
+  }
+  const channel = supabase
+    .channel('home-counts')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'likes' }, refresh)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, refresh)
+    .subscribe()
+  return () => {
+    window.clearTimeout(timer)
+    supabase.removeChannel(channel)
+  }
+}, [myId])
   const updatePost = (updated: Post) => {
     setPosts((list) => list.map((p) => (p.id === updated.id ? updated : p)))
   }
