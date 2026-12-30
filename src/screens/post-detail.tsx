@@ -80,7 +80,20 @@ setLikeCount(hydratedPost.like_count);
 
     return () => { active = false; };
   }, [postId, loadComments]);
-
+useEffect(() => {
+  const refresh = async () => {
+    loadComments(postId);
+    const [fresh] = await hydratePosts([{ id: postId } as Post], myId);
+    setLiked(fresh.liked_by_me);
+    setLikeCount(fresh.like_count);
+  };
+  const channel = supabase
+    .channel(`post-live-${postId}`)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, refresh)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'likes' }, refresh)
+    .subscribe();
+  return () => { supabase.removeChannel(channel); };
+}, [postId, myId, loadComments]);s
   const handleLike = async () => {
   if (likeBusy) return;
 
