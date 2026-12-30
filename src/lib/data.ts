@@ -62,7 +62,7 @@ export async function fetchPosts(options: {
   } else if (scope === 'local') {
     // Local feed: public posts from the viewer's city only, from members who
     // opted into location-based discovery, and from public accounts.
-    if (city) query = query.eq('city', city)
+    if (city) query =query.ilike('city', city.trim())
     else query = query.eq('city', '___no-city-set___')
     query = query.in('audience', ['local', 'both'])
     query = query.eq('share_location', true)
