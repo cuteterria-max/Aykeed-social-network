@@ -1106,3 +1106,15 @@ flex-shrink: 0;
 .dating-card-intent svg { color: #FB7185; }
 input, textarea, select { font-size: 16px !important; }
 html, body { max-width: 100%; overflow-x: hidden; }
+/* Cancel button */
+.comment-form input { flex: 1; min-width: 0; }
+.comment-form button[type="button"] {
+  width: auto; flex: none; padding: 0 8px;
+  background: transparent; box-shadow: none; color: #8b93a7;
+}
+
+/* Tabs stay on screen */
+.feed-tabs {
+  position: sticky; top: env(safe-area-inset-top, 0px);
+  z-index: 20; background: #07090f;
+}
