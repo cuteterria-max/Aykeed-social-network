@@ -130,7 +130,7 @@ useEffect(() => {
 </button>
         <div className="post-author">
           <strong>{author?.full_name || 'Member'}</strong>
-          <span>{timeAgo(post.created_at)} · {post.audience === 'local' ? 'Local' : 'Worldwide'}</span>
+         <span>{timeAgo(post.created_at)} · {post.audience === 'local' ? 'Local' : post.audience === 'both' ? 'Local & Worldwide' : 'Worldwide'}</span>
         </div>
        <div style={{ position: 'relative' }}> 
         {menuOpen && (
@@ -140,7 +140,7 @@ useEffect(() => {
               {isMine && (
                 <>
                  <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setEditOpen(true) }}><Icon name="edit" size={16} />Edit post</button>
-                 <button className="danger" onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setDeleteOpen(true) }}><Icon name="trash" size={16} /> Delete post</button>
+                 <button className="danger" onClick={(e) => { e.stopPropagation(); setMenuOpen(false); setConfirmDelete(true) }}><Icon name="trash" size={16} /> Delete post</button>
                 </>
               )}
               <button onClick={(e) => { e.stopPropagation(); setMenuOpen(false); toggleSave() }}><Icon name="bookmark" size={16} /> {saved ? 'Unsave post' : 'Save post'}</button>
