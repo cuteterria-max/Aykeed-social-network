@@ -307,7 +307,7 @@ export function ChatScreen({ conversation, myId, onBack, onRefreshUnread }: {
                 {message.body && <span>{message.body}</span>}
               </>
             )}
-            <small>{formatTime(message.created_at)}{message.sender_id === myId && !message.is_deleted && ' · Read'}</small>
+            <small>{formatTime(message.created_at)}</small>
             {message.sender_id === myId && !message.is_deleted && (
               <button className="message-delete" onClick={() => deleteMessage(message)} aria-label="Delete message"><Icon name="trash" size={13} /></button>
             )}
