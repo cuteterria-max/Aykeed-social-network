@@ -218,7 +218,13 @@ export function ChatScreen({ conversation, myId, onBack, onRefreshUnread }: {
       setError(messagesRes.error.message)
       setMessages([])
     } else {
-      setMessages((messagesRes.data as unknown as Message[]) || [])
+      const rows = (messagesRes.data as unknown as Message[]) || []
+const signed = await Promise.all(rows.map(async (m) => {
+  if (!m.image_url || m.image_url.startsWith('http')) return m
+  const { data } = await supabase.storage.from('chat-media').createSignedUrl(m.image_url, 3600)
+  return { ...m, image_url: data?.signedUrl || '' }
+}))
+setMessages(signed)
     }
     setOther((otherRes.data as unknown as Profile) || null)
   }
