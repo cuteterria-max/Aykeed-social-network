@@ -63,7 +63,10 @@ useEffect(() => {
       .then(({ data }) => { if (!cancelled) setSaved(Boolean(data)) })
     return () => { cancelled = true }
   }, [myId, post.id])
-
+useEffect(() => {
+  setLiked(post.liked_by_me)
+  setLikeCount(post.like_count)
+}, [post.liked_by_me, post.like_count])
   const toggleSave = async () => {
     if (saved === null) return
     if (saved) {
