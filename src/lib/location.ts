@@ -89,7 +89,7 @@ const reverseGeocode = async (
 ) => {
   try {
    const response = await fetch(
-`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${query}&limit=1`,
+REVERSE_GEOCODE_URL(latitude, longitude),
 { headers: { Accept: 'application/json' } }
 )
 
