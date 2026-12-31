@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import type { Post, Comment, Profile, Community } from './supabase'
 import { supabase } from './supabase'
+export const PROFILE_COLUMNS = 'id, full_name, username, bio, avatar_url, cover_url, city, country, visibility, location_sharing, notification_prefs, created_at'
 
 export function timeAgo(iso: string): string {
   const seconds = Math.floor((Date.now() - new Date(iso).getTime()) / 1000)
@@ -126,15 +127,17 @@ export async function fetchComments(postId: string): Promise<{ comments: Comment
 }
 
 export async function fetchMyProfile(userId: string): Promise<{ profile: Profile | null; error: string | null }> {
-  const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle()
+  const { data, error } = await supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle()
   if (error) return { profile: null, error: error.message }
-  return { profile: data as Profile | null, error: null }
+  if (!data) return { profile: null, error: null }
+  const { data: auth } = await supabase.auth.getUser()
+  return { profile: { ...(data as any), email: auth.user?.email ?? null } as Profile, error: null }
 }
 
 export async function fetchProfileByUsername(username: string): Promise<{ profile: Profile | null; error: string | null }> {
   const { data, error } = await supabase
     .from('profiles')
-    .select('*')
+    .select(PROFILE_COLUMNS)
     .eq('username', username.replace(/^@/, '').toLowerCase())
     .maybeSingle()
   if (error) return { profile: null, error: error.message }
