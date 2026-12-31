@@ -164,6 +164,13 @@ markRead(notification)
 
 if (notification.type.startsWith('dating_')) {
 onOpenDating(notification)
+ } else if (notification.type === 'message' && notification.actor_id) {
+  const [a, b] = [myId, notification.actor_id].sort()
+  supabase.from('conversations').select('*')
+    .eq('member_a', a).eq('member_b', b).maybeSingle()
+    .then(({ data }) => {
+      if (data) window.dispatchEvent(new CustomEvent('aykeed:open-chat', { detail: data }))
+    }) 
 } else if (notification.post_id) {
 
 onOpenPost(notification.post_id)
