@@ -1124,3 +1124,18 @@ html, body { max-width: 100%; overflow-x: clip; }
 .welcome-card h1 { margin: 6px 0 12px; font-size: 24px; }
 .welcome-card span { display: inline-flex; align-items: center; gap: 5px;
   padding: 6px 12px; border-radius: 99px; font-size: 13px; background: rgba(255,255,255,.12); }
+/* Finer post cards */
+.feed-list .post-card {
+  max-width: 600px; width: 100%; margin: 0 auto 14px;
+  padding: 16px; border-radius: 18px;
+  background: #10151f; border: 1px solid rgba(255,255,255,.07);
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+.feed-list .post-copy { font-size: 15px; line-height: 1.55; margin: 10px 0; }
+.feed-list .post-image {
+  width: 100%; max-height: 460px; object-fit: cover; border-radius: 14px;
+}
+.feed-list .location-chip { font-size: 12px; padding: 4px 10px; border-radius: 99px; }
+.feed-list .post-actions {
+  border-top: 1px solid rgba(255,255,255,.07); padding-top: 10px; margin-top: 10px;
+}
