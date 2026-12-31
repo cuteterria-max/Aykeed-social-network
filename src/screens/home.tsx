@@ -172,10 +172,11 @@ whiteSpace: 'nowrap'
 New posts available — Tap to refresh
 </button>
 )}
-        <div className="welcome-row">
-          <div><p className="eyebrow">YOUR NETWORK</p><h1>Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'}, {myProfile?.full_name?.split(' ')[0] || 'there'}</h1></div>
-          {myProfile?.city && <div className="weather-pill">{myProfile.city} <span>{myProfile.country}</span></div>}
-        </div>
+        <div className="welcome-card">
+  <p>{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+  <h1>Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'}, {myProfile?.full_name?.split(' ')[0] || 'there'} 👋</h1>
+  {myProfile?.city && <span><Icon name="pin" size={13} />{[myProfile.city, myProfile.country].filter(Boolean).join(', ')}</span>}
+</div>
         <div className="feed-tabs" role="tablist">
           <button role="tab" aria-selected={feed === 'worldwide'} className={feed === 'worldwide' ? 'active' : ''} onClick={() => setFeed('worldwide')}><Icon name="globe" size={18} />Worldwide</button>
           <button role="tab" aria-selected={feed === 'local'} className={feed === 'local' ? 'active' : ''} onClick={() => setFeed('local')}><Icon name="pin" size={18} />Local</button>
