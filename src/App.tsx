@@ -144,6 +144,11 @@ useEffect(() => {
     setViewingProfileId(id)
     navigate('profile')
   }
+  useEffect(() => {
+  const open = (e: Event) => openProfile((e as CustomEvent).detail)
+  window.addEventListener('aykeed:open-profile', open)
+  return () => window.removeEventListener('aykeed:open-profile', open)
+}, [])
 
   const openCommunity = (community: Community) => {
 setActiveCommunity(community)
