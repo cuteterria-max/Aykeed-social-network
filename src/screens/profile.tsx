@@ -197,13 +197,13 @@ function ProfileMenu({ profileId, myId, username, showError }: { profileId: stri
           <button onClick={() => { setReportOpen(true); setOpen(false) }}><Icon name="flag" size={16} /> Report member</button>
         </div>
       )}
-      {reportOpen && (
+     ( to {reportOpen && createPortal(
         <ActionModal title={`Report @${username}`} onClose={() => setReportOpen(false)}>
           <form className="story-form" onSubmit={(event) => { event.preventDefault(); report() }}>
             <textarea className="story-caption tall" value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Tell us what's happening…" required />
             <button className="auth-primary" type="submit">Send report</button>
           </form>
-        </ActionModal>
+        </ActionModal>, document.body
       )}
     </div>
   )
