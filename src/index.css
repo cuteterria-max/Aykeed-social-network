@@ -1139,3 +1139,8 @@ html, body { max-width: 100%; overflow-x: clip; }
 .feed-list .post-actions {
   border-top: 1px solid rgba(255,255,255,.07); padding-top: 10px; margin-top: 10px;
 }
+input[type="date"], input[type="datetime-local"] {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; min-width: 0; max-width: 100%;
+  box-sizing: border-box;
+}

@@ -1,3 +1,4 @@
+import { viewPhoto } from '../lib/view-photo'
 import { useState, useEffect } from 'react'
 import { Icon } from '../lib/icons'
 import { supabase, type Community, type Profile, type CommunityPost, type CommunityMember, type JoinRequest } from '../lib/supabase'
@@ -532,7 +533,7 @@ export function CommunityDetailScreen({ community, myId, onBack, onOpenProfile }
       <PageHeader title={community.name} subtitle={`${community.member_count} members · ${community.visibility}`} onBack={onBack} />
       <main className="screen-content">
         <section className="community-hero">
-         <div className="community-hero-cover">
+         <div className="community-hero-cover" onClick={() => viewPhoto(community.cover_url)} style={{ cursor: 'pointer' }}>
 {community.cover_url
 ? <img src={community.cover_url} alt="" />
 : (
@@ -543,7 +544,7 @@ export function CommunityDetailScreen({ community, myId, onBack, onOpenProfile }
 </div>
 <div className="community-hero-head">
 {community.image_url
-? <img className="community-hero-avatar" src={community.image_url} alt="" />
+? <img className="community-hero-avatar" src={community.image_url} alt="" onClick={() => viewPhoto(community.image_url)} style={{ cursor: 'pointer' }} />
 : (
 <span className="community-hero-avatar avatar-fallback">
 {(community.name?.trim() || 'G').charAt(0).toUpperCase()}
