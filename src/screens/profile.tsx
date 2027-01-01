@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { viewPhoto } from '../lib/view-photo'
 import { useState, useEffect } from 'react'
 import { Icon } from '../lib/icons'
