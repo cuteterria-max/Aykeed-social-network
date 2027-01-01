@@ -154,16 +154,26 @@ export function ProfileScreen({ profileId, myProfile, myId, onBack, onOpenSettin
   )
 }
 
-function ProfileMenu({ profileId, myId, username, showError }: { profileId: string; myId: string; username: string; showError: (message: string) => void }) {
+ffunction ProfileMenu({ profileId, myId, username, showError }: { profileId: string; myId: string; username: string; showError: (message: string) => void }) {
   const [open, setOpen] = useState(false)
   const [reportOpen, setReportOpen] = useState(false)
   const [reason, setReason] = useState('')
+  const [blocked, setBlocked] = useState(false)
 
-  const block = async () => {
-    const { error } = await supabase.from('blocks').insert({ blocker_id: myId, blocked_id: profileId })
+  useEffect(() => {
+    supabase.from('blocks').select('blocked_id')
+      .eq('blocker_id', myId).eq('blocked_id', profileId).maybeSingle()
+      .then(({ data }) => setBlocked(Boolean(data)))
+  }, [myId, profileId])
+
+  const toggleBlock = async () => {
+    const { error } = blocked
+      ? await supabase.from('blocks').delete().eq('blocker_id', myId).eq('blocked_id', profileId)
+      : await supabase.from('blocks').insert({ blocker_id: myId, blocked_id: profileId })
     setOpen(false)
-  if (error) showError(error.code === '23505' ? 'You have already blocked this member' : error.message)
-    else showError(`Blocked @${username}`)
+    if (error) { showError(error.message); return }
+    setBlocked(!blocked)
+    showError(`${blocked ? 'Unblocked' : 'Blocked'} @${username}`)
   }
 
   const report = async () => {
@@ -181,7 +191,7 @@ function ProfileMenu({ profileId, myId, username, showError }: { profileId: stri
       <button className="icon-button" onClick={() => setOpen(!open)} aria-label="More options"><Icon name="more" /></button>
       {open && (
         <div className="profile-menu-list">
-          <button onClick={block}><Icon name="block" size={16} /> Block @{username}</button>
+          <button onClick={toggleBlock}><Icon name="block" size={16} /> {blocked ? 'Unblock' : 'Block'} @{username}</button>
           <button onClick={() => { setReportOpen(true); setOpen(false) }}><Icon name="flag" size={16} /> Report member</button>
         </div>
       )}

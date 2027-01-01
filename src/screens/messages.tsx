@@ -215,7 +215,7 @@ export function ChatScreen({ conversation, myId, onBack, onRefreshUnread }: {
         .maybeSingle(),
     ])
     if (messagesRes.error) {
-    setError(error.message.includes('row-level security') ? "You can't send messages in this chat." : error.message)
+      setError(messagesRes.error.message)
       setMessages([])
     } else {
       const rows = (messagesRes.data as unknown as Message[]) || []
@@ -279,7 +279,7 @@ setMessages(signed)
       .insert({ conversation_id: conversation.id, body: draft.trim(), image_url: imageUrl })
     setSending(false)
     if (error) {
-      setError(error.message)
+      setError(error.message.includes('row-level security') ? "You can't send messages in this chat." : error.message)
       return
     }
     setDraft('')
