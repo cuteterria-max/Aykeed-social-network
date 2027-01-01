@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Icon } from '../lib/icons'
 import { supabase, type Profile, type Post } from '../lib/supabase'
-import { fetchPosts, hydratePosts, uploadToMediaBucket } from '../lib/data'
+import { fetchPosts, hydratePosts, uploadToMediaBucket, PROFILE_COLUMNS } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
 import { PostCard } from '../components/post-card'
 
@@ -27,7 +27,7 @@ export function ProfileScreen({ profileId, myProfile, myId, onBack, onOpenSettin
   const load = async () => {
     setError('')
     const [profileRes, postsRes, followersRes, followingRes, myFollowRes] = await Promise.all([
-      supabase.from('profiles').select('*').eq('id', profileId).maybeSingle(),
+      supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', profileId).maybeSingle(),
       fetchPosts({ scope: 'worldwide', userId: profileId, limit: 20 }),
       supabase.from('follows').select('follower_id').eq('following_id', profileId),
       supabase.from('follows').select('following_id').eq('follower_id', profileId),
