@@ -154,7 +154,7 @@ export function ProfileScreen({ profileId, myProfile, myId, onBack, onOpenSettin
   )
 }
 
-ffunction ProfileMenu({ profileId, myId, username, showError }: { profileId: string; myId: string; username: string; showError: (message: string) => void }) {
+function ProfileMenu({ profileId, myId, username, showError }: { profileId: string; myId: string; username: string; showError: (message: string) => void }) {
   const [open, setOpen] = useState(false)
   const [reportOpen, setReportOpen] = useState(false)
   const [reason, setReason] = useState('')
