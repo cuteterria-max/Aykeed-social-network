@@ -1,8 +1,9 @@
+import { viewPhoto } from '../lib/view-photo'
 import { useState, useEffect } from 'react'
 import { Icon } from '../lib/icons'
 import { supabase, type Profile, type Post } from '../lib/supabase'
 import { fetchPosts, hydratePosts, uploadToMediaBucket, PROFILE_COLUMNS } from '../lib/data'
-import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
+import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared' 
 import { PostCard } from '../components/post-card'
 
 export function ProfileScreen({ profileId, myProfile, myId, onBack, onOpenSettings, onOpenProfile, navigate }: {
@@ -98,8 +99,8 @@ export function ProfileScreen({ profileId, myProfile, myId, onBack, onOpenSettin
       />
       <main className="screen-content profile-screen">
         <section className="profile-hero">
-          <div className="cover-photo" style={profile.cover_url ? { backgroundImage: `url(${profile.cover_url})` } : undefined} />
-          <div className="profile-image-ring"><Avatar src={profile.avatar_url} name={profile.full_name} size={94} /></div>
+          <div className="cover-photo" onClick={() => viewPhoto(profile.cover_url)} style={profile.cover_url ? { backgroundImage: `url(${profile.cover_url})`, cursor: 'pointer' } : undefined} />
+<div className="profile-image-ring" onClick={() => viewPhoto(profile.avatar_url)}><Avatar src={profile.avatar_url} name={profile.full_name} size={94} /></div>
           <h1>{profile.full_name}</h1>
           <p className="username">@{profile.username} · <span>{profile.city || profile.country ? <><Icon name="pin" size={13} /> {[profile.city, profile.country].filter(Boolean).join(', ')}</> : 'Location not set'}</span></p>
           <p className="bio">{profile.bio || 'No bio yet.'}</p>
