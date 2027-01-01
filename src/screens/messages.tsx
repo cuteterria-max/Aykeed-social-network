@@ -298,7 +298,7 @@ setMessages(signed)
         title={other?.full_name || 'Chat'}
         subtitle="Active now"
         onBack={onBack}
-        action={<Avatar src={other?.avatar_url} name={other?.full_name} size={38} />}
+        action={<button style={{ background: 'none', border: 0, padding: 0 }} onClick={() => other && window.dispatchEvent(new CustomEvent('aykeed:open-profile', { detail: other.id }))}><Avatar src={other?.avatar_url} name={other?.full_name} size={38} /></button>}
       />
       <main className="chat-thread">
         {error && <ErrorBlock message={error} onRetry={loadMessages} />}
