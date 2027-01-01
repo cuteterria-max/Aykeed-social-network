@@ -215,7 +215,7 @@ export function ChatScreen({ conversation, myId, onBack, onRefreshUnread }: {
         .maybeSingle(),
     ])
     if (messagesRes.error) {
-      setError(messagesRes.error.message)
+    setError(error.message.includes('row-level security') ? "You can't send messages in this chat." : error.message)
       setMessages([])
     } else {
       const rows = (messagesRes.data as unknown as Message[]) || []
