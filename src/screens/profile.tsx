@@ -162,7 +162,7 @@ function ProfileMenu({ profileId, myId, username, showError }: { profileId: stri
   const block = async () => {
     const { error } = await supabase.from('blocks').insert({ blocker_id: myId, blocked_id: profileId })
     setOpen(false)
-    if (error) showError(error.message)
+  if (error) showError(error.code === '23505' ? 'You have already blocked this member' : error.message)
     else showError(`Blocked @${username}`)
   }
 
