@@ -7,12 +7,13 @@ import { PostCard } from '../components/post-card'
 
 type SearchTab = 'people' | 'posts' | 'communities'
 
-export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity, onOpenDating }: {
+export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity, onOpenDating, onOpenPost }: {
   myId: string
   myProfile: Profile | null
   onOpenProfile: (userId: string) => void
   onOpenCommunity: (community: Community) => void
   onOpenDating: () => void
+onOpenPost: (postId: string) => void
 }) {
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<SearchTab>('people')
@@ -94,7 +95,9 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity,
           .select('id')
           .eq('is_deleted', false)
           .order('created_at', { ascending: false })
-          .limit(50),
+          .in('audience', ['worldwide', 'both'])
+.gte('created_at', new Date(Date.now() - 7 * 86400000).toISOString())
+.limit(200),
         supabase
           .from('profiles')
           .select('id, username, full_name, avatar_url, city, country, bio, visibility')
@@ -110,16 +113,17 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity,
         return
       }
       const ids = trendingRes.data.map((p) => p.id)
-      const [likesRes, postsRes] = await Promise.all([
+      const [likesRes, postsRes, commentsRes] = await Promise.all([
         supabase.from('likes').select('post_id').in('post_id', ids),
         supabase
           .from('posts')
           .select('*, profiles!posts_user_id_fkey (id, username, full_name, avatar_url, city, country, visibility), post_media (id, post_id, url, media_type, position)')
           .in('id', ids)
           .eq('is_deleted', false),
+        supabase.from('comments').select('post_id').in('post_id', ids),
       ])
       const likeCounts = new Map<string, number>()
-      for (const row of likesRes.data || []) likeCounts.set(row.post_id, (likeCounts.get(row.post_id) || 0) + 1)
+      for (const row of [...(likesRes.data || []), ...(commentsRes.data || [])] likeCounts.set(row.post_id, (likeCounts.get(row.post_id) || 0) + 1)
       const sorted = ((postsRes.data as unknown as Post[]) || []).sort((a, b) => (likeCounts.get(b.id) || 0) - (likeCounts.get(a.id) || 0)).slice(0, 5)
       setTrending(await hydratePosts(sorted, myId))
     }
@@ -177,16 +181,12 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity,
             {trending !== null && trending.length > 0 && (
               <section className="section-block">
                 <div className="section-title"><div><p className="eyebrow">HAPPENING NOW</p><h2>Trending worldwide</h2></div></div>
-                <div className="feature-card">
-                  {trending[0].post_media?.[0]?.url && <img src={trending[0].post_media[0].url} alt="" />}
-                  <div className="feature-overlay">
-                    <span className="live-pill">TRENDING</span>
-                    <h3>{trending[0].caption.slice(0, 80) || 'A post is trending'}</h3>
-                    <p>{trending[0].like_count} likes · {trending[0].city || trendingCity}</p>
-                  </div>
-                </div>
-              </section>
-            )}
+                {trending.map((p, i) => (
+  <div key={p.id} className="setting-row" style={{ cursor: 'pointer' }} onClick={() => onOpenPost(p.id)}>
+    <div><strong>{i + 1}. {p.caption?.slice(0, 60) || 'Photo post'}</strong>
+    <small>{p.like_count} likes · {p.comment_count} comments</small></div>
+  </div>
+))}
 
             {nearby !== null && nearby.length > 0 && (
               <section className="section-block">
