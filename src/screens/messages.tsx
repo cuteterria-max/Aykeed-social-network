@@ -2,7 +2,17 @@ import { useIsOnline, OnlineDot } from '../lib/presence'
 import { useState, useEffect, useRef } from 'react'
 import { Icon } from '../lib/icons'
 import { supabase, type Conversation, type Message, type Profile } from '../lib/supabase'
-import { timeAgo, formatTime } from '../lib/data'
+import { timeAgo, formatTime, shrinkImage } from '../lib/data'
+
+const signedUrls = new Map<string, { url: string; expires: number }>()
+
+async function signedUrl(path: string) {
+  const saved = signedUrls.get(path)
+  if (saved && saved.expires > Date.now()) return saved.url
+  const { data } = await supabase.storage.from('chat-media').createSignedUrl(path, 3600)
+  if (data?.signedUrl) signedUrls.set(path, { url: data.signedUrl, expires: Date.now() + 50 * 60 * 1000 })
+  return data?.signedUrl || ''
+}
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
 export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
   myId: string
@@ -229,7 +239,7 @@ export function ChatScreen({ conversation, myId, onBack, onRefreshUnread }: {
 const signed = await Promise.all(rows.map(async (m) => {
   if (!m.image_url || m.image_url.startsWith('http')) return m
   const { data } = await supabase.storage.from('chat-media').createSignedUrl(m.image_url, 3600)
-  return { ...m, image_url: data?.signedUrl || '' }
+   return { ...m, image_url: await signedUrl(m.image_url) }
 }))
 setMessages(signed)
     }
@@ -271,9 +281,10 @@ setMessages(signed)
     setSending(true)
     let imageUrl = ''
    if (imageFile) {
-  const ext = imageFile.name.split('.').pop() || 'jpg'
+    const photo = await shrinkImage(imageFile)
+  const ext = photo.name.split('.').pop() || 'jpg'
   const path = `${conversation.id}/${crypto.randomUUID()}.${ext}`
-  const { error: uploadError } = await supabase.storage.from('chat-media').upload(path, imageFile)
+  const { error: uploadError } = await supabase.storage.from('chat-media').upload(path, photo)
   if (uploadError) {
     setSending(false)
     setError(uploadError.message)
