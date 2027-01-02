@@ -3,7 +3,7 @@ import { Icon } from '../lib/icons'
 import { supabase, type Conversation, type Message, type Profile } from '../lib/supabase'
 import { timeAgo, formatTime } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
-
+import { useIsOnline, OnlineDot } from '../lib/presence'
 export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
   myId: string
   onOpenChat: (conversation: Conversation) => void
@@ -103,7 +103,7 @@ export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
             <button className="conversation" key={conversation.id} onClick={() => onOpenChat(conversation)}>
               <Avatar src={conversation.other?.avatar_url} name={conversation.other?.full_name} size={52} />
               <span className="conversation-copy">
-                <strong>{conversation.other?.full_name || 'Member'}</strong>
+                <strong>{conversation.other?.full_name || 'Member'}<OnlineDot id={conversation.other?.id} /></strong>
                 <small className={conversation.unread_count ? 'unread-copy' : ''}>{conversation.last_message_body || 'Say hello'}</small>
               </span>
               <span className="conversation-meta">
@@ -197,6 +197,7 @@ export function ChatScreen({ conversation, myId, onBack, onRefreshUnread }: {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const [other, setOther] = useState<Profile | null>(null)
+  const isOnline = useIsOnline(other?.id)
   const [imageFile, setImageFile] = useState<File | null>(null)
   const bottom = useRef<HTMLDivElement | null>(null)
 
@@ -296,7 +297,7 @@ setMessages(signed)
     <div className="chat-layout">
       <PageHeader
         title={other?.full_name || 'Chat'}
-        subtitle="Active now"
+        subtitle={isOnline ? '🟢 Active now' : 'Offline'}
         onBack={onBack}
         action={<button style={{ background: 'none', border: 0, padding: 0 }} onClick={() => other && window.dispatchEvent(new CustomEvent('aykeed:open-profile', { detail: other.id }))}><Avatar src={other?.avatar_url} name={other?.full_name} size={38} /></button>}
       />
