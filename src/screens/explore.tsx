@@ -182,7 +182,7 @@ onOpenPost: (postId: string) => void
               <section className="section-block">
                 <div className="section-title"><div><p className="eyebrow">HAPPENING NOW</p><h2>Trending worldwide</h2></div></div>
                 {trending.map((p, i) => (
-  <button key={p.id} type="button" className="trend-card" onClick={() => onOpenPost(p.id)}>
+  <button key={p.id} type="button" className="trend-card" onClick={() => window.dispatchEvent(new CustomEvent('aykeed:open-post', { detail: p.id }))}
     <b>{i + 1}</b>
     <span>
       <small>{p.profiles?.full_name || 'Member'}</small>
