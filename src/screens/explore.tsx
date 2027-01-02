@@ -4,15 +4,17 @@ import { supabase, type Profile, type Post, type Community } from '../lib/supaba
 import { hydratePosts, timeAgo } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, useToast } from '../components/shared'
 import { PostCard } from '../components/post-card'
+import { Trending } from '../components/trending'
 
 type SearchTab = 'people' | 'posts' | 'communities'
 
-export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity, onOpenDating }: {
+export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity, onOpenDating, onOpenPost }: {
   myId: string
   myProfile: Profile | null
   onOpenProfile: (userId: string) => void
   onOpenCommunity: (community: Community) => void
   onOpenDating: () => void
+  onOpenPost: (postId: string) => void
 }) {
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<SearchTab>('people')
@@ -83,18 +85,11 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity,
       .then(({ data }) => setNearby((data as unknown as Profile[]) || []))
   }, [myProfile?.city, myId])
 
-  const [trending, setTrending] = useState<Post[] | null>(null)
-  const [suggested, setSuggested] = useState<Profile[] | null>(null)
+    const [suggested, setSuggested] = useState<Profile[] | null>(null)
 
   useEffect(() => {
     const loadDiscover = async () => {
-      const [trendingRes, suggestedRes, followingRes] = await Promise.all([
-        supabase
-          .from('posts')
-          .select('id')
-          .eq('is_deleted', false)
-          .order('created_at', { ascending: false })
-          .limit(50),
+      const [suggestedRes, followingRes] = await Promise.all([
         supabase
           .from('profiles')
           .select('id, username, full_name, avatar_url, city, country, bio, visibility')
@@ -105,28 +100,9 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity,
       ])
       const followingIds = new Set((followingRes.data || []).map((f) => f.following_id))
       setSuggested(((suggestedRes.data as unknown as Profile[]) || []).filter((p) => !followingIds.has(p.id)))
-      if (!trendingRes.data || trendingRes.data.length === 0) {
-        setTrending([])
-        return
-      }
-      const ids = trendingRes.data.map((p) => p.id)
-      const [likesRes, postsRes] = await Promise.all([
-        supabase.from('likes').select('post_id').in('post_id', ids),
-        supabase
-          .from('posts')
-          .select('*, profiles!posts_user_id_fkey (id, username, full_name, avatar_url, city, country, visibility), post_media (id, post_id, url, media_type, position)')
-          .in('id', ids)
-          .eq('is_deleted', false),
-      ])
-      const likeCounts = new Map<string, number>()
-      for (const row of likesRes.data || []) likeCounts.set(row.post_id, (likeCounts.get(row.post_id) || 0) + 1)
-      const sorted = ((postsRes.data as unknown as Post[]) || []).sort((a, b) => (likeCounts.get(b.id) || 0) - (likeCounts.get(a.id) || 0)).slice(0, 5)
-      setTrending(await hydratePosts(sorted, myId))
     }
     loadDiscover()
   }, [myId])
-
-  const trendingCity = trending?.[0]?.city || ''
 
   return (
     <>
@@ -173,7 +149,7 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity,
           </>
         ) : (
           <>
-            {trending === null && <LoadingBlock label="Loading trending…" />}
+                      <Trending myId={myId} onOpenPost={onOpenPost} />
             {trending !== null && trending.length > 0 && (
               <section className="section-block">
                 <div className="section-title"><div><p className="eyebrow">HAPPENING NOW</p><h2>Trending worldwide</h2></div></div>
@@ -187,7 +163,6 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity,
                 </div>
               </section>
             )}
-
             {nearby !== null && nearby.length > 0 && (
               <section className="section-block">
                 <div className="section-title"><div><p className="eyebrow">NEAR YOU</p><h2>Members in {myProfile?.city}</h2></div></div>
