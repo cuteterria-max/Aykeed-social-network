@@ -251,6 +251,7 @@ navigate('community-detail')
 
         {screen === 'explore' && !datingOpen && (
           <ExploreScreen
+           onOpenPost={(id) => { setActivePostId(id); setScreen('post-detail') }}
             myId={userId}
             myProfile={profile}
             onOpenProfile={openProfile}
