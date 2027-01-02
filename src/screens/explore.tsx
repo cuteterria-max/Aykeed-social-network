@@ -62,7 +62,9 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity,
     setPeople((peopleRes.data as unknown as Profile[]) || [])
     const hydrated = await hydratePosts((postsRes.data as unknown as Post[]) || [], myId)
     setPosts(hydrated)
-    setCommunities(communitiesRes.data || [])
+        const { data: counts } = await supabase.rpc('get_member_counts')
+    const totals = new Map(((counts || []) as { community_id: string; total: number }[]).map((row) => [row.community_id, Number(row.total)]))
+    setCommunities((communitiesRes.data || []).map((c) => ({ ...c, member_count: totals.get(c.id) || 0 })))
   }
 
   useEffect(() => {
