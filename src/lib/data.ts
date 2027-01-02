@@ -166,7 +166,7 @@ export async function fetchProfileByUsername(username: string): Promise<{ profil
 export async function fetchCommunities(): Promise<{ communities: Community[]; error: string | null }> {
   const [{ data: communities }, { data: memberships }, { data: myMemberships }] = await Promise.all([
     supabase.from('communities').select('*').order('created_at', { ascending: false }),
-    supabase.from('community_members').select('community_id'),
+    supabase.rpc('get_member_counts'),
     supabase.from('community_members').select('community_id').eq('user_id', (await supabase.auth.getUser()).data.user?.id || ''),
   ])
   if (communities === null) return { communities: [], error: 'Failed to load communities' }
