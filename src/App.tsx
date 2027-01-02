@@ -1,4 +1,5 @@
 import { usePresence } from './lib/presence'
+import { usePresence } from './lib/presence'
 import { useState, useEffect, useRef } from 'react'
 import { AuthProvider, useAuth } from './lib/auth'
 import { supabase, type Conversation, type Community, type Notification } from './lib/supabase'
