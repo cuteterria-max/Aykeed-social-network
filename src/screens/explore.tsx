@@ -182,10 +182,15 @@ onOpenPost: (postId: string) => void
               <section className="section-block">
                 <div className="section-title"><div><p className="eyebrow">HAPPENING NOW</p><h2>Trending worldwide</h2></div></div>
                 {trending.map((p, i) => (
-  <div key={p.id} className="setting-row" style={{ cursor: 'pointer' }} onClick={() => onOpenPost(p.id)}>
-    <div><strong>{i + 1}. {p.caption?.slice(0, 60) || 'Photo post'}</strong>
-    <small>{p.like_count} likes · {p.comment_count} comments</small></div>
-  </div>
+  <button key={p.id} type="button" className="trend-card" onClick={() => onOpenPost(p.id)}>
+    <b>{i + 1}</b>
+    <span>
+      <small>{p.profiles?.full_name || 'Member'}</small>
+      <strong>{p.caption || 'Photo post'}</strong>
+      <small>♥ {p.like_count} · 💬 {p.comment_count}</small>
+    </span>
+    {p.post_media?.[0]?.media_type === 'image' && <img src={p.post_media[0].url} alt="" />}
+  </button>
 ))}
 </section>
 )}
