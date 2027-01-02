@@ -152,6 +152,15 @@ useEffect(() => {
   return () => window.removeEventListener('aykeed:open-profile', open)
 }, [])
 
+  useEffect(() => {
+  const open = (e: Event) => {
+    setActivePostId((e as CustomEvent).detail)
+    setScreen('post-detail')
+    window.scrollTo(0, 0)
+  }
+  window.addEventListener('aykeed:open-post', open)
+  return () => window.removeEventListener('aykeed:open-post', open)
+}, [])
   const openCommunity = (community: Community) => {
 setActiveCommunity(community)
 localStorage.setItem('activeCommunity', JSON.stringify(community))
