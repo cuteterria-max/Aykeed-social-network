@@ -4,7 +4,7 @@ import { supabase, type Profile, type Post, type Community } from '../lib/supaba
 import { hydratePosts, timeAgo } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, useToast } from '../components/shared'
 import { PostCard } from '../components/post-card'
-import { Trending } from '../components/trending'
+import { Trending } from '../components/Trending'
 
 type SearchTab = 'people' | 'posts' | 'communities'
 
