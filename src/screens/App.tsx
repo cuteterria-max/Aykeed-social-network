@@ -1,20 +1,20 @@
-import { usePresence } from './lib/presence'
+import { usePresence } from '../lib/presence'
 import { useState, useEffect, useRef } from 'react'
-import { AuthProvider, useAuth } from './lib/auth'
-import { supabase, type Conversation, type Community, type Notification } from './lib/supabase'
-import { BottomNav, useToast, ScreenErrorBoundary } from './components/shared'
-import { LoginScreen, CreateAccountScreen, ForgotPasswordScreen, VerifyEmailScreen, type AuthView } from './screens/auth'
-import { HomeScreen } from './screens/home'
-import { ExploreScreen } from './screens/explore'
-import { CommunitiesScreen, CommunityDetailScreen } from './screens/communities'
-import { MessagesScreen, ChatScreen } from './screens/messages'
-import { NotificationsScreen, useUnreadNotifications } from './screens/notifications'
-import { ProfileScreen } from './screens/profile'
-import { SettingsScreen } from './screens/settings'
-import { CreateScreen } from './screens/create'
-import { DatingScreen } from './screens/dating'
-import { LoadingBlock } from './components/shared'
-import { PostDetailScreen } from './screens/post-detail'
+import { AuthProvider, useAuth } from '../lib/auth'
+import { supabase, type Conversation, type Community, type Notification } from '../lib/supabase'
+import { BottomNav, useToast, ScreenErrorBoundary } from '../components/shared'
+import { LoginScreen, CreateAccountScreen, ForgotPasswordScreen, VerifyEmailScreen, type AuthView } from './auth'
+import { HomeScreen } from './home'
+import { ExploreScreen } from './explore'
+import { CommunitiesScreen, CommunityDetailScreen } from './communities'
+import { MessagesScreen, ChatScreen } from './messages'
+import { NotificationsScreen, useUnreadNotifications } from './notifications'
+import { ProfileScreen } from './profile'
+import { SettingsScreen } from './settings'
+import { CreateScreen } from './create'
+import { DatingScreen } from './dating'
+import { LoadingBlock } from '../components/shared'
+import { PostDetailScreen } from './post-detail'
 type Screen =
   | 'home' | 'explore' | 'communities' | 'messages' | 'create'
   | 'notifications' | 'profile' | 'settings' | 'chat' | 'community-detail' | 'post-detail'
@@ -251,7 +251,6 @@ navigate('community-detail')
 
         {screen === 'explore' && !datingOpen && (
           <ExploreScreen
-           onOpenPost={(id) => { setActivePostId(id); setScreen('post-detail') }}
             myId={userId}
             myProfile={profile}
             onOpenProfile={openProfile}
