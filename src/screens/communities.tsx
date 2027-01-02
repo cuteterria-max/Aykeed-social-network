@@ -203,12 +203,12 @@ return (
 async function fetchAllCommunities(myId: string): Promise<{ communities: Community[]; error: string | null }> {
   const [communitiesRes, membershipsRes, myMembershipsRes] = await Promise.all([
     supabase.from('communities').select('*').order('created_at', { ascending: false }),
-       supabase.from('community_members').select('community_id'),
+    supabase.rpc('get_member_counts'),
     supabase.from('community_members').select('community_id').eq('user_id', myId),
   ])
   if (communitiesRes.error) return { communities: [], error: communitiesRes.error.message }
   const countMap = new Map<string, number>()
-    for (const row of (membershipsRes.data || []) as { community_id: string; total: number }[]) countMap.set(row.community_id, Number(row.total))
+  for (const row of (membershipsRes.data || []) as { community_id: string; total: number }[]) countMap.set(row.community_id, Number(row.total))
   const joinedSet = new Set((myMembershipsRes.data || []).map((m) => m.community_id))
   const list = (communitiesRes.data as Community[]).map((c) => ({
     ...c,
