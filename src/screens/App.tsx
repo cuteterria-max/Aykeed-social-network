@@ -254,6 +254,7 @@ navigate('community-detail')
             myId={userId}
             myProfile={profile}
             onOpenProfile={openProfile}
+                        onOpenPost={(id) => { setActivePostId(id); setScreen('post-detail'); window.scrollTo(0, 0) }}
             onOpenCommunity={openCommunity}
             onOpenDating={() => { localStorage.setItem('datingOpen', '1'); setDatingOpen(true); window.scrollTo({ top: 0 }) }}
           />
