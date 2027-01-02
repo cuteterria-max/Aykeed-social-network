@@ -208,7 +208,7 @@ async function fetchAllCommunities(myId: string): Promise<{ communities: Communi
   ])
   if (communitiesRes.error) return { communities: [], error: communitiesRes.error.message }
   const countMap = new Map<string, number>()
-  for (const m of membershipsRes.data || []) countMap.set(m.community_id, (countMap.get(m.community_id) || 0) + 1)
+    for (const row of (membershipsRes.data || []) as { community_id: string; total: number }[]) countMap.set(row.community_id, Number(row.total))
   const joinedSet = new Set((myMembershipsRes.data || []).map((m) => m.community_id))
   const list = (communitiesRes.data as Community[]).map((c) => ({
     ...c,
