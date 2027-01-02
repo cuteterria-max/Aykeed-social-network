@@ -326,7 +326,7 @@ onRefreshUnread={refreshUnread}
             myId={userId}
           onBack={() => window.history.back()}
             onOpenProfile={openProfile}
-            onOpenPost={(id) => { setActivePostId(id); setScreen('post-detail') }}
+            onOpenPost={() => navigate('home')}
            onOpenDating={(notification) => {
              setPendingDatingNotification(notification)
 setDatingOpen(true)
