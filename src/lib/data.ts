@@ -140,7 +140,7 @@ export async function fetchComments(postId: string): Promise<{ comments: Comment
     .from('comments')
     .select('*, profiles!comments_user_id_fkey (id, username, full_name, avatar_url)')
     .eq('post_id', postId)
-    .order('created_at', { ascending: true })
+        .order('created_at', { ascending: false })
   if (error) return { comments: [], error: error.message }
   return { comments: (data as unknown as Comment[]) || [], error: null }
 }
