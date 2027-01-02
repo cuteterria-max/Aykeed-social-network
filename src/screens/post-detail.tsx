@@ -27,6 +27,7 @@ export function PostDetailScreen({
   const [likeCount, setLikeCount] = useState(post?.like_count ?? 0);
   const [likeBusy, setLikeBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+    const [showReply, setShowReply] = useState(false);
   const { show, node } = useToast();
 
   const loadComments = useCallback(async (id: string) => {
@@ -175,6 +176,7 @@ useEffect(() => {
     setNewComment('');
     await loadComments(postId);
     setSubmitting(false);
+    setShowReply(false);
   };
 
   if (loading) {
@@ -260,10 +262,10 @@ useEffect(() => {
               <span>{likeCount}</span>
             </button>
 
-            <a href="#comments" className="pd-action" aria-label="Comments">
+                       <button type="button" className="pd-action" onClick={() => setShowReply((open) => !open)} aria-label="Reply" aria-expanded={showReply}>
               <Icon name="comment" size={18} />
               <span>{comments.length}</span>
-            </a>
+            </button>
 
             <button type="button" className={`pd-action ${copied ? 'is-copied' : ''}`} onClick={handleShare} aria-label="Copy link">
               <Icon name="send" size={18} />
@@ -275,7 +277,7 @@ useEffect(() => {
         <section className="pd-replies" id="comments">
           <h3>Replies ({comments.length})</h3>
 
-          <form onSubmit={handleComment} className="pd-composer">
+                    {showReply && <form onSubmit={handleComment} className="pd-composer">
             <Avatar
               src={author?.avatar_url && post.user_id === myId ? author.avatar_url : undefined}
               name={post.user_id === myId ? author?.full_name : undefined}
@@ -295,8 +297,8 @@ useEffect(() => {
                 <button
                   type="button"
                   className="pd-cancel"
-                  onClick={() => { setNewComment(''); setCommentError(''); }}
-                  disabled={submitting || (!newComment.trim() && !commentError)}
+                  onClick={() => { setNewComment(''); setCommentError(''); setShowReply(false); }}
+                  disabled={submitting}
                 >
                   Cancel
                 </button>
@@ -310,7 +312,7 @@ useEffect(() => {
                 </button>
               </div>
             </div>
-          </form>
+                   </form>}
 
           <div className="pd-reply-list">
             {comments.length === 0 && !commentError ? (
