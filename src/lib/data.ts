@@ -171,7 +171,7 @@ export async function fetchCommunities(): Promise<{ communities: Community[]; er
   ])
   if (communities === null) return { communities: [], error: 'Failed to load communities' }
   const countMap = new Map<string, number>()
-  for (const m of memberships || []) countMap.set(m.community_id, (countMap.get(m.community_id) || 0) + 1)
+    for (const row of (memberships || []) as { community_id: string; total: number }[]) countMap.set(row.community_id, Number(row.total))
   const joinedSet = new Set((myMemberships || []).map((m) => m.community_id))
   const list = (communities as Community[]).map((c) => ({
     ...c,
