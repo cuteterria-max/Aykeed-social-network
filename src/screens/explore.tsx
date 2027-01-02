@@ -149,20 +149,8 @@ export function ExploreScreen({ myId, myProfile, onOpenProfile, onOpenCommunity,
           </>
         ) : (
           <>
-                      <Trending myId={myId} onOpenPost={onOpenPost} />
-            {trending !== null && trending.length > 0 && (
-              <section className="section-block">
-                <div className="section-title"><div><p className="eyebrow">HAPPENING NOW</p><h2>Trending worldwide</h2></div></div>
-                <div className="feature-card">
-                  {trending[0].post_media?.[0]?.url && <img src={trending[0].post_media[0].url} alt="" />}
-                  <div className="feature-overlay">
-                    <span className="live-pill">TRENDING</span>
-                    <h3>{trending[0].caption.slice(0, 80) || 'A post is trending'}</h3>
-                    <p>{trending[0].like_count} likes · {trending[0].city || trendingCity}</p>
-                  </div>
-                </div>
-              </section>
-            )}
+                       <Trending myId={myId} onOpenPost={onOpenPost} />
+
             {nearby !== null && nearby.length > 0 && (
               <section className="section-block">
                 <div className="section-title"><div><p className="eyebrow">NEAR YOU</p><h2>Members in {myProfile?.city}</h2></div></div>
