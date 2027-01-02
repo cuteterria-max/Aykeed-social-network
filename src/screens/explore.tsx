@@ -123,7 +123,7 @@ onOpenPost: (postId: string) => void
         supabase.from('comments').select('post_id').in('post_id', ids),
       ])
       const likeCounts = new Map<string, number>()
-      for (const row of [...(likesRes.data || []), ...(commentsRes.data || [])] likeCounts.set(row.post_id, (likeCounts.get(row.post_id) || 0) + 1)
+      for (const row of [...(likesRes.data || []), ...(commentsRes.data || [])]) likeCounts.set(row.post_id, (likeCounts.get(row.post_id) || 0) + 1)
       const sorted = ((postsRes.data as unknown as Post[]) || []).sort((a, b) => (likeCounts.get(b.id) || 0) - (likeCounts.get(a.id) || 0)).slice(0, 5)
       setTrending(await hydratePosts(sorted, myId))
     }
@@ -187,7 +187,8 @@ onOpenPost: (postId: string) => void
     <small>{p.like_count} likes · {p.comment_count} comments</small></div>
   </div>
 ))}
-
+</section>
+)}
             {nearby !== null && nearby.length > 0 && (
               <section className="section-block">
                 <div className="section-title"><div><p className="eyebrow">NEAR YOU</p><h2>Members in {myProfile?.city}</h2></div></div>
