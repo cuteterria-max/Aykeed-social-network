@@ -123,7 +123,7 @@ const { data, error } = await supabase
 .from('dating_messages')
     .select('*')
     .eq('match_id', matchId)
-       .order('created_at', { ascending: false })
+    .order('created_at', { ascending: true })
     .limit(200)
   if (error) return { messages: [], error: 'Could not load this conversation.' }
   return { messages: (data as unknown as DatingMessage[]) || [], error: null }
