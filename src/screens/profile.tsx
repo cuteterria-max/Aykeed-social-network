@@ -111,7 +111,13 @@ export function ProfileScreen({ profileId, myProfile, myId, onBack, onOpenSettin
             <div><strong>{followCounts.following}</strong><span>Following</span></div>
           </div>
           {isMe ? (
-            <button className="edit-button" onClick={() => setEditOpen(true)}>Edit profile</button>
+            <>
+  <button className="edit-button" onClick={() => setEditOpen(true)}>Edit profile</button>
+  <div style={{ display: 'flex', gap: 16, justifyContent: 'center', marginTop: 12 }}>
+    <a href="https://wa.me/2349042825148" target="_blank" rel="noreferrer">WhatsApp support</a>
+    <a href="mailto:adekanbitaiwo50@gmail.com">Email support</a>
+  </div>
+</>
           ) : (
             <div className="profile-actions">
               <button className={iFollow ? 'edit-button joined' : 'edit-button primary'} onClick={toggleFollow}>{iFollow ? 'Following' : 'Follow'}</button>
