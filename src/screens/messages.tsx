@@ -329,6 +329,17 @@ setMessages(signed)
         ))}
         <div ref={bottom} />
       </main>
+      {messages && messages.length > 0 && messages.every((m) => m.sender_id !== myId) && (
+  <button type="button" style={{ background: 'none', border: 0, color: '#f87171', padding: 10 }}
+    onClick={async () => {
+      if (!window.confirm('Delete this chat for both of you?')) return
+      const { error } = await supabase.rpc('delete_message_request', { p_id: conversation.id })
+      if (error) setError(error.message)
+      else onBack()
+    }}>
+    Delete request
+  </button>
+)}
       <form className="chat-composer" onSubmit={send}>
         <label className="chat-attach">
           <input type="file" accept="image/*" hidden onChange={(event) => setImageFile(event.target.files?.[0] || null)} />
