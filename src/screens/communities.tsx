@@ -203,7 +203,7 @@ return (
 async function fetchAllCommunities(myId: string): Promise<{ communities: Community[]; error: string | null }> {
   const [communitiesRes, membershipsRes, myMembershipsRes] = await Promise.all([
     supabase.from('communities').select('*').order('created_at', { ascending: false }),
-    supabase.from('community_members').select('community_id'),
+       supabase.from('community_members').select('community_id'),
     supabase.from('community_members').select('community_id').eq('user_id', myId),
   ])
   if (communitiesRes.error) return { communities: [], error: communitiesRes.error.message }
