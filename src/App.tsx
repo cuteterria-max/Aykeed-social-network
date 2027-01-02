@@ -1,3 +1,4 @@
+import { usePresence } from './lib/presence'
 import { useState, useEffect, useRef } from 'react'
 import { AuthProvider, useAuth } from './lib/auth'
 import { supabase, type Conversation, type Community, type Notification } from './lib/supabase'
@@ -21,6 +22,7 @@ let isHandlingPopState = false
 
 function AppInner() {
   const { sessionLoaded, userId, profile, refreshProfile } = useAuth()
+  usePresence(userId)
   const [screen, setScreen] = useState<Screen>('home')
   const [authView, setAuthView] = useState<AuthView>('login')
   const [verificationEmail, setVerificationEmail] = useState('')
