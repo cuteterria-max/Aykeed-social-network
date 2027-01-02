@@ -1,9 +1,9 @@
+import { useIsOnline, OnlineDot } from '../lib/presence'
 import { useState, useEffect, useRef } from 'react'
 import { Icon } from '../lib/icons'
 import { supabase, type Conversation, type Message, type Profile } from '../lib/supabase'
 import { timeAgo, formatTime } from '../lib/data'
 import { PageHeader, Avatar, LoadingBlock, ErrorBlock, EmptyBlock, ActionModal, useToast } from '../components/shared'
-import { useIsOnline, OnlineDot } from '../lib/presence'
 export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
   myId: string
   onOpenChat: (conversation: Conversation) => void
