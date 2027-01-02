@@ -12,7 +12,7 @@ export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
   const [conversations, setConversations] = useState<Conversation[] | null>(null)
   const [error, setError] = useState('')
   const [newChatOpen, setNewChatOpen] = useState(false)
-  const [filter, setFilter] = useState<'all' | 'unread'>('all')
+  const [filter, setFilter] = useState<'all' | 'unread' | 'requests'>('all')
   const { show, node } = useToast()
 
   const load = async () => {
@@ -58,6 +58,9 @@ export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
         unreadByConversation.set(message.conversation_id, (unreadByConversation.get(message.conversation_id) || 0) + 1)
       }
     }
+   const { data: follows } = await supabase.from('follows').select('following_id').eq('follower_id', myId)
+const followingIds = new Set((follows || []).map((f) => f.following_id))
+const sentByMe = new Set((recentMessages || []).filter((m) => m.sender_id === myId).map((m) => m.conversation_id))
     setConversations(
       list.map((conversation) => ({
         ...conversation,
@@ -65,6 +68,7 @@ export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
         last_message_body: lastByConversation.get(conversation.id)?.body || null,
         last_message_at: lastByConversation.get(conversation.id)?.created_at || null,
         unread_count: unreadByConversation.get(conversation.id) || 0,
+        is_request: lastByConversation.has(conversation.id) && !sentByMe.has(conversation.id) && !followingIds.has(conversation.member_a === myId ? conversation.member_b : conversation.member_a),
       })),
     )
   }
@@ -82,7 +86,8 @@ export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
     return () => { supabase.removeChannel(channel) }
   }, [myId])
 
-  const visible = (conversations || []).filter((c) => (filter === 'unread' ? c.unread_count > 0 : true))
+ const requests = (conversations || []).filter((c) => (c as any).is_request)
+const visible = filter === 'requests' ? requests : (conversations || []).filter((c) => !(c as any).is_request && (filter === 'unread' ? c.unread_count > 0 : true))
 
   return (
     <>
@@ -92,6 +97,7 @@ export function MessagesScreen({ myId, onOpenChat, onRefreshUnread }: {
         <div className="message-filters">
           <button className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>All</button>
           <button className={filter === 'unread' ? 'active' : ''} onClick={() => setFilter('unread')}>Unread</button>
+          <button className={filter === 'requests' ? 'active' : ''} onClick={() => setFilter('requests')}>Requests ({requests.length})</button>
         </div>
         {error && <ErrorBlock message={error} onRetry={load} />}
         {conversations === null && !error && <LoadingBlock label="Loading conversations…" />}
