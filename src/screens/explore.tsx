@@ -124,7 +124,7 @@ onOpenPost: (postId: string) => void
       ])
       const likeCounts = new Map<string, number>()
       for (const row of [...(likesRes.data || []), ...(commentsRes.data || [])]) likeCounts.set(row.post_id, (likeCounts.get(row.post_id) || 0) + 1)
-      const sorted = ((postsRes.data as unknown as Post[]) || []).sort((a, b) => (likeCounts.get(b.id) || 0) - (likeCounts.get(a.id) || 0)).slice(0, 5)
+      const sorted = ((postsRes.data as unknown as Post[]) || []).filter((p) => (likeCounts.get(p.id) || 0) >= 3).sort((a, b) => (likeCounts.get(b.id) || 0) - (likeCounts.get(a.id) || 0)).slice(0, 5)
       setTrending(await hydratePosts(sorted, myId))
     }
     loadDiscover()
